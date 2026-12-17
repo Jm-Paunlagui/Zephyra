@@ -9,7 +9,7 @@ This file is deliberately not empty-and-missing. A register that is *known* to b
 current is a different artifact from no register at all: it records that the
 audit was run, on what date, and what was decided.
 
-Last reviewed: **2026-12-17**
+Last reviewed: **2026-12-18**
 
 ---
 
@@ -37,7 +37,7 @@ bun audit --prod  -> 1 moderate (glob)
 
 | Package | Advisory | Severity | Installed | Why suppressed | Re-evaluate |
 |---|---|---|---|---|---|
-| `glob` | GHSA-c6wh-w8c3-cv3g (absolute `ignore` pattern bypassed when `root`/`cwd` contains braces, `<=14.0.5`) | moderate | 8.1.0 (via `archiver > archiver-utils`), 7.2.3 (via `archiver > archiver-utils` older line) | **No override possible**: archiver-utils calls glob 7/8's callback API; the only fixed line is `>=14.0.6` (ESM, promise API) and would break it. **Not reachable**: `src/` never calls `glob` or `archiver.glob` (grep 2026-12-17: no hits; archiver is used only for `append`/`finalize` in BackupArchiveService / BackupStoreService), so no caller-controlled `ignore` pattern exists. | 2027-03-17, or when archiver ships glob `>=14.0.6` |
+| `glob` | GHSA-c6wh-w8c3-cv3g (absolute `ignore` pattern bypassed when `root`/`cwd` contains braces, `<=14.0.5`) | moderate | 8.1.0 (via `archiver 6 > archiver-utils`), 7.2.3 (via `exceljs > archiver 5 > archiver-utils`) | **No non-breaking fix (2026-12-18)**: archiver 8.0.0 drops glob but is ESM-only with a changed API (`ZipArchive` class, no default export; `bun run typecheck` fails in AuditLogService/BackupArchiveService/BackupStoreService against `@types/archiver@8`), and exceljs (latest 4.4.0, still `archiver ^5`) calls `archiver("zip", ...)` so even a bump here leaves glob 7.2.3. archiver 7 uses glob 10, also `<=14.0.5`; glob `>=14.0.6` is ESM/promise API, incompatible with archiver-utils. Tried and reverted. **Not reachable**: `src/` never calls `glob` or `archiver.glob` (grep 2026-12-18: no hits; archiver is used only for `append`/`finalize` in BackupArchiveService / BackupStoreService), so no caller-controlled `ignore` pattern exists. | 2027-03-18, or when exceljs moves to archiver `>=8` |
 
 Reachability of the fixed-but-notable transitives (2026-12-17 grep): `src/` and `scripts/` import neither
 `unzipper` nor `semver` directly; exceljs reaches `unzipper` only through its streaming `WorkbookReader`

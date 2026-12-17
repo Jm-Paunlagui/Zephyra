@@ -64,6 +64,12 @@ if (process.env.NODE_ENV === "production") writeCspOriginArtefact(process.env.NE
 
 const EXCELJS_LOADER = "./build/exceljs-no-eval-loader.cjs";
 
+/**
+ * `unzipper@>=0.12.5` (forced via package.json `overrides`, Zip Slip fix) lazily requires the
+ * optional `@aws-sdk/client-s3`. The browser never takes that branch; resolve it to an empty stub.
+ */
+const S3_STUB = "./src/lib/stubs/emptyModule.ts";
+
 const nextConfig: NextConfig = {
     output: "export",
     trailingSlash: true,
@@ -78,6 +84,9 @@ const nextConfig: NextConfig = {
         NEXT_PUBLIC_PACKAGE_VERSION: pkg.version,
     },
     turbopack: {
+        resolveAlias: {
+            "@aws-sdk/client-s3": S3_STUB,
+        },
         rules: {
             "*/node_modules/exceljs/**/*.js": {
                 loaders: [EXCELJS_LOADER],
