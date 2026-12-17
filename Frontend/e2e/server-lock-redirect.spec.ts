@@ -30,11 +30,12 @@ const ok = <T>(data: T) => ({ status: "success", code: 200, message: "OK", reque
 const buildUser = () => ({
     sub: USER_ID,
     userId: USER_ID,
-    userLevel: 2,
+    userLevel: 3,
+    roleSource: "admin",
     firstName: "E2E",
     lastName: "User",
     email: "e2e.user@example.com",
-    role: "ADMIN",
+    role: "SUPER_ADMIN",
     isDefaultPassword: false,
     requiresPasswordChange: false,
     permissions: {},
@@ -93,7 +94,12 @@ test("outage: lock + countdown → SPA redirect to 523 → Continue returns to t
     );
     await page.clock.install({ time: new Date("2026-10-25T10:00:00Z") });
 
+    // The app boots without blocking, so the session check (auth/me) may not have run yet. Wait for it and for the
+    // protected shell to render before the API goes down; otherwise the outage hits the guard and redirects to /unauthorized.
+    const sessionVerified = page.waitForResponse((res) => res.url().includes("/auth/me"));
     await page.goto(L(PAGE_PATH));
+    await sessionVerified;
+    await expect(page.getByRole("button", { name: "Personalize" })).toBeVisible();
     await expect(page).toHaveURL(`${APP_ORIGIN}${L(PAGE_PATH)}`);
     await expect(page.getByTestId("server-status-banner")).toBeEmpty();
     await page.clock.pauseAt(new Date("2026-10-25T10:00:30Z"));
