@@ -1,0 +1,2180 @@
+[
+  {
+    "id": "ca7e1100-0001-0000-0000-000000000001",
+    "displayDate": "2026-03-02",
+    "version": "1.0.0-dev.1",
+    "title": "Initial Template Scaffold",
+    "message": "First release of the Zephyra full-stack template — a production-grade Express v5 + React 19 foundation with clean layered architecture and a standardized API contract.",
+    "whatChanged": [
+      {
+        "text": "Established the full-stack project structure",
+        "items": [
+          "React 19 + Tailwind CSS v4 frontend with the Zephyra Design System",
+          "Node.js + Express v5 backend with a class-based OOP architecture"
+        ]
+      },
+      {
+        "text": "Defined the frontend three-layer architecture (api → hook → view)"
+      },
+      {
+        "text": "Defined the backend layered architecture (Route → Controller → Service → Model)"
+      },
+      {
+        "text": "Added a standardized API response shape (sendSuccess / sendError)"
+      },
+      {
+        "text": "Added the AppError class and a single global error handler"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-03-02T08:00:00.000Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "ca7e1100-0002-0000-0000-000000000002",
+    "displayDate": "2026-03-06",
+    "version": "1.0.0-dev.2",
+    "title": "Security Middleware Suite",
+    "message": "Hardened the template with a full suite of security middleware covering response headers, CSRF, CORS, IP filtering, and scanner blocking.",
+    "whatChanged": [
+      {
+        "text": "Added Helmet for secure HTTP response headers"
+      },
+      {
+        "text": "Added double-submit-cookie CSRF protection"
+      },
+      {
+        "text": "Added network-aware CORS with corporate, VPN, and local origin matching"
+      },
+      {
+        "text": "Added a CIDR-aware IP allowlist filter"
+      },
+      {
+        "text": "Added a security filter that blocks scanners, path traversal, and script injection"
+      },
+      {
+        "text": "Added redirect prevention for all /api routes"
+      }
+    ],
+    "type": "security",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-03-06T08:00:00.000Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "ca7e1100-0003-0000-0000-000000000003",
+    "displayDate": "2026-03-11",
+    "version": "1.0.0-dev.3",
+    "title": "JWT Authentication & Dynamic Permissions",
+    "message": "Added JWT authentication with a data-driven permission model, per-user login lockout, and route guarding on the frontend.",
+    "whatChanged": [
+      {
+        "text": "Added JWT authentication with HTTP-only cookie token storage"
+      },
+      {
+        "text": "Introduced a dynamic requireAccess(predicate) authorization model",
+        "items": [
+          "Permissions are data-driven, not hardcoded per project"
+        ]
+      },
+      {
+        "text": "Added per-user login lockout after repeated failed attempts"
+      },
+      {
+        "text": "Added ProtectedRoute and AuthMiddleware.isAuth() on the frontend"
+      },
+      {
+        "text": "Added the standard auth routes (register, login, refresh, logout)"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-03-11T08:00:00.000Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "ca7e1100-0004-0000-0000-000000000004",
+    "displayDate": "2026-03-16",
+    "version": "1.0.0-dev.4",
+    "title": "OracleDB Dual-Pool & Mongo-Style Wrapper",
+    "message": "Connected the template to OracleDB with a resilient dual-pool setup and a MongoDB-style query wrapper that makes Oracle SQL feel familiar.",
+    "whatChanged": [
+      {
+        "text": "Added an OracleDB adapter with a dual-connection-pool pattern"
+      },
+      {
+        "text": "Added a PoolHealthMonitor (30s checks, 3-strike unhealthy marking)"
+      },
+      {
+        "text": "Added exponential-backoff retry on pool initialization"
+      },
+      {
+        "text": "Added the oracle-mongo-wrapper library (MongoDB-style API over Oracle SQL)"
+      },
+      {
+        "text": "Added Oracle error classification for clear, actionable messages"
+      },
+      {
+        "text": "Added join column disambiguation to prevent ORA-00918 ambiguity errors"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-03-16T08:00:00.000Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "ca7e1100-0005-0000-0000-000000000005",
+    "displayDate": "2026-03-20",
+    "version": "1.0.0-dev.5",
+    "title": "Rate Limiting, Traceability & Response Timing",
+    "message": "Added per-IP rate limiting, end-to-end request traceability, and response-time tracking with slow-response detection.",
+    "whatChanged": [
+      {
+        "text": "Added a Sliding Window Counter rate limiter (in-memory, no Redis)"
+      },
+      {
+        "text": "Added request traceability with a unique X-Request-Id per request"
+      },
+      {
+        "text": "Added response-time tracking with an X-Response-Time header"
+      },
+      {
+        "text": "Added structured incoming and completed request logging"
+      },
+      {
+        "text": "Added graceful shutdown with connection-pool cleanup"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-03-20T08:00:00.000Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "ca7e1100-0006-0000-0000-000000000006",
+    "displayDate": "2026-03-27",
+    "version": "1.0.0-dev.6",
+    "title": "Zephyra Design System Component Library",
+    "message": "Shipped the Zephyra Design System — a large, dark-mode-ready React component library covering forms, UI, charts, layout, and typography.",
+    "whatChanged": [
+      {
+        "text": "Added form components",
+        "items": [
+          "Input, Select, Textarea, Checkbox, Radio, Toggle, FileInput, and more"
+        ]
+      },
+      {
+        "text": "Added UI components",
+        "items": [
+          "Modal, Drawer, Tabs, Table, Card, Badge, Tooltip, Datepicker, and more"
+        ]
+      },
+      {
+        "text": "Added a charts suite (Area, Bar, Donut, Heatmap, Line, Radial, Scatter)"
+      },
+      {
+        "text": "Added layout components (Navbar, Sidebar, Footer, BottomNav)"
+      },
+      {
+        "text": "Added a dark-mode ThemeToggle with persisted preference"
+      },
+      {
+        "text": "Wrapped every view in an ErrorBoundary"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-03-27T08:00:00.000Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "ca7e1100-0007-0000-0000-000000000007",
+    "displayDate": "2026-04-02",
+    "version": "1.0.0-dev.7",
+    "title": "Domain-Agnostic Cache Subsystem",
+    "message": "Added a reusable cache subsystem with a registry, deterministic key builder, and cache-aside middleware that ports cleanly to any project.",
+    "whatChanged": [
+      {
+        "text": "Added CacheStore — a NodeCache wrapper with structured operation logging"
+      },
+      {
+        "text": "Added CacheRegistry — the single place where cache stores are created"
+      },
+      {
+        "text": "Added CacheKeyBuilder — alphabetically sorted keys, auto-hashed when long"
+      },
+      {
+        "text": "Added CacheMiddleware — cache-aside read with fire-and-forget invalidation",
+        "items": [
+          "Only caches 2xx JSON responses; errors are never stored"
+        ]
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-04-02T08:00:00.000Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "ca7e1100-0008-0000-0000-000000000008",
+    "displayDate": "2026-04-08",
+    "version": "1.0.0-dev.8",
+    "title": "Metrics & Health Observability",
+    "message": "Added live request metrics and a health endpoint so the running service can be monitored at a glance.",
+    "whatChanged": [
+      {
+        "text": "Added a metrics middleware tracking Requests, Errors, and Duration (RED)"
+      },
+      {
+        "text": "Added an in-memory MetricsStore with a metrics API route"
+      },
+      {
+        "text": "Added a GET /api/v1/health endpoint that always returns 200 OK"
+      },
+      {
+        "text": "Added frontend charts to visualize live service metrics"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-04-08T08:00:00.000Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "ca7e1100-0009-0000-0000-000000000009",
+    "displayDate": "2026-04-14",
+    "version": "1.0.0-dev.9",
+    "title": "Audit Logging Module",
+    "message": "Added an audit logging module that records system activity for traceability and later investigation.",
+    "whatChanged": [
+      {
+        "text": "Added an audit-log middleware that records mutating requests"
+      },
+      {
+        "text": "Added audit-log route, controller, and service layers"
+      },
+      {
+        "text": "Captured the request actor, action, and timestamp for every audited event"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-04-14T08:00:00.000Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "ca7e1100-0010-0000-0000-000000000010",
+    "displayDate": "2026-04-20",
+    "version": "1.0.0-dev.10",
+    "title": "RFC 5424 Logging & Session UX",
+    "message": "Upgraded the logger to the industry-standard RFC 5424 8-level hierarchy and added proactive session-expiry handling on the frontend.",
+    "whatChanged": [
+      {
+        "text": "Upgraded the logger from 4 levels to the RFC 5424 8-level hierarchy",
+        "items": [
+          "logger.warn(...) renamed to logger.warning(...) — warn kept as a deprecated alias"
+        ]
+      },
+      {
+        "text": "Added a proactive Session Warning modal before the login session expires"
+      },
+      {
+        "text": "Added a Profile modal and toast notifications"
+      },
+      {
+        "text": "Logs are organized as logs/YYYY/MM/DD/level.log and never truncated"
+      }
+    ],
+    "type": "refactor",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-04-20T08:00:00.000Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "ca7e1100-0011-0000-0000-000000000011",
+    "displayDate": "2026-04-24",
+    "version": "1.0.0-dev.11",
+    "title": "Theme Personalization",
+    "message": "Added a Personalize option so each user can pick the app's accent color theme, saved between sessions.",
+    "whatChanged": [
+      {
+        "text": "Added a ColorPicker-based Personalize option for the accent color theme"
+      },
+      {
+        "text": "Theme preference is persisted between sessions"
+      },
+      {
+        "text": "Replaced hardcoded color values with design-system palette variables for consistency"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-04-24T08:00:00.000Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "ca7e1100-0012-0000-0000-000000000012",
+    "displayDate": "2026-04-28",
+    "version": "1.0.0-dev.12",
+    "title": "Changelog / Version History Module",
+    "message": "Added the Changelog module — an encrypted entry store on the backend and a timeline-style Version History page on the frontend.",
+    "whatChanged": [
+      {
+        "text": "Added an AES-256-GCM encrypted changelog store (data/changelog.enc)"
+      },
+      {
+        "text": "Added changelog routes with SUPER_ADMIN-only create, update, and delete"
+      },
+      {
+        "text": "Added a Version History timeline page with collapsible 'What Changed' sections"
+      },
+      {
+        "text": "Added SemVer-aware version auto-suggestion based on the selected change type"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-04-28T08:00:00.000Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "ca7e1100-0013-0000-0000-000000000013",
+    "displayDate": "2026-05-04",
+    "version": "1.0.0-dev.13",
+    "title": "Changelog Entry Format Upgrade",
+    "message": "Restructured changelog entries from a single summary field into a short headline message plus a structured 'What Changed' list, with automatic migration of older entries.",
+    "whatChanged": [
+      {
+        "text": "Replaced the single summary field with a message + structured whatChanged array",
+        "items": [
+          "whatChanged supports nested sub-bullets (indent 2 spaces in the form)"
+        ]
+      },
+      {
+        "text": "Added automatic, idempotent migration of legacy summary-only entries on read"
+      },
+      {
+        "text": "Updated the entry form to a one-item-per-line 'What Changed' textarea"
+      }
+    ],
+    "type": "refactor",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-05-04T08:00:00.000Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "3d64de09-948a-433a-8101-554250fcbea9",
+    "displayDate": "2026-06-05",
+    "version": "1.0.0-dev.14",
+    "title": "Theme Personalization & Version History Upgrade",
+    "message": "Personalize the app with a full color picker, more accent palettes that adapt to dark mode, and a layout switcher. The Version History page now shows grouped \"what changed\" detail per release.",
+    "whatChanged": [
+      {
+        "text": "Appearance",
+        "items": [
+          "Added a full color picker (drag, hue slider, hex entry, keyboard control)",
+          "Added many more accent palettes that adjust their surface and text colors in dark mode"
+        ]
+      },
+      {
+        "text": "Added a layout switcher and a redesigned two-column Personalize panel with live preview"
+      },
+      {
+        "text": "Transparency toggle now applies instantly with no flash on load"
+      },
+      {
+        "text": "Refreshed components for consistent dark-mode colors"
+      },
+      {
+        "text": "Version History",
+        "items": [
+          "Release entries now carry a short headline plus a grouped \"what changed\" list with sub-items",
+          "Added a `patch` release type",
+          "Reset/seed the history from a standalone script instead of bundled data"
+        ]
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-06-05T07:16:54.728Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "46d3d198-a38f-4717-ba4e-64374dca4053",
+    "displayDate": "2026-06-05",
+    "version": "1.0.0-dev.15",
+    "title": "Accurate Availability and Error Rate Metrics",
+    "message": "Availability no longer counts client errors (4xx) as failures, so the dashboard reflects true service health. Client and server errors now report as separate, clearly labelled rates.",
+    "whatChanged": [
+      {
+        "text": "Availability is now computed from server errors only — a 4xx (bad input, failed auth, blocked scanner) counts as a correct rejection, not an outage"
+      },
+      {
+        "text": "Client Error Rate (4xx) and Server Error Rate (5xx) shown as independent metrics, each as a share of total traffic"
+      },
+      {
+        "text": "Added an Availability headline to the system health banner"
+      },
+      {
+        "text": "Fixed audit statistics so category counts always reconcile with the total (no more Success + Redirect exceeding Total)"
+      },
+      {
+        "text": "Retuned the high-error-rate alert to fire on server errors only (1% warning, 5% critical), removing false alarms from client-error noise"
+      },
+      {
+        "text": "Request-completion logs now record the HTTP status code and duration, making error entries diagnosable"
+      },
+      {
+        "text": "Added unit tests covering status-code boundaries and metric reconciliation"
+      }
+    ],
+    "type": "patch",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-06-05T08:55:44.509Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "9625a063-623e-4a7a-a5e1-7a4de817f3d7",
+    "displayDate": "2026-06-08",
+    "version": "1.0.0-dev.16",
+    "title": "Accurate Heap Metrics And Leak Detection",
+    "message": "The system monitor now reports memory against Node's real heap ceiling instead of a misleading internal figure, so a healthy server no longer shows a near-full heap. New garbage-collection and leak-trend indicators make memory problems visible before they cause an outage.",
+    "whatChanged": [
+      {
+        "text": "Heap usage now measured against the real V8 limit, not the committed heap",
+        "items": [
+          "Dashboard bar reads true utilization (e.g. ~2%) instead of a false ~94%",
+          "Committed heap kept as a secondary garbage-collection pressure hint"
+        ]
+      },
+      {
+        "text": "Added a Memory Trend (Leak Detector) card with Stable / Gathering Data / Leak Suspected status"
+      },
+      {
+        "text": "Added garbage-collection health: overhead %, major/minor counts, recent pause times"
+      },
+      {
+        "text": "Heap alerts now graduate (warning at 75%, critical at 90% of the limit)"
+      },
+      {
+        "text": "New alerts for excessive GC overhead and sustained post-GC memory growth"
+      },
+      {
+        "text": "Fixed a broken critical-heap log call that would have thrown when triggered"
+      },
+      {
+        "text": "Added full unit, integration, and chaos test coverage plus test:metrics and test:chaos scripts"
+      }
+    ],
+    "type": "patch",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus"
+    ],
+    "createdAt": "2026-06-08T04:01:36.924Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "3e6d718e-9a6c-40b5-a580-b94252d9c2a8",
+    "displayDate": "2026-06-15",
+    "version": "1.0.0-dev.17",
+    "title": "Standardized Observability Dashboard",
+    "message": "The Logging & Observability page now follows industry-standard observability practice — one coherent five-tab layout built around the Four Golden Signals, with operational data the system was already collecting but never showing.",
+    "whatChanged": [
+      {
+        "text": "Reorganized into five tabs: Overview, Metrics, Audit Logs, Health, Log Retention",
+        "items": [
+          "Overview leads with the Four Golden Signals (Latency, Traffic, Errors, Saturation) plus Apdex and a health-at-a-glance strip",
+          "Metrics consolidates RED, System, Dependencies, Frontend Vitals, and Alerts"
+        ]
+      },
+      {
+        "text": "Added an Oracle Dependencies view showing live connection-pool utilization, open/in-use connections, and queue depth"
+      },
+      {
+        "text": "Added a Frontend Vitals view — Core Web Vitals (LCP/CLS/INP) summaries with drill-down plus a client-side error log"
+      },
+      {
+        "text": "Started collecting frontend performance and error telemetry that was previously inactive"
+      },
+      {
+        "text": "Added a pool-saturation alert that warns above 80% and goes critical above 95% utilization"
+      },
+      {
+        "text": "Added a one-click jump from a firing alert to the matching filtered audit logs"
+      },
+      {
+        "text": "Surfaced the Apdex responsiveness score that was computed but never displayed"
+      },
+      {
+        "text": "Improved dark-mode contrast on the historical date-range controls"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-06-15T04:02:11.804Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "f82900ba-61c6-49a6-ae0b-e99ff74c3176",
+    "displayDate": "2026-06-18",
+    "version": "1.0.0-dev.18",
+    "title": "Sidebar Layout Redesign",
+    "message": "Redesigned the sidebar layout with a branded gradient header, responsive navigation breadcrumb, and fixed sidebar positioning for a polished, consistent experience across all screen sizes.",
+    "whatChanged": [
+      {
+        "text": "Separated logo, version, and profile controls into a full-width header bar",
+        "items": [
+          "Company gradient (orange → purple) on desktop, palette and theme aware",
+          "Glass-style version badge for gradient backgrounds"
+        ]
+      },
+      {
+        "text": "Rewrote breadcrumb to understand navigation groups",
+        "items": [
+          "Group segments show hover dropdowns instead of linking to 404 pages",
+          "Sidebar toggle button appears on tablet/mobile screens",
+          "Gradient styling matches the header bar"
+        ]
+      },
+      {
+        "text": "Sidebar is always expanded on desktop, slides in as overlay on tablet",
+        "items": [
+          "Sidebar stays fixed while main content scrolls independently",
+          "Removed collapsed icon-only mode"
+        ]
+      },
+      {
+        "text": "Active sidebar border now matches each group's assigned color"
+      },
+      {
+        "text": "Header height is consistent between sidebar and topbar layout modes"
+      },
+      {
+        "text": "Removed sidebar-specific CSS variables — uses standard theme tokens"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus"
+    ],
+    "createdAt": "2026-06-18T09:21:17.836Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "a8e93459-baa8-4d51-8296-96a4e7122763",
+    "displayDate": "2026-06-19",
+    "version": "1.0.0-dev.19",
+    "title": "In-App Documentation & Public Changelog",
+    "message": "Added scroll-spy documentation system with comprehensive guides for Getting Started, CORS, Database Connection, and Mira ORM. Version History is now publicly viewable without authentication.",
+    "whatChanged": [
+      {
+        "text": "Added DocShell layout with sticky \"On this page\" rail for navigation"
+      },
+      {
+        "text": "Implemented useScrollSpy hook for section tracking and smooth scroll"
+      },
+      {
+        "text": "Created Callout, CodeBlock, DefRow, WhereToGoNext shared components"
+      },
+      {
+        "text": "Added Getting Started documentation page"
+      },
+      {
+        "text": "Added CORS Setup documentation page"
+      },
+      {
+        "text": "Added Database Connection documentation page"
+      },
+      {
+        "text": "Created comprehensive Mira ORM showcase (14+ sections: overview, capabilities, CRUD, aggregation, transactions, advanced queries, schema, ORM vs SQL, best practices, debugging, testing)"
+      },
+      {
+        "text": "Integrated documentation into sidebar navigation (Features & Docs)"
+      },
+      {
+        "text": "Made /api/v1/changelog GET endpoint public (read-only for all users)"
+      },
+      {
+        "text": "Updated oracle-mongo-wrapper README with clarified examples"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus"
+    ],
+    "createdAt": "2026-06-19T09:14:49.047Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "3cf91049-f9de-4cf2-987d-4e55550ef850",
+    "displayDate": "2026-06-20",
+    "version": "1.0.0-dev.20",
+    "title": "Test Suite Migration to Vitest",
+    "message": "Backend test tooling moved to Vitest for faster, more reliable runs and stricter coverage gates. Connection pool sizing and the email library were upgraded for better performance and security under load.",
+    "whatChanged": [
+      {
+        "text": "Migrated the full backend test suite from Mocha/Chai/Sinon to Vitest",
+        "items": [
+          "845 tests across 57 files passing on the new runner",
+          "Added coverage gates: 80% lines/statements, 85% branches/functions",
+          "Each test file runs in an isolated process for safe env handling"
+        ]
+      },
+      {
+        "text": "Increased database connection pool sizing (min 5, max 20) for steadier performance under concurrent load"
+      },
+      {
+        "text": "Upgraded the email library (nodemailer) to v9 for security and compatibility"
+      },
+      {
+        "text": "Fixed environment variable loading so config no longer re-injects values tests deliberately clear"
+      },
+      {
+        "text": "Moved the local dev server port to 5174"
+      },
+      {
+        "text": "Removed obsolete cache, changelog, metrics, and release test files"
+      }
+    ],
+    "type": "chore",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus"
+    ],
+    "createdAt": "2026-06-20T10:23:56.750Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "c51b96a4-bd48-4b6f-8762-a8c4147b3563",
+    "displayDate": "2026-06-30",
+    "version": "1.0.0-dev.21",
+    "title": "Template Decoupling and Cron-Leader Election",
+    "message": "Removed source-project references so the template ships as a clean, product-agnostic starting point. Added automatic cron-leader election for clustered deployments.",
+    "whatChanged": [
+      {
+        "text": "Removed source-project user-account and admin models"
+      },
+      {
+        "text": "Pointed all admin table references at the template table T_ADMINS_DEV"
+      },
+      {
+        "text": "Renamed binary, IPC channels, and storage keys to generic names"
+      },
+      {
+        "text": "Added ClusterRole utility — exactly one worker runs scheduled jobs"
+      },
+      {
+        "text": "Added cron-leader election and re-election on worker death"
+      },
+      {
+        "text": "Genericised changelog subtitle and role descriptions in the UI"
+      },
+      {
+        "text": "Re-indented core backend files to 4-space convention"
+      },
+      {
+        "text": "Updated SQL README and Getting Started guide to remove project-specific setup"
+      }
+    ],
+    "type": "refactor",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus"
+    ],
+    "createdAt": "2026-06-30T08:30:59.784Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "cb17bfdf-2555-4f92-8cef-c93798b6c6e3",
+    "displayDate": "2026-06-30",
+    "version": "1.0.0-dev.22",
+    "title": "Frontend Web Vitals Telemetry",
+    "message": "Browser performance metrics (LCP, CLS, FID, INP) and uncaught JavaScript errors now flow automatically to the backend observability pipeline — no user action required.",
+    "whatChanged": [
+      {
+        "text": "Web Vitals collection (LCP, CLS, FID, INP) now initializes at app startup"
+      },
+      {
+        "text": "Uncaught JS errors and unhandled promise rejections captured automatically"
+      },
+      {
+        "text": "Telemetry starts before auth/CSRF — covers login page performance"
+      },
+      {
+        "text": "Events buffered in-memory and flushed via keepalive fetch (survives page unloads)"
+      },
+      {
+        "text": "Data flows to POST /api/v1/metrics/frontend (no auth, rate-limited)"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus"
+    ],
+    "createdAt": "2026-06-30T09:10:48.868Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "770b5810-989b-42c1-a240-a6e07911098f",
+    "displayDate": "2026-07-01",
+    "version": "1.0.0-dev.23",
+    "title": "Snowflake Request IDs and Inline Error Alerts",
+    "message": "Every API response now includes a unique, time-sortable Request ID that appears inline alongside error messages — making it easy to report issues and correlate them with server logs.",
+    "whatChanged": [
+      {
+        "text": "Replaced random request IDs with Snowflake IDs (Timestamp-MachineID-Sequence format)",
+        "items": [
+          "Time-sortable, deconstructable, collision-free across distributed instances",
+          "Zero external dependencies — fully compatible with PKG compilation",
+          "Configurable via SNOWFLAKE_MACHINE_ID environment variable"
+        ]
+      },
+      {
+        "text": "Every API response (success and error) now includes a requestId field",
+        "items": [
+          "Also available in the X-Request-ID response header"
+        ]
+      },
+      {
+        "text": "API errors now display as persistent inline alerts instead of auto-dismissing toasts",
+        "items": [
+          "Positioned near the failed action (above submit buttons, below form fields)",
+          "Includes a copyable Request ID for support correlation",
+          "Applied to Login, Change Password, Admin Management, and Changelog modals"
+        ]
+      },
+      {
+        "text": "Added Request ID column to the Audit Log table with search support"
+      },
+      {
+        "text": "Audit log endpoints now use parameterized route patterns (consistent with RED Metrics)"
+      },
+      {
+        "text": "Background operations (exports, deletes) retain toast notifications where no inline area exists"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-07-01T00:20:30.228Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "ef5f5c55-3815-4b76-8110-927d280ef4c4",
+    "displayDate": "2026-07-01",
+    "version": "1.0.0-dev.24",
+    "title": "Visually Distinct Snowflake Request IDs",
+    "message": "Request IDs now show a random tail segment instead of always ending in 0000, making each ID immediately distinguishable at a glance.",
+    "whatChanged": [
+      {
+        "text": "Request ID tail segment now mixes a crypto-random nonce with the internal sequence counter",
+        "items": [
+          "Before: 0078801085196-0448-0000 (always 0000)",
+          "After:  0078801367094-0448-8401 (random per request)"
+        ]
+      },
+      {
+        "text": "Same-millisecond burst uniqueness still guaranteed by the sequence"
+      },
+      {
+        "text": "Updated Snowflake test suite to verify nonce distribution and range"
+      }
+    ],
+    "type": "patch",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-07-01T01:33:03.288Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "5490f376-b2a4-4ed6-bbd4-90359a29d30f",
+    "displayDate": "2026-07-01",
+    "version": "1.0.0-dev.25",
+    "title": "Fully Inline Error Display",
+    "message": "All error notifications now appear as persistent inline alerts near the failed action — no more auto-dismissing toasts. Each error includes a copyable Request ID for support correlation.",
+    "whatChanged": [
+      {
+        "text": "Eliminated all remaining error toasts across Admin Management,",
+        "items": [
+          "Log Retention, Trace Modal, and Version History"
+        ]
+      },
+      {
+        "text": "Validation errors (e.g. \"Please select an employee\") now display",
+        "items": [
+          "inline above the submit button instead of as a fleeting toast"
+        ]
+      },
+      {
+        "text": "API errors in the Delete Logging stepper show inline with Request ID"
+      },
+      {
+        "text": "Trace Modal export errors display in the modal footer"
+      },
+      {
+        "text": "Version History fetch errors display at page level with Request ID"
+      },
+      {
+        "text": "Error toasts are now fully reserved for success messages only"
+      }
+    ],
+    "type": "refactor",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-07-01T01:52:29.498Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "afff8915-9c09-4597-b459-5e57a39b71c5",
+    "displayDate": "2026-07-01",
+    "version": "1.0.0-dev.26",
+    "title": "Project Zephyra Home Page & Live Security Demo",
+    "message": "New landing page introduces Project Zephyra with a live interactive security demo that fires real attack payloads against the backend. Fixed a critical gap where SQL injection in query strings was undetected.",
+    "whatChanged": [
+      {
+        "text": "Added 10-section Glasswing-inspired home page at /home",
+        "items": [
+          "Hero, introduction, threat landscape, architecture, tech stack",
+          "Security benchmarks, roadmap, FAQ, sources & references"
+        ]
+      },
+      {
+        "text": "Added live security demo with 36 real attack scenarios",
+        "items": [
+          "Grouped by 11 categories: Injection, XSS, Traversal, Scanner, Auth, CSRF, RCE, etc.",
+          "Fires actual HTTP requests — shows real status codes, headers, and response bodies"
+        ]
+      },
+      {
+        "text": "All threat statistics sourced from authoritative reports (IBM, NIST NVD, Verizon DBIR)"
+      },
+      {
+        "text": "Fixed SecurityFilterMiddleware not scanning query strings (CWE-20)",
+        "items": [
+          "Added 22 injection detection patterns (SQLi, XSS, command injection, LDAP)",
+          "Injection payloads in ?query=params now blocked with 403"
+        ]
+      },
+      {
+        "text": "Extracted home page into 13 sibling components (641 → 88 lines in view)"
+      }
+    ],
+    "type": "security",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-07-01T04:10:52.569Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "22bca4f4-849a-4582-9dc6-13660c086aff",
+    "displayDate": "2026-07-01",
+    "version": "1.0.0-dev.27",
+    "title": "Pre-Deploy Security Hardening",
+    "message": "Comprehensive security hardening pass addressing 15 findings from a full-stack audit. The server now refuses to start with placeholder secrets, JWT forgery vectors are closed, and the live security demo no longer blocks real visitors.",
+    "whatChanged": [
+      {
+        "text": "Added fail-fast boot guard — server exits immediately in production when secrets are still set to template placeholders (C1)",
+        "items": [
+          "Covers JWT_SECRET, CSRF_SECRET, COOKIE_SECRET, ARGON2_PEPPER, DATA_SIGNING_SECRET, CHANGELOG_ENCRYPTION_KEY",
+          "Also blocks DEMO_MODE=true in production (M4)"
+        ]
+      },
+      {
+        "text": "Wired TRUST_PROXY env to app.set('trust proxy') so req.ip reflects the real client behind a reverse proxy (H1)"
+      },
+      {
+        "text": "Cookies now force Secure flag in production even when USE_HTTPS=false, supporting TLS-terminating proxy deployments (H2)"
+      },
+      {
+        "text": "Login and admin fields reject object-typed values, blocking Mongo-style operator injection like {\"$regex\":\".*\"} (H3)"
+      },
+      {
+        "text": "Live security demo returns simulated responses in production builds, preventing visitors from self-blocking their IP (H4)"
+      },
+      {
+        "text": "Response body capture skips SSE streams and caps at 64 KiB to prevent memory exhaustion on long-lived connections (M2)"
+      },
+      {
+        "text": "Removed duplicate unprotected /dashboard route that shadowed the role-guarded one (M3)"
+      },
+      {
+        "text": "Pinned HS256 algorithm on all JWT sign/verify calls (L1)"
+      },
+      {
+        "text": "SecurityFilterMiddleware now double-decodes URLs to catch %25-encoded bypass attempts (L2)"
+      },
+      {
+        "text": "Public /health endpoint no longer exposes hostname, PID, or environment (L3)"
+      },
+      {
+        "text": "PII fields (email, name, phone, DOB) added to request log redaction list (L4)"
+      },
+      {
+        "text": "Implemented missing _validateRole and _rejectDefaultPassword helpers in AdminManagementService (I1)"
+      },
+      {
+        "text": "Frontend npm audit fix: 6 → 2 advisories"
+      }
+    ],
+    "type": "security",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus"
+    ],
+    "createdAt": "2026-07-01T05:36:08.305Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "32f88a03-37e7-4a47-b3e2-d828d807e1b8",
+    "displayDate": "2026-07-01",
+    "version": "1.0.0-dev.28",
+    "title": "Version Badge Resolves on Public Pages",
+    "message": "The version badge in the navbar and home page now shows the correct version immediately, without requiring login first.",
+    "whatChanged": [
+      {
+        "text": "Version badge now fetches from the changelog API on all pages including the home page and login screen"
+      },
+      {
+        "text": "Removed unnecessary authentication gate — the changelog endpoint is already public"
+      },
+      {
+        "text": "Fixed \"Session Expiring Soon\" modal incorrectly appearing on public pages when a previous session had expired"
+      }
+    ],
+    "type": "patch",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-07-01T06:22:18.655Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "bc62a856-1b1b-41e8-8b6f-8a26db59daed",
+    "displayDate": "2026-07-01",
+    "version": "1.0.0-dev.29",
+    "title": "Datepicker No Longer Clipped Inside Modals",
+    "message": "The date picker calendar now displays fully when opened inside a modal dialog, instead of being cut off by the modal boundary.",
+    "whatChanged": [
+      {
+        "text": "Calendar dropdown now renders above all other content via a portal"
+      },
+      {
+        "text": "Fixed positioning ensures the calendar appears directly below the trigger button regardless of scroll or modal context"
+      },
+      {
+        "text": "Outside-click dismissal still works correctly with the portal"
+      }
+    ],
+    "type": "patch",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-07-01T06:31:40.529Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "5a4a17ae-8a53-4f0a-91f8-8cd104dc2e59",
+    "displayDate": "2026-07-01",
+    "version": "1.0.0-dev.30",
+    "title": "HTTPS Certificate Loading for Compiled Builds",
+    "message": "Compiled (pkg) builds now load the PFX certificate correctly. A clear error message is shown if the certificate file is missing instead of a silent exit.",
+    "whatChanged": [
+      {
+        "text": "Removed unused PEM key/cert fallback that caused pkg build failures"
+      },
+      {
+        "text": "PFX certificate filename is now configurable via PFX_FILENAME env var"
+      },
+      {
+        "text": "Certificate directory resolves relative to the executable in compiled builds (certs/ must sit next to the .exe)"
+      },
+      {
+        "text": "Server prints a visible error and exits cleanly when the PFX file is not found instead of crashing silently"
+      }
+    ],
+    "type": "fix",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-07-01T07:28:46.715Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "8e124c42-a212-4afe-b027-134d824b8d76",
+    "displayDate": "2026-07-01",
+    "version": "1.0.0-dev.31",
+    "title": "Changelog Store Works in Compiled Builds",
+    "message": "Version History now loads and saves correctly when running as a compiled executable. Previously the encrypted store could not be read or written in packaged deployments.",
+    "whatChanged": [
+      {
+        "text": "Changelog data directory now resolves next to the executable in compiled (pkg) builds instead of inside the read-only snapshot"
+      },
+      {
+        "text": "Normal development runs are unaffected — data/ still resolves to the project root"
+      }
+    ],
+    "type": "patch",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-07-14T09:35:45.800Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "53684450-611d-42f2-b0bf-ee358c0a76b8",
+    "displayDate": "2026-07-14",
+    "version": "1.0.0-dev.32",
+    "title": "Reliability Layer & Audit Log Fallback",
+    "message": "Batch saves and emails now survive outages instead of silently failing — failed rows are reported, emails retry with backup recipients, and audit logging works even without a database table by writing to daily text files.",
+    "whatChanged": [
+      {
+        "text": "Batch writes retry transient database failures and report per-row success/failure instead of returning a false success"
+      },
+      {
+        "text": "Outbound emails retry automatically and fall back to configured backup recipients; delivery failures are surfaced, never dropped"
+      },
+      {
+        "text": "Audit logs fall back to text files under logs/Main (year/month/day) when no audit table exists — db, file, and auto storage modes",
+        "items": [
+          "Audit table name now configurable (dev/prod defaults built in)"
+        ]
+      },
+      {
+        "text": "Database driver outages now return proper 503/504 responses instead of a generic 500"
+      },
+      {
+        "text": "New Email Failure dialog shows undelivered content so operators can capture it before dismissing"
+      },
+      {
+        "text": "Upload verify-status components made template-generic with app-extensible conflict types"
+      },
+      {
+        "text": "Removed product-specific code from the template (QR stub PDF, billing/settlement config, branded navigation)"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Fable",
+      "Claude Sonnet"
+    ],
+    "createdAt": "2026-07-14T09:36:28.634Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "9ae4c0ec-258c-4c8c-a496-d96980ea8617",
+    "displayDate": "2026-07-14",
+    "version": "1.0.0-dev.33",
+    "title": "Docs & Home Pages Adapt to All Palettes",
+    "message": "Getting Started guides and the landing page now stay readable under every personalization palette. Previously, light palettes made headings, highlighted code, and the entire home hero fade into the background.",
+    "whatChanged": [
+      {
+        "text": "Accent-coloured heading words (Zephyra, Mira, CORS) now use contrast-checked colours on every palette"
+      },
+      {
+        "text": "Home hero badge, title, subtitle, and buttons adapt to the palette gradient instead of assuming white text"
+      },
+      {
+        "text": "Inline code highlights and demo credentials in the guides stay legible on light and dark palettes"
+      },
+      {
+        "text": "Icons, links, and stat cards on the home page use contrast-safe accent colours"
+      },
+      {
+        "text": "Dashboard welcome name and Version History heading fixed by the same change"
+      }
+    ],
+    "type": "patch",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Fable",
+      "Claude Sonnet"
+    ],
+    "createdAt": "2026-07-14T09:37:04.442Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "5b80ffa9-f723-4cc1-94d1-e1df565649b3",
+    "displayDate": "2026-07-14",
+    "version": "1.0.0-dev.34",
+    "title": "Windows Service Auto-Start for the Backend",
+    "message": "The backend now installs as a Windows service that starts automatically after every server reboot and restarts itself after a crash. Fatal startup errors are now printed with their cause instead of exiting silently.",
+    "whatChanged": [
+      {
+        "text": "New deploy/winsw kit installs backend.exe as a Windows service",
+        "items": [
+          "Starts automatically on reboot (Automatic, Delayed Start)",
+          "Restarts itself 10 seconds after a crash",
+          "Service account credentials prompted at install, never stored"
+        ]
+      },
+      {
+        "text": "Fatal startup errors (e.g. port already in use) now print their cause instead of exiting silently"
+      },
+      {
+        "text": "Compiled exe finds its .env and writes logs next to itself, regardless of how it is started"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-07-14T09:37:49.485Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "61b7b2e2-ed63-4eae-86d4-723d94321099",
+    "displayDate": "2026-07-14",
+    "version": "1.0.0-dev.35",
+    "title": "Server Deployment Compatibility Fix",
+    "message": "Fixed compiled backend failing to connect to Oracle on servers with alternate Instant Client DLL naming. Build now auto-deploys native addons alongside the executable.",
+    "whatChanged": [
+      {
+        "text": "Fixed Oracle Thick mode validation rejecting servers with oraociei.dll (v23.x early builds)"
+      },
+      {
+        "text": "Added postbuild script that auto-copies native addons (oracledb, argon2) to dist/",
+        "items": [
+          "Auto-discovers binaries by scanning node_modules — no hardcoded versions",
+          "Filters to win32-x64 platform only"
+        ]
+      },
+      {
+        "text": "Removed insecure .env resolution path that could bake secrets into compiled exe"
+      },
+      {
+        "text": "Isolated jsPDF and dependencies into a lazy-loaded chunk (~150 kB gzip saved from initial load)"
+      },
+      {
+        "text": "Fixed Vite chunk splitting to correctly separate react-router from react core"
+      }
+    ],
+    "type": "patch",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-07-14T09:38:21.343Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "ae440085-707d-4ea6-9918-2bbdccf5c7d5",
+    "displayDate": "2026-07-15",
+    "version": "1.0.0-dev.36",
+    "title": "Navigation Crash Recovery",
+    "message": "Navigating to documentation pages no longer shows a blank screen. The app now recovers from errors automatically and shows a friendly fallback instead of going blank, and the Getting Started docs are back in the signed-out sidebar.",
+    "whatChanged": [
+      {
+        "text": "Fixed blank page when navigating between pages — errors now show a recovery screen with a \"Try again\" option instead of an empty screen"
+      },
+      {
+        "text": "App auto-reloads once when a new deployment makes old page files stale, removing the need to refresh manually"
+      },
+      {
+        "text": "Error reports now reach the observability dashboard immediately instead of waiting up to 30 seconds (previously lost if the tab was closed)"
+      },
+      {
+        "text": "Restored the \"Getting Started\" and \"About\" sections in the sidebar for signed-out visitors"
+      }
+    ],
+    "type": "fix",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Fable",
+      "Claude Sonnet"
+    ],
+    "createdAt": "2026-07-15T01:45:25.388Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "2303681b-92db-402c-9cb7-37d050002545",
+    "displayDate": "2026-07-15",
+    "version": "1.0.0-dev.37",
+    "title": "Copyable Request ID for Support Tracing",
+    "message": "Error alerts and the email-delivery-failure dialog can now show a one-click-to-copy Request ID, so a failed operation can be quoted to support and traced to the exact incident in the audit logs.",
+    "whatChanged": [
+      {
+        "text": "Added a shared, click-to-copy Request ID control with a copy icon that confirms when copied"
+      },
+      {
+        "text": "Surfaced the Request ID in the \"Email delivery failed\" dialog, placed under the recipient count"
+      },
+      {
+        "text": "Unified the Request ID display across error alerts, the error screen, and the email-failure dialog into one consistent control"
+      },
+      {
+        "text": "Wired the Request ID through the email-delivery-failure helper so future flows can pass it straight to the dialog"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-07-15T10:01:03.447Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "f656fb19-d34e-4ccd-84c8-7eecfe311c29",
+    "displayDate": "2026-07-16",
+    "version": "1.0.0-dev.38",
+    "title": "SMTP Custom CA Certificate Support",
+    "message": "Email delivery now works with internal certificate authorities. Set SMTP_CA_FILE to the CA filename in certs/ to resolve \"unable to get local issuer certificate\" errors.",
+    "whatChanged": [
+      {
+        "text": "SharedTransporter loads a custom CA .pem from certs/ when SMTP_CA_FILE is set"
+      },
+      {
+        "text": "Resolution mirrors PFX_FILENAME pattern (pkg build → next to exe, dev → project root)"
+      },
+      {
+        "text": "Graceful fallback when file is missing — logs warning, uses system CA bundle"
+      },
+      {
+        "text": "Added SMTP_CA_FILE to .env.example with documentation"
+      }
+    ],
+    "type": "patch",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-07-16T06:54:09.602Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "0c9db1aa-1f83-4d4e-950b-346e008756b3",
+    "displayDate": "2026-07-16",
+    "version": "1.0.0-dev.39",
+    "title": "Structured Error Alert Layout",
+    "message": "API error alerts now display a clear layered layout — title at top, message body, and metadata footer — matching the backend's error envelope for faster debugging.",
+    "whatChanged": [
+      {
+        "text": "Error alerts show the HTTP status title as a bold heading"
+      },
+      {
+        "text": "HTTP code and error type paired in a metadata footer (e.g. \"401 · AuthenticationError\")"
+      },
+      {
+        "text": "Request ID copy icon scales to match surrounding text size"
+      },
+      {
+        "text": "Request ID copy button works reliably on all click targets"
+      },
+      {
+        "text": "ErrorBoundary wraps request ID in a distinct card with dark mode support"
+      },
+      {
+        "text": "extractApiError now surfaces title and code from the backend response"
+      }
+    ],
+    "type": "refactor",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-07-16T06:54:37.380Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "f91fd1bc-6be5-4511-94cd-44075cb96d2d",
+    "displayDate": "2026-07-16",
+    "version": "1.0.0-dev.40",
+    "title": "File-Based Audit Log Query Support",
+    "message": "Audit logs are now fully visible in the dashboard when using file-based storage mode — no Oracle table required.",
+    "whatChanged": [
+      {
+        "text": "Audit log file model now reads and queries JSON-lines files",
+        "items": [
+          "Supports pagination, filtering, aggregation, and latest-record detection",
+          "In-memory filter matching covers date range, regex, $or, and exact equality"
+        ]
+      },
+      {
+        "text": "Stats cards (Total Requests, Success, Error rates, etc.) populate from file data"
+      },
+      {
+        "text": "SSE live-update poller detects new file-based records"
+      },
+      {
+        "text": "Delete range removes entire day directories and reports accurate row counts"
+      },
+      {
+        "text": "Safety caps prevent OOM: files > 50 MB skipped, no-date queries scan today only"
+      },
+      {
+        "text": "Updated unit tests to verify file model delegation instead of stub assertions"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-07-16T06:56:01.561Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "4a2a4664-a680-4981-bacd-c7f724ad4173",
+    "displayDate": "2026-09-03",
+    "version": "1.0.0-dev.41",
+    "title": "Design System Refresh",
+    "message": "Every screen now uses the component library in the state proven by nine months of production traffic, and the error pages finally render with their intended colours.",
+    "whatChanged": [
+      {
+        "text": "Error pages rebuilt with per-status illustrations",
+        "items": [
+          "Added the 74-variable colour palette they depend on, in both light and dark",
+          "Without it every error screen was drawing with undefined colours"
+        ]
+      },
+      {
+        "text": "Refreshed charts, form controls, alerts and layout chrome"
+      },
+      {
+        "text": "Refreshed 36 core interface primitives"
+      },
+      {
+        "text": "Added the full app icon set and web manifest"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus 5"
+    ],
+    "createdAt": "2026-09-03T09:03:40.930Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "90a881c2-4ec9-4b57-bd60-3f6eaac41ecb",
+    "displayDate": "2026-09-03",
+    "version": "1.0.0-dev.42",
+    "title": "Request Lifecycle and Boot Safety",
+    "message": "Closes a set of faults that were invisible while they happened — the app looked healthy in every one of them. Sessions now expire cleanly, a stalled server no longer hangs the login screen, and a misconfigured deployment fails at build time instead of silently at runtime.",
+    "whatChanged": [
+      {
+        "text": "Sign-in screen can no longer hang forever on a stalled server",
+        "items": [
+          "Requests that are accepted but never answered now time out",
+          "Previously the loading screen stayed up indefinitely"
+        ]
+      },
+      {
+        "text": "Session expiry is reliable in a background tab",
+        "items": [
+          "Countdown now reads the clock instead of counting ticks, which browsers drop when a tab is not in front",
+          "Expiry runs exactly once instead of racing itself"
+        ]
+      },
+      {
+        "text": "A page left open across a deployment recovers itself",
+        "items": [
+          "It reloads once to pick up the new version rather than showing a blank screen"
+        ]
+      },
+      {
+        "text": "Stale data now refreshes on screens that are already open",
+        "items": [
+          "Previously only the next visit to a screen saw the update"
+        ]
+      },
+      {
+        "text": "A misconfigured production build now fails loudly",
+        "items": [
+          "A missing or insecure API address used to produce a build that looked fine and was completely dead once deployed"
+        ]
+      },
+      {
+        "text": "Request traces distinguish never-signed-in from dropped-cookie from tampered-cookie",
+        "items": [
+          "Credentials themselves are never written to a log"
+        ]
+      },
+      {
+        "text": "Server refuses to start in production without its allowed-origins list"
+      },
+      {
+        "text": "Scheduled jobs can no longer run on more than one worker at a time"
+      }
+    ],
+    "type": "fix",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus 5"
+    ],
+    "createdAt": "2026-09-03T09:03:40.945Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "d59ceb67-43b8-424d-b88e-51d158de0d01",
+    "displayDate": "2026-09-03",
+    "version": "1.0.0-dev.43",
+    "title": "Exact-Decimal Money Support",
+    "message": "Adds multi-currency money handling that never rounds. Amounts are exact from entry through storage to export, and the two operations that cannot be exact — division and splitting — now hand back the remainder instead of quietly losing it.",
+    "whatChanged": [
+      {
+        "text": "Money is held exactly, never as a decimal approximation",
+        "items": [
+          "Addition, subtraction and multiplication are exact at any size",
+          "An amount carrying more precision than can be stored is rejected, never silently rounded to fit"
+        ]
+      },
+      {
+        "text": "Splitting an amount always adds back up to the original",
+        "items": [
+          "Dividing 100 three ways distributes the last unit rather than losing it",
+          "The same split run twice gives the same answer, so a re-run of a report matches to the last unit"
+        ]
+      },
+      {
+        "text": "Division states its precision up front and returns the remainder"
+      },
+      {
+        "text": "Fixed rounding that was happening inside the database driver",
+        "items": [
+          "Exact values were being converted to approximations before any of our code saw them",
+          "The rule is derived from the column definition, so a new money column is protected automatically"
+        ]
+      },
+      {
+        "text": "Multi-currency support with conversion at display and export time",
+        "items": [
+          "Currency codes are stored, never symbols, so no character can be corrupted by a database charset",
+          "Historical figures convert at the rate that applied on their own date, so a past statement never changes value"
+        ]
+      },
+      {
+        "text": "Repeat-safe money operations — a retried request cannot post twice"
+      },
+      {
+        "text": "Tamper-evident records share one definition between signing and checking"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus 5"
+    ],
+    "createdAt": "2026-09-03T09:03:40.951Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "520a7e81-d530-4fe3-b596-4c633b8382d6",
+    "displayDate": "2026-09-03",
+    "version": "1.0.0-dev.44",
+    "title": "Template Identity Restore",
+    "message": "Removes another project's identity and domain code that arrived with the component refresh. Navigation links all resolve again, and a build now produces a correctly named executable.",
+    "whatChanged": [
+      {
+        "text": "Restored the project's own name, version and build output name",
+        "items": [
+          "Builds were producing an executable named after a different project",
+          "Restored a dependency that had been dropped while still in use, and an archiving library that had been downgraded",
+          "Removed 14 script shortcuts pointing at files that do not exist here"
+        ]
+      },
+      {
+        "text": "Every navigation link now leads somewhere",
+        "items": [
+          "The menu listed 22 destinations of which only 3 existed",
+          "Observability and the new money reference page are now reachable"
+        ]
+      },
+      {
+        "text": "Removed 31 unused files belonging to the other project",
+        "items": [
+          "One of them referenced a file absent from this repository, so it could never have loaded"
+        ]
+      },
+      {
+        "text": "Made the shared upload vocabulary generic instead of canteen-specific"
+      },
+      {
+        "text": "Removed the other project's branding from four on-screen messages"
+      }
+    ],
+    "type": "refactor",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus 5"
+    ],
+    "createdAt": "2026-09-03T09:03:40.960Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "294cbd53-6cc3-4a29-93d8-7e41204ed1dd",
+    "displayDate": "2026-09-03",
+    "version": "1.0.0-dev.45",
+    "title": "Money Test Suite — All Green",
+    "message": "1,187 backend tests and 30 frontend tests pass. The frontend had no test suite at all before this; the money rules are now enforced by tests rather than by convention.",
+    "whatChanged": [
+      {
+        "text": "Backend — 11 new suites, 1,187 tests passing",
+        "items": [
+          "Money splitting proven to balance across randomised inputs and to be order-independent",
+          "Rejection cases covered: excess precision refused rather than rounded, oversized amounts survive a full save-and-reload",
+          "Database driver proven to hand back exact money while leaving counts and identifiers alone"
+        ]
+      },
+      {
+        "text": "Frontend — test harness stood up from nothing, 30 tests passing"
+      },
+      {
+        "text": "Fixed a flaw in the status-code checker itself",
+        "items": [
+          "Any error message containing a comma was misread, which would have hidden real problems"
+        ]
+      },
+      {
+        "text": "Documented the money rules, storage formats and accounting constraints"
+      },
+      {
+        "text": "Added security-advisory ledgers and deployment runbooks"
+      }
+    ],
+    "type": "test",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus 5"
+    ],
+    "createdAt": "2026-09-03T09:03:40.966Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "e8ef6610-c60f-481b-a1b0-c2071d7dbd49",
+    "displayDate": "2026-09-04",
+    "version": "1.0.0-dev.46",
+    "title": "Help Center, Documentation and Test Coverage",
+    "message": "Adds a searchable Help Center with a floating assistant available on every page, backed by the template's first full documentation set and a frontend test suite that grew from 30 to 554 tests.",
+    "whatChanged": [
+      {
+        "text": "Added a Help Center at /about/help with category browsing and search",
+        "items": [
+          "Floating assistant on every page, including sign-in",
+          "Deterministic lookup over a static corpus — no model, no network call",
+          "Hidden for automation roles and on the Help Center page itself"
+        ]
+      },
+      {
+        "text": "Documented the template end to end — 13 technical guides with diagrams",
+        "items": [
+          "Authentication, error handling, data layer, money and caching",
+          "Logging, metrics, changelog, admin management, boot and build"
+        ]
+      },
+      {
+        "text": "Grew frontend test coverage from 1 file to 32 across six categories",
+        "items": [
+          "Added integration, security, performance, reliability and chaos suites",
+          "Locked the frontend/backend status-code contract with a parity test",
+          "554 frontend tests and 1,187 backend tests passing"
+        ]
+      },
+      {
+        "text": "Fixed overlapping page furniture on the landing and dashboard screens"
+      },
+      {
+        "text": "Corrected developer documentation that disagreed with the code",
+        "items": [
+          "Access-control roles are strings; the numeric form denied everyone",
+          "The documented middleware chain was missing the CSRF protection step"
+        ]
+      },
+      {
+        "text": "Hardened the demo-account seeder against signature drift"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus 5"
+    ],
+    "createdAt": "2026-09-04T16:19:53.630Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "003b6a10-301d-4cdf-84c0-bb36f0d745e8",
+    "displayDate": "2026-10-29",
+    "version": "1.0.0-dev.47",
+    "title": "Hardened Platform Re-sync and Template Clean-up",
+    "message": "Brings the hardened backend runtime, security and admin tooling back into the template, removes every source-project reference, and rewrites the developer documentation against the actual code.",
+    "whatChanged": [
+      {
+        "text": "Re-synced the hardened platform runtime",
+        "items": [
+          "Cluster supervisor, graceful shutdown and server run marker",
+          "Live health stream, readiness probes and server alert e-mails",
+          "Backup, purge and restore with backup tokens and delete votes"
+        ]
+      },
+      {
+        "text": "Strengthened authentication",
+        "items": [
+          "Access tokens carry type, audience and issuer claims",
+          "Refresh-token rotation with reuse detection and revocation",
+          "A missing refresh cookie now reports REFRESH_TOKEN_MISSING",
+          "CHANGELOG_ENCRYPTION_KEY must be 64 hex characters at boot"
+        ]
+      },
+      {
+        "text": "Made admin management template-neutral",
+        "items": [
+          "Roles are SUPER_ADMIN, ADMIN and USER only",
+          "API fields renamed from empId/empRole to username/role",
+          "Unblock-IP validates the address before acting"
+        ]
+      },
+      {
+        "text": "Removed source-project code, wording and dead paths",
+        "items": [
+          "Domain features, tables, roles and version history stripped",
+          "Duplicate metrics page and calls to missing routes removed",
+          "Both .env.example files audited against the code; default port 2108"
+        ]
+      },
+      {
+        "text": "Rewrote all 13 developer guides from the current source"
+      },
+      {
+        "text": "Fixed the advancedChunks build warning and aligned licences to Apache-2.0",
+        "items": [
+          "1,269 backend tests and 555 frontend tests passing"
+        ]
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "GitHub Copilot"
+    ],
+    "createdAt": "2026-10-29T04:31:43.742Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "82e227f3-ba1b-4e03-beaf-0532c990a5c4",
+    "displayDate": "2026-11-09",
+    "version": "1.0.0-dev.48",
+    "title": "Outage Lock, Recipient Fix and Release Gate",
+    "message": "While the server is unavailable the page now pauses and fades its controls, counts down, and moves you to the Service Unavailable screen, which returns you to your page once the server is back. Alert e-mails now go to the right recipients during a database outage.",
+    "whatChanged": [
+      {
+        "text": "Added an outage lock with a countdown and auto-redirect",
+        "items": [
+          "Controls fade and pause while the server is restarting or unreachable",
+          "Theme toggle, close buttons, notices and the status banner stay usable",
+          "\"Redirecting in Ns\" countdown, then the 523 page with a safe return path",
+          "Help Center article explains the paused page"
+        ]
+      },
+      {
+        "text": "Fixed (proven): server alert recipients follow the database state (before: opt-ins and SERVER_NOTIFY_TO were mixed)",
+        "items": [
+          "Database opt-ins while the database answers; SERVER_NOTIFY_TO only when it is down",
+          "Recipient lookup is time-bounded and skips an unhealthy pool",
+          "Critical alert e-mails show the level and a readable timestamp"
+        ]
+      },
+      {
+        "text": "Hardened the alert notifier",
+        "items": [
+          "Acknowledgements are re-hydrated on each tick until the database answers",
+          "Boot logs a warning when the Oracle clock offset differs from DB_TIMEZONE_OFFSET_MINUTES"
+        ]
+      },
+      {
+        "text": "Added a release changelog gate",
+        "items": [
+          "verify-changelog-release script, pre-push hook and tag workflow",
+          "Rejects shared prerelease versions, a stale newest entry and out-of-order dates"
+        ]
+      },
+      {
+        "text": "No database update",
+        "items": [
+          "1,510 backend tests and 958 frontend tests passing"
+        ]
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "GitHub Copilot"
+    ],
+    "createdAt": "2026-11-09T03:53:26.516Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "050c93d1-8696-4998-8e76-a62b11e484b2",
+    "displayDate": "2026-11-16",
+    "version": "1.0.0-dev.49",
+    "title": "Development and Checks Use Node.js 26 LTS",
+    "message": "Development and the automatic release check now run on Node.js 26 LTS (26.13.1 or later), the November 11, 2026 security release. The packaged server still runs Node.js 24 for now.",
+    "whatChanged": [
+      {
+        "text": "Moved development and CI to Node.js 26 LTS",
+        "items": [
+          "The release check on GitHub runs on Node.js 26 instead of 24",
+          "Backend and Frontend both require Node.js 26.13.1 or later for development",
+          "Setup guides and developer notes name Node.js 26 LTS, and explain that the packaged server moves to Node.js 26 once its build tool offers 26.13.1 on npm"
+        ]
+      },
+      {
+        "text": "The packaged server (backend.exe) still targets Node.js 24; that changes in a later release"
+      },
+      {
+        "text": "No database update"
+      }
+    ],
+    "type": "chore",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-11-15T03:14:00.696Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "9275f4b1-7473-411c-8439-5ed092c72ebd",
+    "displayDate": "2026-11-16",
+    "version": "1.0.0-dev.50",
+    "title": "Read Requests Carrying a Body Are Refused",
+    "message": "The server now refuses a page read (GET or HEAD) that carries a request body, before sign-in is checked. This closes the part of the November Node.js HTTPS memory leak (CVE-2026-123864) that live-updating pages could trigger.",
+    "whatChanged": [
+      {
+        "text": "Fixed (proven): a GET or HEAD with a request body is answered 400 (BodyNotAllowedError) and the connection is closed (before: the health live-update stream, which needs no sign-in, opened while the body was still arriving)",
+        "items": [
+          "Checked in the first security filter step, before sign-in, the body readers and every page, so all live-updating pages and file downloads are covered; the middleware order is unchanged",
+          "Requests already refused for other reasons keep their answer and strike; this refusal adds no strike, so users behind one shared proxy address cannot be locked out together",
+          "Normal reads are unaffected; \"Content-Length: 0\" still passes",
+          "The warning line names the method, path and address only, never header or body values",
+          "Can be turned off without a rebuild: SECURITY_FILTER_REJECT_GET_BODY=false, then restart (documented in .env.example)"
+        ]
+      },
+      {
+        "text": "Tests: 24 new (14 unit cases, 7 over a raw connection); 15 failed before the fix, all pass after. Backend suite 1534/1534"
+      },
+      {
+        "text": "No database update"
+      }
+    ],
+    "type": "security",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [],
+    "createdAt": "2026-11-15T03:14:01.696Z",
+    "updatedAt": "2026-11-15T03:14:00.704Z"
+  },
+  {
+    "id": "098f8798-dfe7-4f1c-9798-87fc7a7d0c05",
+    "displayDate": "2026-11-21",
+    "version": "1.0.0-dev.51",
+    "title": "Runs Fully on Bun",
+    "message": "The backend and frontend now run on Bun: development, tests, scripts and the production server. The Windows executable is built with Bun and carries its own runtime, so the server needs nothing else installed.",
+    "whatChanged": [
+      {
+        "text": "Bun replaces npm and Node.js as the package manager, runtime and test runner for both apps",
+        "items": [
+          "Lockfiles are now bun.lock; both apps pin Bun 1.4.5",
+          "CI, the pre-push release check and the Linux service file run Bun"
+        ]
+      },
+      {
+        "text": "The Windows executable is built with Bun instead of pkg (bun run build; build:host for a local test build)",
+        "items": [
+          "Email templates, the docs freshness snapshot and the Oracle and Argon2 native parts are placed beside the executable; the build fails if any is missing",
+          "Logs, data, certificates, docs and .env are always found beside the executable, wherever the service starts it",
+          "Log lines still name the source file and line"
+        ]
+      },
+      {
+        "text": "Email timestamps keep their exact format on the new runtime (\"Nov 3, 2026, 2:32 PM\")"
+      },
+      {
+        "text": "Fixed a high-severity redirect advisory in a frontend dependency; dependency audits for both apps are clean"
+      },
+      {
+        "text": "Not yet checked on a Windows server: the executable itself, the service stop, Oracle Thick mode and clustering (keep clustering off on Windows until checked)"
+      },
+      {
+        "text": "Tests: 7 new. Backend 1540/1541 (one long-standing flaky load test), frontend 958/958"
+      },
+      {
+        "text": "No database update"
+      }
+    ],
+    "type": "chore",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus 5"
+    ],
+    "createdAt": "2026-11-21T11:21:50.355Z",
+    "updatedAt": "2026-11-21T11:21:50.355Z"
+  },
+  {
+    "id": "0caca94d-e413-4115-b7e0-3474fa03c5cf",
+    "displayDate": "2026-11-22",
+    "version": "1.0.0-dev.52",
+    "title": "Backend Rewritten in TypeScript",
+    "message": "The backend is now written in TypeScript and checked for type errors before it ships, so a whole class of mistakes is caught while coding instead of in production. Behaviour is unchanged apart from a few fixes the type checker found.",
+    "whatChanged": [
+      {
+        "text": "Every backend source file is TypeScript (server.ts and all of src/), checked in strict mode with zero errors",
+        "items": [
+          "Code uses standard import/export modules instead of require()",
+          "bun run typecheck is the type gate; lint checks TypeScript too",
+          "Startup steps that must run first (settings, time zone, secret check, cache setup) run in a fixed order"
+        ]
+      },
+      {
+        "text": "Loosely typed values kept to a minimum",
+        "items": [
+          "About 1,400 untyped spots were replaced with real types; each change was verified against the whole project",
+          "Data from outside the server (requests, messages between cluster workers, parsed files) is checked before it is used",
+          "Some untyped values remain where the shape genuinely cannot be known, mainly the database query helpers"
+        ]
+      },
+      {
+        "text": "Fixed: a CSRF token sent in a form body was never read; only the request header was checked. Both are accepted now"
+      },
+      {
+        "text": "Fixed: backup vote times are dates, not text, so the demo list sorts them correctly"
+      },
+      {
+        "text": "Stricter handling of bad requests",
+        "items": [
+          "A repeated or nested query value (?a=1&a=2) is ignored instead of reaching the server logic",
+          "A request that somehow reaches a signed-in-only action without a session is refused (401)"
+        ]
+      },
+      {
+        "text": "Production build unchanged: the Windows executable still builds and runs the same way"
+      },
+      {
+        "text": "Tests: Backend 1541/1541 (two timing-sensitive tests occasionally fail and pass on rerun)"
+      },
+      {
+        "text": "No database update"
+      }
+    ],
+    "type": "refactor",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus 5"
+    ],
+    "createdAt": "2026-11-21T16:10:47.426Z",
+    "updatedAt": "2026-11-21T16:10:47.426Z"
+  },
+  {
+    "id": "c648a03e-783c-45ec-8f99-1b54d7d9ffc3",
+    "displayDate": "2026-11-22",
+    "version": "1.0.0-dev.53",
+    "title": "Database Helper Fixes: Locks, Timestamps, Linked Deletes",
+    "message": "Four faults in the database helper were proven on a real Oracle database and fixed, so row locks, precise timestamps and linked-table checks now work as documented.",
+    "whatChanged": [
+      {
+        "text": "Fixed (proven): counting rows inside a transaction committed it early and released its row locks"
+      },
+      {
+        "text": "Fixed (proven): asking for the first matching row with a lock was refused by Oracle (ORA-02014); a lock can now also name its column and a wait time"
+      },
+      {
+        "text": "Fixed (proven): a delete or update that checks a linked table failed with ORA-00904"
+      },
+      {
+        "text": "Fixed (proven): a precise current-time stamp can now be requested ({ $type: \"timestamp\" }); the whole-second stamp is unchanged"
+      },
+      {
+        "text": "Tests: 17 new; 13 failed before the fix, all pass after"
+      },
+      {
+        "text": "No database update"
+      }
+    ],
+    "type": "fix",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus 5"
+    ],
+    "createdAt": "2026-11-21T19:16:42.884Z",
+    "updatedAt": "2026-11-21T21:01:44.791Z"
+  },
+  {
+    "id": "664db007-ba30-4cab-8d2e-2a6147afd7d5",
+    "displayDate": "2026-11-25",
+    "version": "1.0.0-dev.54",
+    "title": "Database Helper Brought Up to Mira 2.0",
+    "message": "The database helper now matches Mira 2.0: 43 more faults fixed, about ten of which returned wrong data with no error, and new report features. Every fix and feature was first proven on Oracle 19c in Mira, where all 50 business queries of its enterprise simulation now run through the helper.",
+    "whatChanged": [
+      {
+        "text": "Fixed (proven): a null comparison ({ $ne: null } / { $eq: null }) matched nothing; it is now IS NOT NULL / IS NULL"
+      },
+      {
+        "text": "Fixed (proven): $now was off by the difference between the app's and the database's time zones; it now compares in database time ($currentDate's value). withTimeZone: true keeps SYSTIMESTAMP for TIMESTAMP WITH TIME ZONE columns"
+      },
+      {
+        "text": "Fixed (proven): findOneAndUpdate / findOneAndReplace changed every matching row; they now lock and change exactly one"
+      },
+      {
+        "text": "Fixed (proven): a subquery, a CTE, a repeated $match or a lateral join filtering the same column could overwrite another filter's value"
+      },
+      {
+        "text": "Fixed (proven): bulkWrite on a transaction's collection committed on its own connection; it now joins the transaction"
+      },
+      {
+        "text": "Fixed (proven): with SKIP LOCKED and a limit, a second worker on a queue got nothing while free rows waited; a standalone locking read failed with ORA-01002 when rows were skipped"
+      },
+      {
+        "text": "Fixed (proven): views and materialized views from a filtered query (NJS-098), insertOne on a table without an ID column (ORA-00904), createTable with a default and NOT NULL (ORA-00907), a multi-stage $facet after another stage (ORA-32034), filter $case / $coalesce / $nullif (ORA-00920), $size, $match after $group, updateFromJoin literals with a dot, getIndexes on descending columns, isHealthy after closePool"
+      },
+      {
+        "text": "Fixed (proven): a pool queue timeout (NJS-040) is no longer retried on connection acquire (callers waited about 3x the timeout); the general retry policy is unchanged for other callers"
+      },
+      {
+        "text": "New: pipeline expressions nest anywhere; $abs $ceil $floor $round $trunc $mod; GREATEST / LEAST; $switch; $dateDiff / $dateAdd / $dateTrunc and date parts; column-to-column conditions; GROUPING flags for ROLLUP / CUBE"
+      },
+      {
+        "text": "New: $matchRecognize (row pattern matching); $connectBy stage and root / leaf / cycle columns; $lookup with a pipeline; outer lateral joins"
+      },
+      {
+        "text": "New: recursion that carries a calculation (withRecursiveCTE set / while / aggregate) and a series() row generator for numbers and calendars"
+      },
+      {
+        "text": "Error messages from the helper now show the value that was refused"
+      },
+      {
+        "text": "Tests: 6 tests that pinned the old behaviour updated (large $in lists are one collection bind, $now, message templates); backend suite 4876 of 4876"
+      },
+      {
+        "text": "No database update"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus 5"
+    ],
+    "createdAt": "2026-11-24T16:24:09.869Z",
+    "updatedAt": "2026-11-24T16:24:22.105Z"
+  },
+  {
+    "id": "e13cf9e8-26fb-4d1c-915c-e9d1ea7978e3",
+    "displayDate": "2026-11-26",
+    "version": "1.0.0-dev.55",
+    "title": "Database Helper Brought Up to Mira 2.1",
+    "message": "The database helper now matches Mira 2.1: typed tables, migrations, relations, JSON columns, timestamps and soft delete, optimistic locking and new statistics, all opt-in, plus seven proven fixes. Existing queries behave as before. Every feature was first proven in Mira on Oracle 19c and on Oracle 23ai in both driver modes.",
+    "whatChanged": [
+      {
+        "text": "New: statistics in $group ($countDistinct, $median, $stdDevPop / $stdDevSamp, $percentile, $push / $addToSet / $listAgg), LAG / LEAD defaults, IGNORE NULLS, RATIO_TO_REPORT, NULLS FIRST / LAST, and limit with ties"
+      },
+      {
+        "text": "New: typed tables (defineTable with t.* columns) with type-checked filters, inserts and updates; generateTableTypes() writes the definitions of existing tables"
+      },
+      {
+        "text": "New: migrations (createMigrator) with versioned files, a checksummed history, a lock against two deployments at once, and dry runs"
+      },
+      {
+        "text": "New: relations (hasMany / hasOne / belongsTo) and find().include(), fetching related rows in the same statement"
+      },
+      {
+        "text": "New: JSON columns (t.json()) with path filters and updates, $elemMatch, $push / $pull and a $jsonTable stage"
+      },
+      {
+        "text": "New: timestamps, soft delete (withDeleted, restore), hooks and validation on typed tables; optimistic locking with t.version()"
+      },
+      {
+        "text": "New: keyset paging with after(), for await streaming, the sql`…` tag (every value bound) and onQuery() statement events (never bind values)"
+      },
+      {
+        "text": "Fixed (proven): insertMany silently dropped columns that only later rows had, and failed (NJS-011) on Buffer values and on a column given as a number in one row and a string in another"
+      },
+      {
+        "text": "Fixed (proven): CLOB / BLOB values are now read as text / Buffer in both driver modes; in Thick mode they could not be read once the connection was released"
+      },
+      {
+        "text": "Fixed (proven): in Thick mode, dates written to TIMESTAMP WITH (LOCAL) TIME ZONE columns moved by the machine's UTC offset; sessions now open at UTC in both modes (ORA_SDTZ, unless already set). This app has no such columns and no session-time SQL"
+      },
+      {
+        "text": "Fixed (proven): explainPlan of a find() query failed in Thick mode (ORA-01036); $lateralJoin with a limit returned too few rows on Oracle 23ai"
+      },
+      {
+        "text": "New warning at startup: in Thick mode, a pool larger than UV_THREADPOOL_SIZE is logged, because calls waiting on row locks can then hang the process"
+      },
+      {
+        "text": "Changed: a filter key with a dot is now a path into a JSON column; this app has no dotted filter keys"
+      },
+      {
+        "text": "Tests: 1 test updated ($push is now a supported update operator) and 13 new message templates in the snapshot; backend suite 4876 of 4876; live check against Oracle (sign-in, admin list and search, audit log, data purge, integrity, changelog) all succeeded"
+      },
+      {
+        "text": "No database update"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus 5"
+    ],
+    "createdAt": "2026-11-25T21:06:29.221Z",
+    "updatedAt": "2026-11-25T21:06:29.221Z"
+  },
+  {
+    "id": "3d370db5-16b7-4aa5-8dc3-6754cdaee1b1",
+    "displayDate": "2026-11-29",
+    "version": "1.0.0-dev.56",
+    "title": "Database Layer Now Runs on the Mira 3.1 Package",
+    "message": "The database helper copied into this app is replaced by the published Mira package (@paunlagui/mira 3.1.1). Queries, models and the app's database API work as before; Mira now owns the pools, the driver, the health checks and the per-call limits, and brings 3.1's security, performance, chaos and reliability work.",
+    "whatChanged": [
+      {
+        "text": "Changed: the copied query library (src/utils/oracle-mongo-wrapper, about 12,000 lines) is gone; models import Mira through src/config/db.ts, and every query still goes through the app's adapter, so the request watchdog sees it and can cut it"
+      },
+      {
+        "text": "Changed: pools, retries, the health monitor and circuit breaker (now with a half-open recovery), the money-safe number reading and the Thick/Thin driver come from Mira; the app's adapter keeps the watchdog, the readiness probe and the pool metrics"
+      },
+      {
+        "text": "New: a per-call time limit. appDb calls are cut after 30 minutes (the watchdog's own ceiling for a database call; APP_CALL_TIMEOUT), so a background job on a dead connection no longer hangs forever; appDbBulk has no limit unless APP_BULK_CALL_TIMEOUT is set"
+      },
+      {
+        "text": "New (Mira 3.1): a database that stops answering can no longer hang a call, a pool open or a shutdown; errors say whether a write may have happened"
+      },
+      {
+        "text": "Security (Mira 3.1): five ways for text to reach SQL unescaped are fixed (views, $inSelect, grants, bind renaming) and the bind scanner can no longer be slowed by hostile input; this app passes no request input into filters unchecked"
+      },
+      {
+        "text": "Changed: node-oracledb 6.10 → 7.0.1 (one driver copy, staged beside the executable)"
+      },
+      {
+        "text": "Changed (development, Thin mode only): database sessions open in the computer's time zone instead of UTC, so JavaScript dates keep their time; production (Thick mode) is unchanged"
+      },
+      {
+        "text": "Tests: backend suite 4874 of 4874; tests that read the old copy's internals now check the package's behaviour; live check against Oracle (both pools, a model query, shutdown) succeeded; compiled build OK"
+      },
+      {
+        "text": "No database update"
+      }
+    ],
+    "type": "feat",
+    "authors": [
+      "John Moises Paunlagui"
+    ],
+    "coAuthors": [
+      "Claude Opus 5"
+    ],
+    "createdAt": "2026-11-29T09:58:50.537Z",
+    "updatedAt": "2026-11-29T09:58:50.537Z"
+  }
+]

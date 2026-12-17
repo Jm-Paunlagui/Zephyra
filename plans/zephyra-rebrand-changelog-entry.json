@@ -1,0 +1,20 @@
+{
+  "displayDate": "2026-12-17",
+  "version": "1.0.0-dev.85",
+  "title": "Welcome to Zephyra: New Name, Colours and Type",
+  "message": "The platform has a new name and look. It is now Zephyra, with a calm teal and orchid palette, the Inter and JetBrains Mono typefaces, and a new logo. Layouts, features and data are unchanged.",
+  "whatChanged": [
+    { "text": "Changed: the product is now called Zephyra across the app, emails, server alerts and documentation" },
+    { "text": "Changed: the main colour is now Westwind teal (#1A97A5) and the second colour is Orchid (#701E89); blue, turquoise, yellow and grey have new shades" },
+    { "text": "Changed: dark mode uses cool blue-grey surfaces instead of the old purple-tinted ones" },
+    { "text": "Changed: text now uses Inter, and code and IDs use JetBrains Mono; both are self-hosted" },
+    { "text": "New: the Streamline Z logo, with light, dark and white versions and new favicons" },
+    { "text": "Changed: the default palette in Personalize is now Zephyra, with Zephyra Orchid as the alternative; a saved palette choice carries over automatically" },
+    { "text": "Changed: accent text is darker in light mode so it meets the 4.5:1 contrast minimum" },
+    { "text": "New: a brand guide at docs/brand.md covering colours, type, logo use and email rules" },
+    { "text": "No database update" }
+  ],
+  "type": "refactor",
+  "authors": ["John Moises Paunlagui"],
+  "coAuthors": ["Claude Opus 5.5"]
+}

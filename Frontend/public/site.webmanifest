@@ -1,0 +1,21 @@
+{
+  "name": "Zephyra",
+  "short_name": "Zephyra",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "theme_color": "#0B6C7A",
+  "background_color": "#0B1016",
+  "display": "standalone"
+}

@@ -1,0 +1,2800 @@
+@import "tailwindcss";
+
+/* ─── Zephyra Design Tokens ─────────────────────────────────────────────── */
+/* Brand ramps primary-* (Westwind teal) and secondary-* (Orchid);           */
+/* luminance-matched to the previous ramps.                                  */
+@theme {
+    /* ── Primary (Westwind teal) ─────────────────────────────────────────── */
+    --color-primary-50: #eef9fa;
+    --color-primary-100: #95d4dd;
+    --color-primary-200: #62bdc9;
+    --color-primary-300: #3aa8b5;
+    --color-primary-400: #1a97a5; /* brand anchor */
+    --color-primary-500: #0e8191;
+    --color-primary-600: #0b6c7a;
+    --color-primary-700: #095663;
+    --color-primary-800: #07414c;
+    --color-primary-900: #052e36;
+    --color-primary-950: #031e24;
+
+    /* ── Secondary (Orchid) ──────────────────────────────────────────────── */
+    --color-secondary-50: #f8f0fb;
+    --color-secondary-100: #c07fd6;
+    --color-secondary-200: #a458c0;
+    --color-secondary-300: #8532a3;
+    --color-secondary-400: #701e89; /* brand anchor */
+    --color-secondary-500: #4e1465;
+    --color-secondary-600: #401054;
+    --color-secondary-700: #330c43;
+    --color-secondary-800: #260932;
+    --color-secondary-900: #19061f;
+    --color-secondary-950: #0f0313;
+
+    /* ── Blue (Accent) ───────────────────────────────────────────────────── */
+    --color-blue-50: #f1f7ff;
+    --color-blue-100: #b9d7fe;
+    --color-blue-200: #8dbefc;
+    --color-blue-300: #6aa7f5;
+    --color-blue-400: #5c9ff3; /* brand anchor */
+    --color-blue-500: #4988d6;
+    --color-blue-600: #3a70b2;
+    --color-blue-700: #2d598f;
+    --color-blue-800: #21426c;
+    --color-blue-900: #152c49;
+    --color-blue-950: #0a192b;
+
+    /* ── Turquoise (Accent) ──────────────────────────────────────────────── */
+    --color-turquoise-50: #effdf7;
+    --color-turquoise-100: #aaf7da;
+    --color-turquoise-200: #7bf0c8;
+    --color-turquoise-300: #53e5b8;
+    --color-turquoise-400: #30c79d; /* brand anchor */
+    --color-turquoise-500: #2baa86;
+    --color-turquoise-600: #228b6d;
+    --color-turquoise-700: #196c54;
+    --color-turquoise-800: #124d3c;
+    --color-turquoise-900: #092f24;
+    --color-turquoise-950: #041b14;
+
+    /* ── Yellow (Accent) ─────────────────────────────────────────────────── */
+    --color-yellow-50: #fbfdea;
+    --color-yellow-100: #e6eab6;
+    --color-yellow-200: #d6db86;
+    --color-yellow-300: #cdd260;
+    --color-yellow-400: #c2c640; /* brand anchor */
+    --color-yellow-500: #a6aa37;
+    --color-yellow-600: #898b2c;
+    --color-yellow-700: #6c6e22;
+    --color-yellow-800: #4f5119;
+    --color-yellow-900: #33340f;
+    --color-yellow-950: #1f2009;
+
+    /* ── Grey ────────────────────────────────────────────────────────────── */
+    --color-grey-50: #f7f9fc;
+    --color-grey-100: #edf0f4;
+    --color-grey-200: #d9dde3;
+    --color-grey-300: #c5cad1;
+    --color-grey-400: #a7aab0;
+    --color-grey-500: #75787e;
+    --color-grey-600: #5d6066;
+    --color-grey-700: #45484e;
+    --color-grey-800: #2d3036;
+    --color-grey-900: #171a20;
+    --color-grey-950: #0a0d13;
+
+    /* ── Danger — BOTH naming conventions ────────────────────────────────── */
+    --color-danger-50: #fef2f2;
+    --color-danger-100: #f0d3dc;
+    --color-danger-200: #eaabb6;
+    --color-danger-300: #e27a82;
+    --color-danger-400: #d82822;
+    --color-danger-500: #b82220;
+    --color-danger-600: #981c1a;
+    --color-danger-700: #781615;
+    --color-danger-800: #581010;
+    --color-danger-900: #3a0b0b;
+    --color-danger-950: #240606;
+    --color-danger-default: #d82822;
+    --color-danger-light: #f0d3dc;
+
+    /* ── Warn — BOTH naming conventions ──────────────────────────────────── */
+    --color-warn-50: #fffde6;
+    --color-warn-100: #ffee99;
+    --color-warn-200: #ffe566;
+    --color-warn-300: #ffdd33;
+    --color-warn-400: #ffd600;
+    --color-warn-500: #d9b600;
+    --color-warn-600: #b39600;
+    --color-warn-700: #8c7600;
+    --color-warn-800: #665600;
+    --color-warn-900: #403600;
+    --color-warn-950: #261f00;
+    --color-warn-default: #ffd600;
+    --color-warn-light: #ffee99;
+
+    /* ── Success — BOTH naming conventions ───────────────────────────────── */
+    --color-success-50: #f0fdf4;
+    --color-success-100: #adebc6;
+    --color-success-200: #81dfa8;
+    --color-success-300: #56d38a;
+    --color-success-400: #32cb70;
+    --color-success-500: #2aad5f;
+    --color-success-600: #228e4e;
+    --color-success-700: #1a703e;
+    --color-success-800: #12512d;
+    --color-success-900: #0b331d;
+    --color-success-950: #061e11;
+    --color-success-default: #32cb70;
+    --color-success-light: #adebc6;
+
+    /* ── Font ────────────────────────────────────────────────────────────── */
+    --font-sans: var(--font-brand), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: var(--font-brand-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* ── Radius (semantic; concentric rule: inner = max(floor, outer − inset)) ─
+       micro   highlight layers, tooltips, embedded buttons (control − 4 px inset)
+       control real controls: buttons, inputs, selects
+       control-lg  large controls, items inside a surface list (surface − 4 px inset)
+       surface cards, panels, menus, alerts
+       overlay modals, drawers, sheets                                         */
+    --radius-micro: 6px;
+    --radius-control: 10px;
+    --radius-control-lg: 12px;
+    --radius-surface: 16px;
+    --radius-overlay: 24px;
+    --radius-pill: 9999px;
+
+    /* ── Semantic spacing (4-pt half step; never overrides the numeric scale) ─ */
+    --spacing-hairline: 1px;
+    --spacing-inset-xs: 4px;
+    --spacing-inset-sm: 8px;
+    --spacing-inset-md: 16px;
+    --spacing-inset-lg: 24px;
+    --spacing-inset-xl: 32px;
+    --spacing-stack-xs: 4px;
+    --spacing-stack-sm: 8px;
+    --spacing-stack-md: 16px;
+    --spacing-stack-lg: 24px;
+    --spacing-stack-xl: 32px;
+    --spacing-inline-xs: 4px;
+    --spacing-inline-sm: 8px;
+    --spacing-inline-md: 12px;
+    --spacing-inline-lg: 16px;
+    /* Minimum touch target (Apple HIG 44 pt). */
+    --spacing-touch: 44px;
+}
+
+/* ─── CSS Custom Properties (runtime, not @theme) ──────────────────────── */
+:root {
+    /* Semantic non-pill text and grade-preserving metric pill labels. */
+    --success-foreground: #12512d;
+    --warn-foreground: #645400;
+    --danger-foreground: #781615;
+    --success-foreground-300: #275e54;
+    --success-foreground-400: #0a5729;
+    --success-foreground-500: #0a4b09;
+    --success-foreground-600: #073e07;
+    --warn-foreground-300: #8f3c00;
+    --warn-foreground-400: #594d10;
+    --warn-foreground-500: #374a00;
+    --warn-foreground-600: #303d0b;
+    --danger-foreground-300: #ab0f1b;
+    --danger-foreground-400: #970904;
+    --danger-foreground-500: #7e1716;
+    --danger-foreground-600: #6b1412;
+    /* Named-palette light tints — set by JS for named palettes, fallback white */
+    --color-light-surface: #ffffff;
+    --color-light-surface-alt: #f8fafb;
+
+    /* Gradient button tokens — brand defaults; overridden by JS for non-brand palettes */
+    --color-gradient-from: #0b6c7a;
+    --color-gradient-to: #701e89;
+    --color-gradient-text: #ffffff;
+
+    /* Zone-adaptive chrome foregrounds — brand defaults (both gradient ends are dark) */
+    --chrome-from-text: #ffffff;
+    --chrome-from-text-muted: rgba(255, 255, 255, 0.85);
+    --chrome-from-text-faint: rgba(255, 255, 255, 0.65);
+    --chrome-from-hover-bg: rgba(255, 255, 255, 0.12);
+    --chrome-from-hover-text: #ffffff;
+    --chrome-from-border: rgba(255, 255, 255, 0.25);
+    --chrome-from-glass-bg: rgba(255, 255, 255, 0.15);
+    --chrome-from-glass-border: rgba(255, 255, 255, 0.25);
+    --chrome-from-ring: rgba(255, 255, 255, 0.55);
+    --chrome-to-text: #ffffff;
+    --chrome-to-text-muted: rgba(255, 255, 255, 0.85);
+    --chrome-to-text-faint: rgba(255, 255, 255, 0.65);
+    --chrome-to-hover-bg: rgba(255, 255, 255, 0.12);
+    --chrome-to-hover-text: #ffffff;
+    --chrome-to-border: rgba(255, 255, 255, 0.25);
+    --chrome-to-glass-bg: rgba(255, 255, 255, 0.15);
+    --chrome-to-glass-border: rgba(255, 255, 255, 0.25);
+    --chrome-to-ring: rgba(255, 255, 255, 0.55);
+    --on-accent-text: #171a20; /* ink on #1a97a5 = 4.99:1; white would be 3.49 */
+    --on-accent-deep-text: #ffffff; /* white on primary-600 #0b6c7a (>= 4.5:1) */
+    --on-secondary-text: #ffffff;
+    --gradient-text-from: #0b6c7a; /* primary-600 — ≥3:1 on white */
+    --gradient-text-to: #701e89; /* secondary-400 — ≥3:1 on white */
+    --secondary-foreground: #701e89; /* secondary-400 — ≥4.5:1 on white */
+
+    /* Derived interaction tokens — brand defaults; overridden by JS for named palettes */
+    --accent: #1a97a5;
+    --accent-subtle: rgba(26, 151, 165, 0.08);
+    --accent-muted: rgba(26, 151, 165, 0.4);
+    --accent-on-dark: #62bdc9;
+    --shadow-tint: rgba(26, 151, 165, 0.04);
+    --border-subtle: rgba(0, 0, 0, 0.08);
+    --text-on-accent: #171a20;
+
+    /* Sidebar user card — light keeps a faint accent tint; dark uses a white
+       overlay (palette-agnostic) so the card lifts off the dark sidebar surface
+       instead of disappearing into it for low-chroma palettes. */
+    --side-card-bg: var(--accent-subtle);
+    --side-card-border: var(--border-subtle);
+
+    /* ── Surface elevation ladder (brand default — neutral grey) ─────────── */
+    --surface-0: #ffffff;
+    --surface-1: #f8fafb;
+    --surface-2: #f3f5f8;
+    --surface-3: #edf0f4;
+    --surface-4: #ffffff;
+    --border-elevation: rgba(0, 0, 0, 0.06);
+
+    /* ── Active state tokens (brand default — teal primary) ─────────────── */
+    --nav-active-text: #0b6c7a;
+    --nav-active-bg: rgba(26, 151, 165, 0.08);
+    --nav-active-border: #1a97a5;
+    --side-active-text: #0b6c7a;
+    --side-active-bg: rgba(26, 151, 165, 0.08);
+    --side-active-border: #1a97a5;
+    --nav-hover-bg: rgba(26, 151, 165, 0.04);
+    --side-hover-bg: rgba(26, 151, 165, 0.04);
+    /* ── Hover border + foreground contrast tokens (brand default) ─────────── */
+    --nav-hover-border: transparent;
+    --side-hover-border: transparent;
+    --accent-foreground: #0b6c7a; /* primary-600 — ≥ 4.5:1 on white */
+    --accent-icon: #0e8191; /* primary-500 — ≥ 3:1 on white */
+    --on-accent-icon-text: #ffffff; /* white foreground on #0e8191 (~4.6:1) */
+    /* Semantic icon-tile glyphs: >= 3:1 on their own /10-/20 tint, worst light surface.
+       Icons only (WCAG 1.4.11, 3:1) - NEVER use for text. Re-solved per palette by applyPaletteVars(). */
+    --success-icon: #1a703e; /* success-700 */
+    --warn-icon: #8c7600; /* warn-700 */
+    --danger-icon: #b82220; /* danger-500 */
+    /* Form-control focus border: DARK in light mode (WCAG 1.4.11) */
+    --field-border: var(--color-grey-300); /* soft resting border, one value for every control (owner) */
+    --field-focus-border: var(--accent-icon); /* palette-solved, >=3:1 on light surfaces */
+    --field-error-focus-border: var(--color-danger-500);
+
+    /* ── Button + icon-tile tokens (light) ────────────────────────────────────
+       Border/outline lightness follows the THEME (light -> dark borders), never
+       the palette. --btn-primary-bg / --btn-accent-bg (+ -fg) are overridden by
+       applyPaletteVars() with palette-solved, contrast-guaranteed values. */
+    /* Tinted brand buttons: light tint + dark label, border carries 1.4.11. -bg/-on are the SOLID fill (gradient stops, outline hover). */
+    --btn-primary-tint: color-mix(in srgb, var(--accent) 12%, transparent);
+    --btn-primary-tint-hover: color-mix(in srgb, var(--accent) 22%, transparent);
+    --btn-primary-fg: var(--accent-foreground);
+    --btn-primary-border: var(--accent-icon);
+    --btn-accent-tint: color-mix(in srgb, var(--color-secondary-400) 12%, transparent);
+    --btn-accent-tint-hover: color-mix(in srgb, var(--color-secondary-400) 22%, transparent);
+    --btn-accent-fg: var(--secondary-foreground);
+    --btn-accent-border: var(--secondary-foreground);
+    --btn-primary-bg: #0e8191;
+    --btn-primary-on: #ffffff;
+    --btn-accent-bg: #701e89;
+    --btn-accent-on: #ffffff;
+    --btn-solid-hover-brightness: 0.92;
+    --btn-neutral-fg: var(--color-grey-800);
+    --btn-neutral-border: var(--field-border);
+    --btn-neutral-border-hover: var(--color-grey-500);
+    --btn-neutral-bg-hover: var(--color-grey-100);
+    --btn-neutral-bg-active: var(--color-grey-200);
+    --btn-disabled-bg: var(--color-grey-200);
+    --btn-disabled-fg: var(--color-grey-500);
+    /* Server lock: mirrors the opacity-50 of BTN_DISABLED / Input / Select / Textarea. */
+    --server-lock-opacity: 0.5;
+    --btn-focus-ring: var(--color-grey-900);
+    --tile-bg: var(--surface-4);
+    --tile-border: var(--field-border);
+    --color-card-surface-border: rgba(26, 151, 165, 0.04);
+
+    /* ── Family foregrounds (blue/turquoise/yellow) — ≥ 4.5:1 on white ────── */
+    --blue-foreground: #1f6fc4; /* blue-on-white — ≥ 4.5:1 on white */
+    --turquoise-foreground: #12735a; /* turquoise-on-white — ≥ 4.5:1 on white */
+    --yellow-foreground: #6b6e12; /* yellow-on-white — ≥ 4.5:1 on white */
+    --on-blue-text: #171a20; /* ink foreground on #5c9ff3 */
+    --on-turquoise-text: #171a20; /* ink foreground on #30c79d */
+    --on-yellow-text: #171a20; /* ink foreground on #c2c640 */
+
+    /* ── Per-group nav family colours (brand default — distinct hues) ──────── */
+    /* Each sidebar group has its own hue (Finance=yellow, Records=blue,
+       Management=secondary, …). Overridden per-palette by applyPaletteVars() with
+       contrast-safe values so dots / active text stay visible on dark surfaces. */
+    --side-secondary-text: var(--color-secondary-400);
+    --side-secondary-bg: color-mix(in srgb, var(--color-secondary-400) 8%, transparent);
+    --side-blue-text: var(--color-blue-500);
+    --side-blue-bg: color-mix(in srgb, var(--color-blue-400) 8%, transparent);
+    --side-yellow-text: var(--color-yellow-600);
+    --side-yellow-bg: color-mix(in srgb, var(--color-yellow-400) 8%, transparent);
+    --side-turquoise-text: var(--color-turquoise-600);
+    --side-turquoise-bg: color-mix(in srgb, var(--color-turquoise-400) 8%, transparent);
+
+    /* ── Status colour tokens (brand default — calibrated for white surface) ─ */
+    --status-success-bg: #ecfdf5;
+    --status-success-base: #22c55e;
+    --status-success-text: #166534;
+    --status-warning-bg: #fffbeb;
+    --status-warning-base: #f59e0b;
+    --status-warning-text: #92400e;
+    --status-danger-bg: #fef2f2;
+    --status-danger-base: #ef4444;
+    --status-danger-text: #991b1b;
+    --status-info-bg: #eff6ff;
+    --status-info-base: #3b82f6;
+    --status-info-text: #1e40af;
+    --status-neutral-bg: #f9fafb;
+    --status-neutral-base: #6b7280;
+    --status-neutral-text: #374151;
+
+    --bg-surface: var(--surface-0);
+    --bg-surface-2: var(--surface-1);
+    --bg-surface-3: var(--surface-2);
+    --text-primary: #171a20;
+    --text-secondary: #45484e;
+    --text-muted: #5e6a77;
+    --text-tertiary: #5e6a77;
+    --text-accent: #0b6c7a;
+    --text-accent-hover: #095663;
+    --text-on-surface-alt: #171a20;
+    --border-color: #d9dde3;
+    --track-bg: #dcdcdc;
+    --ring-track: #f0f0f0;
+
+    /* ── Easing library ──────────────────────────────────────────────────── */
+    /* Standard Material-style curves */
+    --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+    --ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+
+    /* Critically damped (no overshoot). Fallback = cubic-bezier; the @supports
+       block after :root swaps in a linear() spring where the browser has it.
+       Every legacy spring / bounce / overshoot name below aliases this token
+       (owner decision 2026-12-07: fully smooth, no bounce anywhere). */
+    --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-spring: var(--ease-smooth);
+    --ease-spring-soft: var(--ease-smooth);
+    --ease-spring-hard: var(--ease-smooth);
+    --ease-bounce: var(--ease-smooth);
+    --ease-bounce-out: var(--ease-smooth);
+
+    /* Snappy UI interactions */
+    --ease-snap: cubic-bezier(0.2, 0, 0, 1);
+    --ease-overshoot: var(--ease-smooth);
+
+    /* ── Duration tokens ─────────────────────────────────────────────────── */
+    --duration-instant: 80ms;
+    --duration-fast: 150ms;
+    --duration-normal: 250ms;
+    --duration-moderate: 350ms;
+    --duration-slow: 500ms;
+    --duration-lazy: 700ms;
+    /* Exits run at ~70 % of the matching entrance and use --ease-accelerate. */
+    --duration-exit-fast: 100ms;
+    --duration-exit: 175ms;
+    --duration-exit-moderate: 250ms;
+
+    /* react-toastify card corners follow the surface radius. */
+    --toastify-toast-bd-radius: var(--radius-surface);
+
+    /* ── Shadow tokens ───────────────────────────────────────────────────── */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.15), 0 8px 20px rgba(0, 0, 0, 0.1);
+    --shadow-2xl: 0 32px 80px rgba(0, 0, 0, 0.2), 0 12px 32px rgba(0, 0, 0, 0.12);
+
+    /* Brand-coloured glows */
+    --glow-primary: 0 8px 28px rgba(26, 151, 165, 0.3);
+    --glow-secondary: 0 8px 28px rgba(112, 30, 137, 0.28);
+    --glow-blue: 0 8px 28px rgba(92, 159, 243, 0.28);
+    --glow-success: 0 8px 28px rgba(50, 203, 112, 0.28);
+    --glow-danger: 0 8px 28px rgba(216, 40, 34, 0.28);
+}
+
+/* Critically damped spring as a linear() easing: monotonic, never above 1. */
+@supports (transition-timing-function: linear(0, 1)) {
+    :root {
+        --ease-smooth: linear(0, 0.02 2%, 0.102 5%, 0.213 8%, 0.331 11%, 0.479 15%, 0.633 20%, 0.749 25%, 0.832 30%, 0.899 36%, 0.945 43%, 0.971 50%, 0.988 60%, 0.996 70%, 0.998 80%, 1 90%, 1);
+    }
+}
+
+[data-theme="dark"] {
+    --success-foreground: #80dea7;
+    --warn-foreground: #ffdd33;
+    --danger-foreground: #efbfc7;
+    --success-foreground-300: #d0f9d0;
+    --success-foreground-400: #a9f5a8;
+    --success-foreground-500: #71efa4;
+    --success-foreground-600: #2ee87a;
+    --warn-foreground-300: #e2ff8a;
+    --warn-foreground-400: #ffe34f;
+    --warn-foreground-500: #fad200;
+    --warn-foreground-600: #b0db33;
+    --danger-foreground-300: #fef1f7;
+    --danger-foreground-400: #fee2cb;
+    --danger-foreground-500: #fdcccc;
+    --danger-foreground-600: #fabf91;
+    /* Named-palette dark vars — CSS defaults for brand; overridden by JS for named palettes */
+    --color-dark-text: #e8eef4;
+    --color-dark-muted: #95a2b1;
+    --color-dark-surface-elevated: var(--palette-surface-2-dark, #18212c);
+
+    /* Derived token dark-mode defaults — keeps brand palette borders visible on dark surfaces */
+    --border-subtle: rgba(255, 255, 255, 0.1);
+
+    /* Sidebar user card — white overlay lifts the card off the dark sidebar
+       surface regardless of the active palette's hue/chroma. */
+    --side-card-bg: rgba(255, 255, 255, 0.06);
+    --side-card-border: rgba(255, 255, 255, 0.14);
+
+    /* ── Surface elevation ladder (brand dark default) ───────────────────── */
+    --surface-0: #0b1016;
+    --surface-1: #111821;
+    --surface-2: #18212c;
+    --surface-3: #202b38;
+    --surface-4: #283545;
+    --border-elevation: rgba(255, 255, 255, 0.06);
+
+    /* ── Active state tokens (brand dark default) ──────────────────────────── */
+    --nav-active-text: #62bdc9;
+    --nav-active-bg: rgba(98, 189, 201, 0.12);
+    --nav-active-border: #62bdc9;
+    --side-active-text: #62bdc9;
+    --side-active-bg: rgba(98, 189, 201, 0.12);
+    --side-active-border: #62bdc9;
+    --nav-hover-bg: rgba(255, 255, 255, 0.1); /* Fix 3: white/10 floor — visible on any dark surface */
+    --side-hover-bg: rgba(255, 255, 255, 0.1);
+    /* ── Hover border + foreground contrast tokens (brand dark default) ──── */
+    --nav-hover-border: rgba(98, 189, 201, 0.5);
+    --side-hover-border: rgba(98, 189, 201, 0.5);
+    --accent-foreground: #62bdc9; /* primary-200 — ≥ 4.5:1 on dark surface */
+    --accent-icon: #3aa8b5; /* primary-300 — icons at 3:1 minimum */
+    --on-accent-icon-text: #171a20; /* ink foreground on #3aa8b5 (~6.4:1) */
+    /* Semantic icon-tile glyphs (dark): >= 3:1 on own /10-/20 tint, worst dark surface. Icons only - never text. */
+    --success-icon: #32cb70; /* success-400 */
+    --warn-icon: #ffd600; /* warn-400 */
+    --danger-icon: #e27a82; /* danger-300 */
+    /* Form-control focus border: LIGHT in dark mode (WCAG 1.4.11) */
+    --field-border: #6b7889; /* resting border ≥3:1 on dark surface-0..3 (not surface-4) */
+    --field-focus-border: var(--accent-icon); /* palette-solved, lightened >=3:1 on dark surfaces */
+    --field-error-focus-border: var(--color-danger-300);
+
+    /* ── Button + icon-tile tokens (dark) ─────────────────────────────────── */
+    --btn-primary-tint: color-mix(in srgb, var(--accent) 18%, transparent);
+    --btn-primary-tint-hover: color-mix(in srgb, var(--accent) 30%, transparent);
+    --btn-primary-fg: var(--accent-foreground);
+    --btn-primary-border: var(--accent-icon);
+    --btn-accent-tint: color-mix(in srgb, var(--color-secondary-400) 18%, transparent);
+    --btn-accent-tint-hover: color-mix(in srgb, var(--color-secondary-400) 30%, transparent);
+    --btn-accent-fg: var(--secondary-foreground);
+    --btn-accent-border: var(--secondary-foreground);
+    --btn-primary-bg: #0e8191;
+    --btn-primary-on: #ffffff;
+    --btn-accent-bg: #943cb3;
+    --btn-accent-on: #ffffff;
+    --btn-solid-hover-brightness: 0.92;
+    --btn-neutral-fg: var(--color-grey-100);
+    --btn-neutral-border: var(--field-border);
+    --btn-neutral-border-hover: var(--color-grey-400);
+    --btn-neutral-bg-hover: rgba(255, 255, 255, 0.1);
+    --btn-neutral-bg-active: rgba(255, 255, 255, 0.16);
+    --btn-disabled-bg: rgba(255, 255, 255, 0.1);
+    --btn-disabled-fg: var(--color-grey-400);
+    /* --server-lock-opacity (0.5) is inherited from :root; no dark override needed. */
+    --btn-focus-ring: var(--color-grey-200);
+    --tile-bg: rgba(255, 255, 255, 0.06);
+    --tile-border: var(--field-border);
+    --color-card-surface-border: rgba(255, 255, 255, 0.08);
+
+    /* ── Family foregrounds (blue/turquoise/yellow) — ≥ 4.5:1 on dark surface ─ */
+    --blue-foreground: #8cc0f5; /* blue-on-dark — ≥ 4.5:1 on dark surface */
+    --turquoise-foreground: #30c79d; /* turquoise-on-dark — ≥ 4.5:1 on dark surface */
+    --yellow-foreground: #c2c640; /* yellow-on-dark — ≥ 4.5:1 on dark surface */
+    --on-blue-text: #171a20; /* ink foreground on #5c9ff3 (mode-independent) */
+    --on-turquoise-text: #171a20; /* ink foreground on #30c79d (mode-independent) */
+    --on-yellow-text: #171a20; /* ink foreground on #c2c640 (mode-independent) */
+
+    /* Gradient clip-text stops + secondary-family foreground (dark mode) */
+    --gradient-text-from: #62bdc9;
+    --gradient-text-to: #d29ae6;
+    --secondary-foreground: #d29ae6;
+
+    /* ── Per-group nav family colours (brand dark default) ────────────────── */
+    /* Blue/yellow/turquoise -400 anchors are bright enough on the dark sidebar;
+       secondary-400 is not (~1.9:1), so its text uses the dark foreground tint.
+       Named palettes override these with contrast-safe values via applyPaletteVars(). */
+    --side-secondary-text: #d29ae6;
+    --side-secondary-bg: color-mix(in srgb, var(--color-secondary-400) 12%, transparent);
+    --side-blue-text: var(--color-blue-400);
+    --side-blue-bg: color-mix(in srgb, var(--color-blue-400) 12%, transparent);
+    --side-yellow-text: var(--color-yellow-400);
+    --side-yellow-bg: color-mix(in srgb, var(--color-yellow-400) 12%, transparent);
+    --side-turquoise-text: var(--color-turquoise-400);
+    --side-turquoise-bg: color-mix(in srgb, var(--color-turquoise-400) 12%, transparent);
+
+    /* ── Status colour tokens (brand dark default — calibrated for dark surface) */
+    --status-success-bg: #052e16;
+    --status-success-base: #4ade80;
+    --status-success-text: #86efac;
+    --status-warning-bg: #1c1003;
+    --status-warning-base: #fbbf24;
+    --status-warning-text: #fde68a;
+    --status-danger-bg: #1c0404;
+    --status-danger-base: #f87171;
+    --status-danger-text: #fca5a5;
+    --status-info-bg: #0c1a2e;
+    --status-info-base: #60a5fa;
+    --status-info-text: #93c5fd;
+    --status-neutral-bg: #111827;
+    --status-neutral-base: #9ca3af;
+    --status-neutral-text: #d1d5db;
+
+    --bg-surface: var(--surface-0);
+    --bg-surface-2: var(--surface-1);
+    --bg-surface-3: var(--surface-2);
+    --text-primary: var(--color-dark-text, #e8eef4);
+    --text-secondary: #b4c0cc;
+    --text-muted: var(--color-dark-muted, #95a2b1);
+    --text-tertiary: #7e8b9a;
+    --text-accent: var(--accent-on-dark, #62bdc9);
+    --text-accent-hover: #95d4dd;
+    --text-on-surface-alt: var(--color-dark-text, #e8eef4);
+    --border-color: #2a3542;
+    --track-bg: #484848;
+    --ring-track: #303030;
+
+    /* Shadows are stronger in dark mode to punch through dark surfaces */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.28);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.35);
+    --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.6), 0 8px 20px rgba(0, 0, 0, 0.4);
+    --shadow-2xl: 0 32px 80px rgba(0, 0, 0, 0.7), 0 12px 32px rgba(0, 0, 0, 0.45);
+
+    --glow-primary: 0 8px 32px rgba(26, 151, 165, 0.45);
+    --glow-secondary: 0 8px 32px rgba(112, 30, 137, 0.45);
+    --glow-blue: 0 8px 32px rgba(92, 159, 243, 0.42);
+    --glow-success: 0 8px 32px rgba(50, 203, 112, 0.42);
+    --glow-danger: 0 8px 32px rgba(216, 40, 34, 0.42);
+}
+
+@variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* ─── Error-page decor palette (theme-aware SVG tokens) ─────────────────────
+   The playful HTTP error pages (ClientErrorResponses.tsx) render rich SVG
+   decorations (terminals, vaults, servers, space scenes …). SVG fill/stroke
+   attributes cannot use Tailwind `dark:` variants, so those decors were
+   previously hard-coded to a dark aesthetic and looked wrong in light mode.
+
+   These `--err-*` custom properties give every decor a semantic, theme-aware
+   colour. Light-mode defaults live here; the [data-theme="dark"] block below
+   restores the original dark aesthetic. Consumed in JSX via `var(--err-*)`.
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+    /* Device chrome — bodies/screens of terminals, servers, keypads, cameras.
+       Cool slate-neutrals a shade deeper than the near-white surface so shapes
+       stay legible without hard edges. Progresses light→dark for depth.        */
+    --err-chrome-1: #cfd6e0; /* darkest device body                         */
+    --err-chrome-2: #dbe0e9; /* device body                                 */
+    --err-chrome-3: #e6eaf1; /* panel/rack unit                             */
+    --err-chrome-4: #c4ccd9; /* raised element                              */
+    --err-chrome-line: #aeb8c8; /* borders/frame lines                     */
+    --err-chrome-line-2: #98a3b6; /* secondary lines                       */
+    --err-chrome-text: #7b8798; /* muted screen text                       */
+    --err-screen: #d4dbe6; /* inset screen surface                          */
+
+    /* Semantic accents — softened + slightly desaturated so they read as gentle
+       pastels on the light surface instead of clashing at full saturation.     */
+    --err-danger: #e05a53; /* danger base (muted red)                        */
+    --err-danger-strong: #b04844; /* deep danger                             */
+    --err-danger-soft: #f4b9b6; /* light danger                              */
+    --err-warn: #d98b3a; /* warn/amber base                                 */
+    --err-warn-bright: #e8a94e; /* bright amber                             */
+    --err-warn-soft: #f3cd8a; /* soft amber                                 */
+    --err-purple: #8b6fd0; /* purple base (softened)                         */
+    --err-purple-soft: #b491e0; /* soft purple                              */
+    --err-purple-deep: #6f5aa8; /* deep purple                              */
+    --err-blue: #5b8ae0; /* blue base (softened)                            */
+    --err-blue-soft: #86adec; /* soft blue                                  */
+    --err-blue-bright: #aecbf3; /* bright blue                              */
+    --err-blue-deep: #4a72c4; /* deep blue                                  */
+    --err-green: #4fa877; /* green base (softened)                           */
+    --err-green-soft: #86cfa3; /* soft green                                */
+    --err-green-deep: #3d7d5b; /* deep green                               */
+    --err-accent: #3aa8b5; /* brand accent base (primary teal)                */
+    --err-accent-soft: #95d4dd; /* soft brand accent                        */
+    --err-teal: #4bab9e; /* teal accent                                     */
+
+    /* Neutral materials — space rocks, chains, tools, metal. Cool-neutral so
+       they sit quietly against the surface.                                    */
+    --err-metal: #a4adbd; /* mid metal (tools/rockets)                       */
+    --err-metal-light: #c8cfdb; /* light metal                              */
+    --err-rock: #9a938c; /* asteroid / stone                                */
+    --err-rock-dark: #77706a; /* stone shadow / craters                    */
+    --err-wood: #b08a4a; /* scaffolding / wood                              */
+    --err-wood-dark: #97663a; /* darker wood                               */
+    --err-stripe-dark: #9a938c; /* hazard-tape dark bar                     */
+    --err-white: #ffffff; /* pure white highlights (mode-independent)       */
+    --err-star: #92a0b5; /* stars/comets/highlights — visible on light bg   */
+}
+
+[data-theme="dark"] {
+    /* Device chrome — restore the original dark-device aesthetic */
+    --err-chrome-1: #030712;
+    --err-chrome-2: #111827;
+    --err-chrome-3: #1f2937;
+    --err-chrome-4: #334155;
+    --err-chrome-line: #374151;
+    --err-chrome-line-2: #4b5563;
+    --err-chrome-text: #9ca3af;
+    --err-screen: #0f172a;
+
+    /* Semantic accents — brighter for dark surfaces */
+    --err-danger: #ef4444;
+    --err-danger-strong: #991b1b;
+    --err-danger-soft: #fca5a5;
+    --err-warn: #f59e0b;
+    --err-warn-bright: #fbbf24;
+    --err-warn-soft: #fbbf24;
+    --err-purple: #a855f7;
+    --err-purple-soft: #c084fc;
+    --err-purple-deep: #4c1d95;
+    --err-blue: #60a5fa;
+    --err-blue-soft: #60a5fa;
+    --err-blue-bright: #93c5fd;
+    --err-blue-deep: #1e40af;
+    --err-green: #22c55e;
+    --err-green-soft: #4ade80;
+    --err-green-deep: #14532d;
+    --err-accent: #1a97a5;
+    --err-accent-soft: #62bdc9;
+    --err-teal: #34d399;
+
+    /* Neutral materials */
+    --err-metal: #94a3b8;
+    --err-metal-light: #cbd5e1;
+    --err-rock: #78716c;
+    --err-rock-dark: #57534e;
+    --err-wood: #a16207;
+    --err-wood-dark: #92400e;
+    --err-stripe-dark: #1c1917;
+    --err-white: #ffffff;
+    --err-star: #ffffff;
+}
+
+/* ─── Font ──────────────────────────────────────────────────────────────── */
+/* Inter (sans) and JetBrains Mono load via next/font/local (src/app/fonts.ts); their classes on <html> define --font-brand / --font-brand-mono, consumed by --font-sans / --font-mono. */
+
+/* ─── Font Utility Classes ──────────────────────────────────────────────── */
+.font-brand {
+    font-family: var(--font-sans) !important;
+}
+.font-brand-bold {
+    font-family: var(--font-sans) !important;
+    font-weight: 700;
+}
+.font-brand-italic {
+    font-family: var(--font-sans) !important;
+    font-style: italic;
+}
+.font-brand-bold-italic {
+    font-family: var(--font-sans) !important;
+    font-weight: 700;
+    font-style: italic;
+}
+
+/* ─── Logo variant="chrome" ─────────────────────────────────────────────── */
+/* Swaps mark based on the computed chrome-left-zone tone (data-chrome-from,
+   set by applyPaletteVars()) instead of a hardcoded white mark — pale
+   palettes make the white mark invisible on a pale chrome gradient.
+   Defaults to the dark-zone (white) mark, matching brand chrome (primary→secondary,
+   both dark zones) — brand palettes never set data-chrome-from because
+   clearPaletteVars() removes it. Named/custom palettes with a light-left-zone
+   (e.g. pastel sage primary) flip to the dark mark via the attribute. */
+.logo-on-chrome-dark {
+    display: block;
+}
+.logo-on-chrome-light {
+    display: none;
+}
+html[data-chrome-from="light"] .logo-on-chrome-dark {
+    display: none;
+}
+html[data-chrome-from="light"] .logo-on-chrome-light {
+    display: block;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Opacity ─────────────────────────────────────────────────────────────── */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fade-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* ── Slide ───────────────────────────────────────────────────────────────── */
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slide-down {
+    from {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slide-left {
+    from {
+        opacity: 0;
+        transform: translateX(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slide-right {
+    from {
+        opacity: 0;
+        transform: translateX(-16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ── Scale ───────────────────────────────────────────────────────────────── */
+@keyframes scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes scale-in-center {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes scale-out {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+
+/* Scale-in from 0.96 — critically damped, no overshoot (easing from --ease-smooth) */
+@keyframes scale-spring {
+    0% {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Dialog: fade + subtle scale. The exit mirrors the entrance. */
+@keyframes dialog-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes dialog-out {
+    from {
+        opacity: 1;
+        transform: none;
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+
+/* ── Slide + Scale combos (most common enter/exit patterns) ──────────────── */
+@keyframes enter-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes enter-down {
+    from {
+        opacity: 0;
+        transform: translateY(-12px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes exit-up {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.96);
+    }
+}
+
+@keyframes exit-down {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+    }
+}
+
+/* ── Float / hover loops ─────────────────────────────────────────────────── */
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes float-sm {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes float-lg {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-14px);
+    }
+}
+
+/* ── Bounce ──────────────────────────────────────────────────────────────── */
+@keyframes bounce-slow {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-8px);
+    }
+    60% {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes bounce-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ── Table row first-appearance (virtualised tables) ────────────────────── */
+@keyframes row-enter {
+    from {
+        opacity: 0;
+        transform: translateY(0.5rem);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ── Fade in from direction ──────────────────────────────────────────────── */
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in-down {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fade-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ── Shake / attention ───────────────────────────────────────────────────── */
+@keyframes shake {
+    0%,
+    40%,
+    80% {
+        transform: translateX(0.1rem);
+        color: rgb(239 68 68);
+        border-color: rgb(239 68 68);
+    }
+    20%,
+    60%,
+    100% {
+        transform: translateX(-0.1rem);
+        color: rgb(239 68 68);
+        border-color: rgb(239 68 68);
+    }
+}
+
+/* Reduced-motion stand-in for `shake`: same colour cue, no movement. */
+@keyframes shake-color {
+    0%,
+    100% {
+        color: rgb(239 68 68);
+        border-color: rgb(239 68 68);
+    }
+}
+
+/* Reduced-motion stand-in for movement-only attention seekers: holds still. */
+@keyframes attention-still {
+    from,
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes shake-h {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    20% {
+        transform: translateX(-5px);
+    }
+    40% {
+        transform: translateX(5px);
+    }
+    60% {
+        transform: translateX(-3px);
+    }
+    80% {
+        transform: translateX(3px);
+    }
+}
+
+@keyframes wobble {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+    20% {
+        transform: rotate(-5deg);
+    }
+    40% {
+        transform: rotate(4deg);
+    }
+    60% {
+        transform: rotate(-2deg);
+    }
+    80% {
+        transform: rotate(1deg);
+    }
+}
+
+@keyframes headshake {
+    0% {
+        transform: translateX(0);
+    }
+    6.5% {
+        transform: translateX(-4px) rotateY(-9deg);
+    }
+    18.5% {
+        transform: translateX(3px) rotateY(7deg);
+    }
+    31.5% {
+        transform: translateX(-2px) rotateY(-5deg);
+    }
+    43.5% {
+        transform: translateX(1px) rotateY(3deg);
+    }
+    50% {
+        transform: translateX(0);
+    }
+}
+
+/* ── Pulse / heartbeat ───────────────────────────────────────────────────── */
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes pulse-scale {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes heartbeat {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    14% {
+        transform: scale(1.12);
+    }
+    28% {
+        transform: scale(1);
+    }
+    42% {
+        transform: scale(1.08);
+    }
+    70% {
+        transform: scale(1);
+    }
+}
+
+/* Ping / ripple ring */
+@keyframes ping {
+    75%,
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* ── Spin / rotate ───────────────────────────────────────────────────────── */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spin-reverse {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+@keyframes spin-slow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── Dot loaders ─────────────────────────────────────────────────────────── */
+@keyframes dot-bounce {
+    0%,
+    80%,
+    100% {
+        transform: scale(0.7);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes dot-pulse {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes bar-grow {
+    0%,
+    100% {
+        transform: scaleY(0.4);
+    }
+    50% {
+        transform: scaleY(1);
+    }
+}
+
+/* ── Shimmer / skeleton ──────────────────────────────────────────────────── */
+@keyframes shimmer {
+    0% {
+        background-position: 200% center;
+    }
+    100% {
+        background-position: -200% center;
+    }
+}
+
+@keyframes skeleton-wave {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(200%);
+    }
+}
+
+/* ── Ripple (button click feedback) ──────────────────────────────────────── */
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 0.6;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* ── Glitch ──────────────────────────────────────────────────────────────── */
+@keyframes glitch {
+    0%,
+    100% {
+        clip-path: inset(0);
+        transform: none;
+    }
+    10% {
+        clip-path: inset(20% 0 60% 0);
+        transform: translateX(-3px);
+    }
+    20% {
+        clip-path: inset(70% 0 5% 0);
+        transform: translateX(3px);
+    }
+    30% {
+        clip-path: inset(40% 0 40% 0);
+        transform: translateX(-2px);
+    }
+    40% {
+        clip-path: inset(0);
+        transform: none;
+    }
+}
+
+/* ── Draw / stroke ───────────────────────────────────────────────────────── */
+@keyframes draw-in {
+    from {
+        stroke-dashoffset: var(--path-length, 1000);
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* ── Number roll (used for counters) ────────────────────────────────────── */
+@keyframes count-up {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ── Toast / notification slides ────────────────────────────────────────── */
+@keyframes toast-in-right {
+    from {
+        transform: translateX(110%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes toast-in-left {
+    from {
+        transform: translateX(-110%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes toast-in-up {
+    from {
+        transform: translateY(80px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Slide out only; react-toastify collapses the height itself (collapseDuration). */
+@keyframes toast-out {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(110%);
+        opacity: 0;
+    }
+}
+
+/* ── Accordion / collapse ────────────────────────────────────────────────── */
+@keyframes accordion-down {
+    from {
+        height: 0;
+        opacity: 0;
+    }
+    to {
+        height: var(--radix-accordion-content-height);
+        opacity: 1;
+    }
+}
+
+@keyframes accordion-up {
+    from {
+        height: var(--radix-accordion-content-height);
+        opacity: 1;
+    }
+    to {
+        height: 0;
+        opacity: 0;
+    }
+}
+
+/* ── Progress bar fill ───────────────────────────────────────────────────── */
+@keyframes progress-fill {
+    from {
+        width: 0%;
+    }
+    to {
+        width: var(--progress-value, 100%);
+    }
+}
+
+@keyframes progress-indeterminate {
+    0% {
+        left: -35%;
+        right: 100%;
+    }
+    60% {
+        left: 100%;
+        right: -90%;
+    }
+    100% {
+        left: 100%;
+        right: -90%;
+    }
+}
+
+/* ── 523 "next check" bar ─────────────────────────────────────────────────
+   One linear fill per probe round (ServiceStatusPanel sets duration = the gap and a negative delay =
+   time already elapsed), so it moves continuously instead of stepping once a second. */
+@keyframes svc-next-check {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* ── Gradient / aurora background ────────────────────────────────────────── */
+@keyframes gradient-shift {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes aurora {
+    0%,
+    100% {
+        transform: translateX(-10%) skewX(-3deg);
+    }
+    50% {
+        transform: translateX(10%) skewX(3deg);
+    }
+}
+
+/* ── AI gradient ring (rotating conic border) ────────────────────────────── */
+/*
+ * A "powered-by-AI" affordance: a conic gradient that revolves around the
+ * element's border. Driven by an animatable custom property (@property) so the
+ * browser can interpolate the angle on the compositor — smooth and cheap.
+ * Colours reuse the palette-adaptive gradient tokens, so the ring recolours
+ * automatically with the user's accent palette (brand primary → secondary default).
+ */
+@property --ai-ring-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@keyframes ai-ring-spin {
+    to {
+        --ai-ring-angle: 360deg;
+    }
+}
+
+/* Transform-based spin (Framer "orbit" technique): rotate an oversized disc that
+   carries a STATIC conic gradient, instead of animating the conic's angle. A
+   compositor-only transform never repaints the gradient per frame, so the orbit
+   glides continuously with no perceptible "wait at the tail then jump" — the
+   artefact you get when interpolating a @property angle. */
+@keyframes ai-ring-orbit {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── Staggered list item enter ───────────────────────────────────────────── */
+@keyframes list-item-in {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ── Checkmark draw ──────────────────────────────────────────────────────── */
+@keyframes check-draw {
+    0% {
+        stroke-dashoffset: 36;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* ── Caret blink ─────────────────────────────────────────────────────────── */
+@keyframes caret-blink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ── Orbit ───────────────────────────────────────────────────────────────── */
+@keyframes orbit {
+    from {
+        transform: rotate(0deg) translateX(60px) rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg) translateX(60px) rotate(-360deg);
+    }
+}
+
+/* ── Tilt on hover (3d card) ─────────────────────────────────────────────── */
+@keyframes tilt-enter {
+    from {
+        transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+    }
+    to {
+        transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    }
+}
+
+/* ── Page transitions ────────────────────────────────────────────────────── */
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes page-exit {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.99);
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ANIMATION UTILITY CLASSES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Core enter animations ───────────────────────────────────────────────── */
+.animate-fade-in {
+    animation: fade-in var(--duration-normal) var(--ease-decelerate) both;
+}
+.animate-fade-out {
+    animation: fade-out var(--duration-normal) var(--ease-accelerate) both;
+}
+.animate-slide-up {
+    animation: slide-up var(--duration-moderate) var(--ease-spring) both;
+}
+.animate-slide-down {
+    animation: slide-down var(--duration-moderate) var(--ease-spring) both;
+}
+.animate-slide-left {
+    animation: slide-left var(--duration-moderate) var(--ease-spring) both;
+}
+.animate-slide-right {
+    animation: slide-right var(--duration-moderate) var(--ease-spring) both;
+}
+.animate-scale-in {
+    animation: scale-in var(--duration-normal) var(--ease-spring) both;
+}
+.animate-scale-in-center {
+    animation: scale-in-center var(--duration-slow) var(--ease-spring) both;
+}
+.animate-scale-out {
+    animation: scale-out var(--duration-exit) var(--ease-accelerate) both;
+}
+.animate-scale-spring {
+    animation: scale-spring var(--duration-moderate) var(--ease-smooth) both;
+}
+.animate-enter-up {
+    animation: enter-up var(--duration-normal) var(--ease-spring) both;
+}
+.animate-enter-down {
+    animation: enter-down var(--duration-normal) var(--ease-spring) both;
+}
+.animate-bounce-in {
+    animation: bounce-in var(--duration-moderate) var(--ease-smooth) both;
+}
+.animate-dialog-in {
+    animation: dialog-in var(--duration-moderate) var(--ease-smooth) both;
+}
+.animate-dialog-out {
+    animation: dialog-out var(--duration-exit-moderate) var(--ease-accelerate) both;
+}
+
+/* Set by useRowEnterAnimation via attribute (see ROW_ENTER_ATTR). */
+[data-row-enter] {
+    animation: row-enter var(--duration-normal) var(--ease-decelerate) both;
+}
+
+/* ── Fade in from direction ──────────────────────────────────────────────── */
+.animate-fade-in-up {
+    animation: fade-in-up var(--duration-moderate) var(--ease-smooth) both;
+    opacity: 0;
+}
+.animate-fade-in-down {
+    animation: fade-in-down var(--duration-moderate) var(--ease-smooth) both;
+    opacity: 0;
+}
+.animate-fade-in-left {
+    animation: fade-in-left var(--duration-moderate) var(--ease-smooth) both;
+    opacity: 0;
+}
+.animate-fade-in-right {
+    animation: fade-in-right var(--duration-moderate) var(--ease-smooth) both;
+    opacity: 0;
+}
+
+/* ── Loop animations ─────────────────────────────────────────────────────── */
+.animate-float {
+    animation: float 3s var(--ease-standard) 1;
+}
+.animate-float-sm {
+    animation: float-sm 2.5s var(--ease-standard) 2;
+}
+.animate-float-lg {
+    animation: float-lg 4s var(--ease-standard) 1;
+}
+.animate-bounce-slow {
+    animation: bounce-slow 2s 2;
+}
+.animate-heartbeat {
+    animation: heartbeat 1.3s var(--ease-standard) 3;
+}
+.animate-pulse {
+    animation: pulse 1.5s var(--ease-standard) infinite;
+}
+.animate-pulse-scale {
+    animation: pulse-scale 1.5s var(--ease-standard) 3;
+}
+.animate-ping {
+    animation: ping 1s var(--ease-standard) 5;
+}
+/* Loader variant of ping: keeps looping (an active spinner is not decoration). */
+.animate-ping-loader {
+    animation: ping 1s var(--ease-standard) infinite;
+}
+.animate-spin {
+    animation: spin 0.75s linear infinite;
+}
+.animate-spin-slow {
+    animation: spin-slow 2s linear infinite;
+}
+.animate-spin-reverse {
+    animation: spin-reverse 1.2s linear infinite;
+}
+.animate-shimmer {
+    animation: shimmer 2s linear infinite;
+}
+.animate-gradient {
+    animation: gradient-shift 4s var(--ease-standard) 1;
+    background-size: 300% 300%;
+}
+/* ::after twin of .animate-gradient. Tailwind cannot apply the `after:` variant to a hand-written class,
+   so the pseudo-element form is spelled out. Used by the server status banner's palette hairline while
+   the server restarts; `motion-reduce:after:animate-none!` switches it off. */
+.after\:animate-gradient::after {
+    animation: gradient-shift 4s var(--ease-standard) 1;
+    background-size: 300% 300%;
+}
+
+/* ── AI gradient ring utilities (subtle "sweep") ─────────────────────────── */
+/*
+ * .ai-ring            — base container (position + a masked border layer)
+ * .ai-ring-hover      — ring appears/animates on hover (FAB affordance)
+ * .ai-ring-active     — ring always visible + animating (explicit active state)
+ * .ai-ring-focus      — ring appears ONLY when the wrapped input has text
+ *                       (i.e. the user is actually typing), NOT on mere focus —
+ *                       so an autofocused search box stays quiet until used.
+ *
+ * DESIGN INTENT (UI/UX): deliberately UNDERSTATED. Not a bold multi-colour band —
+ * a single soft accent arc on an otherwise-transparent conic that slowly revolves
+ * around the border, like a gentle comet tracing the edge. Reads as "quietly
+ * powered by AI", not a loud neon frame.
+ *
+ * Subtlety levers (all tokens):
+ *   • Thin border (--ai-ring-width: 1.5px).
+ *   • ONE colour only (--accent) — no from/to split, so it never looks like
+ *     "two colours". It fades transparent → accent → transparent across a short
+ *     arc, held at --ai-ring-strength alpha (never full saturation).
+ *   • Capped layer opacity (--ai-ring-opacity).
+ *   • Slow rotation (--ai-ring-speed).
+ *   • Faint blurred halo (--ai-ring-glow) that is ALSO masked to the ring, so it
+ *     glows around the edge only — never a blob in the centre.
+ *
+ * Theme awareness: the arc colour is --accent, rewritten by JS per palette AND
+ * per light/dark mode. --ai-ring-opacity/glow lift slightly in dark mode.
+ * Honours prefers-reduced-motion by freezing rotation (arc still shows).
+ *
+ * Implementation: ::before paints the sweeping conic and is masked (content-box
+ * vs border-box XOR) to just the border thickness — no wrapper, no layout
+ * shift. ::after is the SAME masked ring, blurred, for a soft halo.
+ */
+/* ─────────────────────────────────────────────────────────────────────────
+   BEHAVIOUR CONSTANTS — calibrated from frame-by-frame analysis of the
+   reference orbit clip (docs/orbit-color-behavior-analysis.md).
+
+   Measured from all 237 frames of sample-orbit.mp4:
+     • Revolution period : ~2.2s  (angular-unwrap 2.26s ≈ autocorrelation 2.23s)
+     • Direction         : clockwise, constant/linear speed, seamless loop
+     • Beam length       : ~3% of the perimeter — a SHORT, tight comet head,
+                           bright core then a SHARP cutoff (not a long fade)
+     • Core thickness    : ~2px crisp line
+     • Glow              : subtle ~6px halo (NOT a big neon bloom)
+     • Contrast          : head ≈ 20× brighter than the resting track
+     • Hue               : a SINGLE hue — it never rainbow-cycles
+
+   Only the COLOUR is theme-driven (--ai-ring-color from the palette accent);
+   every behaviour lever above is fixed so all palettes feel identical.
+   ───────────────────────────────────────────────────────────────────────── */
+:root {
+    --ai-ring-width: 2px; /* crisp ~2px core (measured) */
+    --ai-ring-opacity: 0.85; /* head reads bright — high peak-to-base contrast */
+    --ai-ring-strength: 0.9; /* near-full arc alpha at the head (20× contrast) */
+    --ai-ring-speed: 2.2s; /* one lap ≈ 2.2s (measured revolution period) */
+    --ai-ring-glow: 0.28; /* subtle halo — small, not a bloom */
+    /* Comet hue — theme-aware. Light mode uses the deep brand accent; dark mode
+       switches to the brighter --accent-on-dark so the arc still has enough
+       luminance to read over the near-black surface. Follows JS palette
+       overrides automatically because both fall back to the palette --accent. */
+    --ai-ring-color: var(--accent, #1a97a5);
+}
+[data-theme="dark"] {
+    --ai-ring-opacity: 0.95; /* lift further so the bright head reads on dark */
+    --ai-ring-glow: 0.34;
+    --ai-ring-color: var(--accent-on-dark, #62bdc9); /* brighter comet on dark */
+}
+
+.ai-ring {
+    isolation: isolate;
+}
+/* Establish a positioning context for the masked pseudo-element ring — but only
+   when the element isn't already positioned. Using :where() keeps this at zero
+   specificity so an explicit `fixed`/`absolute`/`sticky` utility on the same
+   element (e.g. the fixed Help FAB) always wins and the button stays put. */
+.ai-ring:where(:not(.fixed):not(.absolute):not(.sticky):not(.static)) {
+    position: relative;
+}
+
+/* Orbit paint (calibrated to the reference clip): a SINGLE bright comet — a short
+   ~9° head with a quick fading tail and a sharp cutoff, wrapping seamlessly at
+   0/360 while revolving continuously around the border. ::before is the crisp
+   core; ::after is the same comet blurred into a subtle halo. Works on any shape
+   (pill inputs AND the circular FAB) because it uses the border-mask (content-box
+   exclude) rather than a shape-specific radial clip. The conic angle is animated
+   on the compositor via the registered @property, so motion is smooth/gap-free. */
+.ai-ring::before,
+.ai-ring::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: var(--ai-ring-width);
+    /* SHORT bright comet, calibrated to the reference clip: a bright ~9° head
+       (measured ~3% of the perimeter) that fades to a thin tail and cuts off
+       sharply — NOT the long 190° smear it was before. The head sits near full
+       accent alpha (--ai-ring-strength) for the ~20× peak-to-base contrast the
+       video shows; the rest of the ring is transparent (near-invisible track).
+       Wraps seamlessly at 0/360 so the loop is gap-free. */
+    background: conic-gradient(
+        from var(--ai-ring-angle),
+        color-mix(in srgb, var(--ai-ring-color) calc(var(--ai-ring-strength) * 100%), transparent) 0deg,
+        /* bright head */ color-mix(in srgb, var(--ai-ring-color) calc(var(--ai-ring-strength) * 60%), transparent) 9deg,
+        /* end of bright core */ color-mix(in srgb, var(--ai-ring-color) 18%, transparent) 24deg,
+        /* short fading tail */ transparent 40deg,
+        /* sharp cutoff */ transparent 352deg,
+        /* dark track all the way round */ color-mix(in srgb, var(--ai-ring-color) calc(var(--ai-ring-strength) * 100%), transparent) 360deg /* seamless wrap to head */
+    );
+    /* Mask to just the border thickness so nothing paints across the centre. */
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    /* Rotation runs persistently (paused while hidden); only opacity is toggled by
+       the triggers below, so turning the orbit on/off is a pure opacity fade. */
+    animation: ai-ring-spin var(--ai-ring-speed) linear infinite;
+    animation-play-state: paused;
+    transition: opacity var(--duration-moderate) var(--ease-standard);
+    pointer-events: none;
+}
+
+/* The crisp orbiting ring. */
+.ai-ring::before {
+    z-index: 1;
+}
+
+/* Subtle halo — the reference clip DOES show a small glow (~6px, ~3% ambient
+   with a faint secondary bump), not a hard line and not a big bloom. ::after is
+   the SAME masked comet, blurred a few px and held at the low --ai-ring-glow
+   alpha, so the head gets a soft edge that recolours with the theme exactly like
+   the core. It shares the trigger opacity/rotation with ::before (below), so it
+   fades and spins in lockstep — never a static blob. */
+.ai-ring::after {
+    z-index: 0; /* sits just behind the crisp core */
+    filter: blur(3px);
+    opacity: 0; /* overridden to --ai-ring-glow by the trigger rules */
+}
+
+/* FAB modifier: the launcher sits on a saturated primary button where the accent
+   arc would disappear, so the comet is tinted WHITE for contrast. Everything
+   else — ring width, opacity/softness profile, gradient stops, rotation — is
+   INHERITED unchanged from the base `.ai-ring` so the FAB comet orbits EXACTLY
+   like the search comet. The only per-surface override is colour.
+
+   Parity contract (must match the base rule):
+     • --ai-ring-width  : inherited (2px)   → same ring thickness as search
+     • --ai-ring-opacity: inherited (0.85 / 0.95 dark) → same weight/contrast
+     • --ai-ring-speed  : inherited (2.2s)  → same measured revolution period
+     • gradient stops    : same 0/9/24/40/352/360 SHORT-comet ramp, white instead
+                           of accent (white reads on the saturated primary button)
+     • animation         : same `ai-ring-spin var(--ai-ring-speed) linear` */
+.ai-ring-fab {
+    /* colour only — do NOT override width/opacity/speed; parity depends on it */
+    --ai-ring-color: #ffffff;
+}
+/* Same SHORT-comet ramp as the search comet, expressed in white. Each stop
+   mirrors the base rule's alpha profile so the bright head, sharp cutoff and
+   tail falloff are identical to the reference; only the hue differs. The halo
+   (::after) shares the ramp and is blurred by the base rule. */
+.ai-ring-fab::before,
+.ai-ring-fab::after {
+    background: conic-gradient(
+        from var(--ai-ring-angle),
+        color-mix(in srgb, var(--ai-ring-color) calc(var(--ai-ring-strength) * 100%), transparent) 0deg,
+        /* bright head */ color-mix(in srgb, var(--ai-ring-color) calc(var(--ai-ring-strength) * 60%), transparent) 9deg,
+        /* end of bright core */ color-mix(in srgb, var(--ai-ring-color) 18%, transparent) 24deg,
+        /* short fading tail */ transparent 40deg,
+        /* sharp cutoff */ transparent 352deg,
+        /* dark track */ color-mix(in srgb, var(--ai-ring-color) calc(var(--ai-ring-strength) * 100%), transparent) 360deg /* seamless wrap */
+    );
+}
+
+/* ── FAB expanding "Need Help?" label ────────────────────────────────────────
+   On hover the circular FAB grows into a pill and reveals a text label, instead
+   of relying on a native title tooltip. The button stays `rounded-full`, so the
+   .ai-ring comet — a border-mask on the inherited border-radius — simply follows
+   the pill's rounded edge and keeps orbiting throughout the expansion.
+
+   The label animates `max-width` (0 → auto-ish via a generous cap) + opacity so
+   the collapse/expand is smooth and reserves no space when idle. Easing/durations
+   come from tokens (--duration-moderate + --ease-spring), matching the button's
+   TRANSITION_SPRING so the whole thing feels like one motion. Honoured under
+   prefers-reduced-motion below (no transition, instant reveal).
+
+   SPACING MODEL
+   ─────────────
+   Collapsed: the icon box is a full 3.5rem circle so the icon is perfectly
+   centred. Expanded: the icon box shrinks to a fixed left padding (icon no
+   longer needs the whole circle to stay centred once the pill grows), and the
+   label reveals with a single even gap on its left plus matching padding on its
+   right — so left-of-icon, icon-to-text, and text-to-edge all read balanced. */
+.fab-icon-box {
+    width: 3.5rem; /* h-14 — perfect circle while collapsed */
+    transition: width var(--duration-moderate) var(--ease-spring);
+}
+/* Expand on hover/focus AND while the shared `.ai-typing` poke state is active,
+   so the pill stays open through the comet's idle-settle window and collapses in
+   lockstep with the orbit fade-out — one coherent motion, no snap. */
+.group:hover .fab-icon-box,
+.group:focus-visible .fab-icon-box,
+.ai-typing .fab-icon-box {
+    width: 2.75rem; /* pl ~1rem before the icon once expanded (icon is 1.75rem) */
+}
+.fab-label {
+    display: inline-block;
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition:
+        max-width var(--duration-moderate) var(--ease-spring),
+        opacity var(--duration-moderate) var(--ease-standard),
+        margin var(--duration-moderate) var(--ease-spring),
+        padding var(--duration-moderate) var(--ease-spring);
+    /* collapsed: no gap and no trailing space so the pill is a clean circle */
+    margin-left: 0;
+    padding-right: 0;
+}
+.group:hover .fab-label,
+.group:focus-visible .fab-label,
+.ai-typing .fab-label {
+    max-width: 12rem; /* generous cap; content is short ("Need Help?") */
+    opacity: 1;
+    margin-left: 0.125rem; /* even gap after the shrunk icon box */
+    padding-right: 1.25rem; /* text-to-edge breathing room (pr-5 token) */
+}
+
+/* ── First-visit discoverability hint ────────────────────────────────────────
+   `.fab-hint` is applied by the launcher ONLY on a user's first ever visit
+   (see useHelpAssistant HINT_SEEN_KEY) and is retired the instant the user
+   hovers/focuses/opens it or after the hook's peek timeout. It does two things:
+
+     1. AUTO-PEEK — reveals the "Need Help?" label exactly as hover does, by
+        borrowing the same icon-box/label expansion targets. So a brand-new user
+        sees the pill announce itself, then it settles back to a clean circle.
+     2. ATTENTION PULSE — a soft expanding ring (::after) draws the eye to the
+        corner without the harshness of a bounce. Uses the accent-on-primary
+        white tint to match the FAB's comet, at low alpha so it stays editorial,
+        not loud.
+
+   Both are neutralised under prefers-reduced-motion (label peeks instantly with
+   no ring), honouring the platform's motion-safety contract. */
+.fab-hint .fab-icon-box {
+    width: 2.75rem; /* same shrink as the hover/expanded state */
+}
+.fab-hint .fab-label {
+    max-width: 12rem;
+    opacity: 1;
+    margin-left: 0.125rem;
+    padding-right: 1.25rem;
+}
+/* Soft attention ring behind the FAB. Masked to nothing on the button itself —
+   it is a separate expanding halo that fades as it grows, three gentle beats. */
+.fab-hint::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    /* white tint to match the FAB comet on the saturated primary surface */
+    box-shadow: 0 0 0 0 rgb(255 255 255 / 0.45);
+    animation: fab-hint-pulse 1.8s var(--ease-standard) 2;
+    pointer-events: none;
+    z-index: -1;
+}
+@keyframes fab-hint-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgb(255 255 255 / 0.45);
+    }
+    70% {
+        box-shadow: 0 0 0 0.75rem rgb(255 255 255 / 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgb(255 255 255 / 0);
+    }
+}
+
+/* ── Server lock: controls dim while the server is restarting/unavailable ──
+   ServerLockGuard sets `data-server-locked` on <html>; serverLockDom.ts sets `inert` + `data-server-inert` on each
+   control. This block is only the LOOK and keys on `data-server-inert`, so it dims exactly what JS inerted
+   (never an element that was already inert for another reason, never a late-mounted control JS has not locked yet):
+   the existing disabled look (opacity 50%, no shadow), no overlay (the page
+   stays readable), no cursor rule (inert elements are not hit-testable) and no filter.
+   Exempt: [data-lock-exempt] (theme toggle, modal ×), the status banner and the toast container.
+   Layering matters:
+   - the dimming rule is in @layer base so utilities that set opacity themselves (opacity-0 on hidden file
+     inputs, disabled:opacity-50) still win;
+   - the gradient rule is UNLAYERED so it beats the BTN_GRADIENT utilities (a white label on a faded
+     gradient is the failure BTN_DISABLED_SOLID exists to prevent).
+   The opacity transition lives only under the lock attribute: it fades IN on lock and releases instantly. */
+@layer base {
+    html[data-server-locked] :where([data-server-inert]) {
+        opacity: var(--server-lock-opacity);
+        box-shadow: none;
+        transition: opacity var(--duration-normal) var(--ease-standard);
+    }
+}
+html[data-server-locked] :where(button[data-variant="gradient"]):where([data-server-inert]) {
+    background: var(--btn-disabled-bg);
+    background-image: none;
+    color: var(--btn-disabled-fg);
+    border-color: transparent;
+    box-shadow: none;
+    opacity: 1;
+}
+
+/* Each trigger below only (a) fades the arc in via opacity and (b) resumes the
+   already-running rotation. Removing the trigger fades opacity back to 0 (smooth
+   stop) and re-pauses the rotation once invisible — no abrupt snap either way. */
+
+/* Always-on active state. */
+/* Decorative loop: stops after two revolutions (≤ 5 s cap). */
+.ai-ring-active::before {
+    opacity: var(--ai-ring-opacity);
+    animation-play-state: running;
+    animation-iteration-count: 2;
+}
+.ai-ring-active::after {
+    opacity: var(--ai-ring-glow);
+    animation-play-state: running;
+    animation-iteration-count: 2;
+}
+
+/* Interaction-driven, idle-settling orbit (SHARED behaviour). Both the search
+   field and the FAB now run the comet the SAME way: the orbit runs ONLY while
+   the `.ai-typing` class is present, which JS adds on interaction and removes a
+   short idle moment later (see COMET_IDLE_MS).
+     • Search: `.ai-typing` added on each keystroke, removed ~900ms after the
+       last one — so it responds to typing and settles when you pause.
+     • FAB:    `.ai-typing` added on pointer enter/move + focus, removed ~900ms
+       after the pointer stops moving / leaves — so it responds to attention and
+       settles the same way, instead of snapping off the instant the mouse
+       leaves (the old pure-:hover behaviour).
+   On removal, opacity fades smoothly back to 0 and the rotation re-pauses once
+   invisible — identical smooth start/stop on both surfaces. */
+.ai-typing::before {
+    opacity: var(--ai-ring-opacity);
+    animation-play-state: running;
+}
+.ai-typing::after {
+    opacity: var(--ai-ring-glow);
+    animation-play-state: running;
+}
+
+/* The input carries its own primary focus ring/border (focus:ring + focus:border-
+   primary). That solid primary treatment competes with — and hides — the comet, and
+   looks heavy on plain focus. Neutralise ONLY the primary colour: keep the input's normal
+   grey border so the field still reads as a bordered box, but drop the primary
+   ring/border on focus. The comet then rides on top of a calm grey field. */
+.ai-ring-focus input:focus {
+    outline: none;
+    box-shadow: none;
+    /* fall back to the resting grey border (light + dark) instead of primary */
+    border-color: var(--color-grey-300, #d1d5db);
+}
+[data-theme="dark"] .ai-ring-focus input:focus {
+    border-color: var(--color-grey-700, #374151);
+}
+
+/* ── Suppress native <input type="search"> clear button ──────────────────────
+   Inputs with type="search" render a browser-native clear "✕" (WebKit/Blink's
+   ::-webkit-search-cancel-button and Edge/IE's ::-ms-clear). Our SearchInput
+   already renders its own styled, theme-aware, dark-mode-aware clear button, so
+   the native one produces a DUPLICATE, offset ✕. Hide the native affordance
+   everywhere so only the custom button shows. */
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+}
+input[type="search"]::-ms-clear,
+input[type="search"]::-ms-reveal {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* ── Attention seekers ───────────────────────────────────────────────────── */
+.animate-shake {
+    animation: shake 250ms var(--ease-standard);
+}
+.animate-shake-h {
+    animation: shake-h 500ms var(--ease-standard);
+}
+.animate-wobble {
+    animation: wobble 600ms var(--ease-bounce);
+}
+.animate-headshake {
+    animation: headshake 500ms var(--ease-standard);
+}
+
+/* ── Toast / notification ────────────────────────────────────────────────── */
+.animate-toast-in-right {
+    animation: toast-in-right var(--duration-moderate) var(--ease-spring) both;
+}
+.animate-toast-in-left {
+    animation: toast-in-left var(--duration-moderate) var(--ease-spring) both;
+}
+.animate-toast-in-up {
+    animation: toast-in-up var(--duration-moderate) var(--ease-spring) both;
+}
+.animate-toast-out {
+    animation: toast-out var(--duration-exit-moderate) var(--ease-accelerate) both;
+}
+
+/* ── Page transition ─────────────────────────────────────────────────────── */
+.animate-page-enter {
+    animation: page-enter var(--duration-moderate) var(--ease-spring) both;
+}
+.animate-page-exit {
+    animation: page-exit var(--duration-normal) var(--ease-accelerate) both;
+}
+
+/* ── Stagger delay helpers ───────────────────────────────────────────────── */
+.delay-0 {
+    animation-delay: 0ms;
+}
+.delay-50 {
+    animation-delay: 50ms;
+}
+.delay-75 {
+    animation-delay: 75ms;
+}
+.delay-100 {
+    animation-delay: 100ms;
+}
+.delay-150 {
+    animation-delay: 150ms;
+}
+.delay-200 {
+    animation-delay: 200ms;
+}
+.delay-250 {
+    animation-delay: 250ms;
+}
+.delay-300 {
+    animation-delay: 300ms;
+}
+.delay-400 {
+    animation-delay: 400ms;
+}
+.delay-500 {
+    animation-delay: 500ms;
+}
+.delay-600 {
+    animation-delay: 600ms;
+}
+.delay-700 {
+    animation-delay: 700ms;
+}
+.delay-1000 {
+    animation-delay: 1000ms;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TRANSITION UTILITIES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Named transition presets ────────────────────────────────────────────── */
+
+/*
+ * Standard smooth — for nav links, colour swaps, opacity changes.
+ * Fast and tight; never feels heavy.
+ */
+.transition-smooth {
+    transition:
+        transform var(--duration-normal) var(--ease-standard),
+        translate var(--duration-normal) var(--ease-standard),
+        scale var(--duration-normal) var(--ease-standard),
+        rotate var(--duration-normal) var(--ease-standard),
+        opacity var(--duration-normal) var(--ease-standard),
+        box-shadow var(--duration-moderate) var(--ease-standard),
+        background var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard);
+    will-change: transform, opacity;
+}
+
+/*
+ * Spring — for interactive elements that need physical feel:
+ * buttons, toggles, cards on hover.
+ */
+.transition-spring {
+    transition:
+        transform var(--duration-moderate) var(--ease-spring),
+        translate var(--duration-moderate) var(--ease-spring),
+        scale var(--duration-moderate) var(--ease-spring),
+        rotate var(--duration-moderate) var(--ease-spring),
+        box-shadow var(--duration-moderate) var(--ease-spring),
+        opacity var(--duration-normal) var(--ease-decelerate);
+    will-change: transform, box-shadow;
+}
+
+/*
+ * Bounce — for playful items: modals, drawers, notification toasts.
+ */
+.transition-bounce {
+    transition:
+        transform var(--duration-moderate) var(--ease-bounce),
+        translate var(--duration-moderate) var(--ease-bounce),
+        scale var(--duration-moderate) var(--ease-bounce),
+        rotate var(--duration-moderate) var(--ease-bounce),
+        opacity var(--duration-normal) var(--ease-decelerate);
+    will-change: transform, opacity;
+}
+
+/*
+ * Snap — nearly instant; for nav dropdowns, tooltips, tiny state toggles.
+ */
+.transition-snap {
+    transition:
+        transform var(--duration-fast) var(--ease-snap),
+        translate var(--duration-fast) var(--ease-snap),
+        scale var(--duration-fast) var(--ease-snap),
+        rotate var(--duration-fast) var(--ease-snap),
+        opacity var(--duration-fast) var(--ease-snap);
+    will-change: transform, opacity;
+}
+
+/*
+ * Overlay — always-mounted panels that slide in and out (Drawer). Enter: moderate, smooth.
+ * Exit (`data-state="closed"`): exit-moderate, accelerate (exits are shorter than entrances).
+ */
+.transition-overlay {
+    transition-property: translate, transform, opacity;
+    transition-duration: var(--duration-moderate);
+    transition-timing-function: var(--ease-smooth);
+}
+.transition-overlay[data-state="closed"] {
+    transition-duration: var(--duration-exit-moderate);
+    transition-timing-function: var(--ease-accelerate);
+}
+
+/*
+ * Lazy — for background decorations, large hero sections, ambient motion.
+ */
+.transition-lazy {
+    transition:
+        transform var(--duration-lazy) var(--ease-standard),
+        translate var(--duration-lazy) var(--ease-standard),
+        scale var(--duration-lazy) var(--ease-standard),
+        rotate var(--duration-lazy) var(--ease-standard),
+        opacity var(--duration-lazy) var(--ease-standard),
+        box-shadow var(--duration-lazy) var(--ease-standard);
+}
+
+/* ── Individual property shortcuts ──────────────────────────────────────── */
+.transition-colors-fast {
+    transition:
+        color var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard);
+}
+.transition-transform-spring {
+    transition:
+        transform var(--duration-moderate) var(--ease-spring),
+        translate var(--duration-moderate) var(--ease-spring),
+        scale var(--duration-moderate) var(--ease-spring),
+        rotate var(--duration-moderate) var(--ease-spring);
+    will-change: transform;
+}
+.transition-shadow {
+    transition: box-shadow var(--duration-moderate) var(--ease-standard);
+}
+.transition-opacity {
+    transition: opacity var(--duration-normal) var(--ease-standard);
+}
+.transition-scale-spring {
+    transition:
+        transform var(--duration-moderate) var(--ease-spring),
+        translate var(--duration-moderate) var(--ease-spring),
+        scale var(--duration-moderate) var(--ease-spring),
+        rotate var(--duration-moderate) var(--ease-spring);
+}
+
+/*
+ * Button — press feedback is a fast scale/translate; colours fast; shadow and
+ * opacity settle at the normal duration. Lists `translate`/`scale`/`rotate`
+ * because Tailwind v4 sets those as separate properties (not `transform`).
+ */
+.transition-button {
+    transition:
+        transform var(--duration-fast) var(--ease-smooth),
+        translate var(--duration-fast) var(--ease-smooth),
+        scale var(--duration-fast) var(--ease-smooth),
+        rotate var(--duration-fast) var(--ease-smooth),
+        translate var(--duration-fast) var(--ease-smooth),
+        scale var(--duration-fast) var(--ease-smooth),
+        rotate var(--duration-fast) var(--ease-smooth),
+        box-shadow var(--duration-normal) var(--ease-smooth),
+        background-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        opacity var(--duration-normal) var(--ease-decelerate);
+    will-change: transform;
+}
+
+/* ── Hover lift patterns ─────────────────────────────────────────────────── */
+.hover-lift {
+    transition:
+        transform var(--duration-moderate) var(--ease-spring),
+        translate var(--duration-moderate) var(--ease-spring),
+        scale var(--duration-moderate) var(--ease-spring),
+        rotate var(--duration-moderate) var(--ease-spring),
+        box-shadow var(--duration-moderate) var(--ease-standard);
+}
+.hover-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+.hover-lift:active {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.hover-lift-sm {
+    transition:
+        transform var(--duration-normal) var(--ease-spring),
+        translate var(--duration-normal) var(--ease-spring),
+        scale var(--duration-normal) var(--ease-spring),
+        rotate var(--duration-normal) var(--ease-spring),
+        box-shadow var(--duration-normal) var(--ease-standard);
+}
+.hover-lift-sm:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.hover-lift-lg {
+    transition:
+        transform var(--duration-moderate) var(--ease-spring),
+        translate var(--duration-moderate) var(--ease-spring),
+        scale var(--duration-moderate) var(--ease-spring),
+        rotate var(--duration-moderate) var(--ease-spring),
+        box-shadow var(--duration-moderate) var(--ease-standard);
+}
+.hover-lift-lg:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* ── Press / click feedback ──────────────────────────────────────────────── */
+.hover-press {
+    transition:
+        transform var(--duration-fast) var(--ease-snap),
+        translate var(--duration-fast) var(--ease-snap),
+        scale var(--duration-fast) var(--ease-snap),
+        rotate var(--duration-fast) var(--ease-snap);
+}
+/* Press-in only: no hover growth. */
+.hover-press:active {
+    transform: scale(0.98);
+}
+
+/* ── Glow on hover ───────────────────────────────────────────────────────── */
+.hover-glow-primary {
+    transition: box-shadow var(--duration-normal) var(--ease-standard);
+}
+.hover-glow-primary:hover {
+    box-shadow: var(--glow-primary);
+}
+
+.hover-glow-secondary {
+    transition: box-shadow var(--duration-normal) var(--ease-standard);
+}
+.hover-glow-secondary:hover {
+    box-shadow: var(--glow-secondary);
+}
+
+.hover-glow-blue {
+    transition: box-shadow var(--duration-normal) var(--ease-standard);
+}
+.hover-glow-blue:hover {
+    box-shadow: var(--glow-blue);
+}
+
+.hover-glow-success {
+    transition: box-shadow var(--duration-normal) var(--ease-standard);
+}
+.hover-glow-success:hover {
+    box-shadow: var(--glow-success);
+}
+
+/* ── Scale utilities ─────────────────────────────────────────────────────── */
+.scale-hover {
+    transition:
+        transform var(--duration-normal) var(--ease-spring),
+        translate var(--duration-normal) var(--ease-spring),
+        scale var(--duration-normal) var(--ease-spring),
+        rotate var(--duration-normal) var(--ease-spring);
+}
+.scale-hover:hover {
+    transform: scale(1.05);
+}
+.scale-hover:active {
+    transform: scale(0.97);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   HIT AREA
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/*
+ * Invisible 44 px touch target for small controls on coarse pointers (Apple HIG).
+ * The element MUST be positioned (`relative`) and must not clip overflow; never put
+ * it on Button (ripple-host is overflow:hidden — Button uses pointer-coarse:min-h-touch).
+ */
+@utility hit-area {
+    @media (pointer: coarse) {
+        &::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: max(100%, var(--spacing-touch));
+            height: max(100%, var(--spacing-touch));
+            translate: -50% -50%;
+        }
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SKELETON / SHIMMER
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Radius lives in a layer so `rounded-*` utilities (e.g. rounded-full on a circle) win;
+   background + shimmer stay unlayered so a stray `bg-*` utility cannot hide the shimmer. */
+@layer components {
+    .skeleton {
+        border-radius: var(--radius-micro);
+    }
+}
+.skeleton {
+    background: linear-gradient(90deg, var(--bg-surface-2) 25%, var(--bg-surface-3) 50%, var(--bg-surface-2) 75%);
+    background-size: 400% 100%;
+    animation: shimmer 1.8s var(--ease-standard) infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LOADERS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Spinner ring — replaces the old one-liner; now uses CSS custom props */
+.spinner {
+    display: inline-block;
+    width: var(--spinner-size, 1.25rem);
+    height: var(--spinner-size, 1.25rem);
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--color-primary-400) 25%, transparent);
+    border-top-color: var(--color-primary-400);
+    animation: spin var(--spinner-speed, 0.65s) linear infinite;
+}
+
+[data-theme="dark"] .spinner {
+    border-color: color-mix(in srgb, var(--color-primary-400) 20%, transparent);
+    border-top-color: var(--color-primary-400);
+}
+.spinner-sm {
+    --spinner-size: 1rem;
+    --spinner-speed: 0.55s;
+}
+.spinner-lg {
+    --spinner-size: 2rem;
+    --spinner-speed: 0.75s;
+}
+.spinner-xl {
+    --spinner-size: 3rem;
+    --spinner-speed: 0.9s;
+}
+
+/* Dot bounce loader */
+.loader-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.loader-dots span {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-primary-400);
+    animation: dot-pulse 0.9s var(--ease-standard) infinite;
+}
+.loader-dots span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+.loader-dots span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+/* Bar equalizer loader */
+.loader-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 1.5rem;
+}
+.loader-bars span {
+    display: block;
+    width: 4px;
+    border-radius: 3px;
+    background: var(--color-primary-400);
+    transform-origin: bottom;
+    animation: bar-grow 0.9s var(--ease-standard) infinite;
+}
+.loader-bars span:nth-child(1) {
+    animation-delay: 0s;
+}
+.loader-bars span:nth-child(2) {
+    animation-delay: 0.12s;
+}
+.loader-bars span:nth-child(3) {
+    animation-delay: 0.24s;
+}
+.loader-bars span:nth-child(4) {
+    animation-delay: 0.36s;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   INTERACTIVE MICRO-INTERACTION HELPERS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Ripple container — add position:relative to the parent */
+.ripple-host {
+    position: relative;
+    overflow: hidden;
+}
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.32);
+    transform: scale(0);
+    animation: ripple var(--duration-moderate) var(--ease-standard);
+    pointer-events: none;
+}
+
+/* Focus ring — consistent accessible focus across the system */
+.focus-ring {
+    outline: none;
+    transition: box-shadow var(--duration-fast) var(--ease-standard);
+}
+.focus-ring:focus-visible {
+    box-shadow:
+        0 0 0 2px var(--bg-surface),
+        0 0 0 4px var(--btn-focus-ring);
+}
+
+/* Checkbox check-draw animation */
+.check-path {
+    stroke-dasharray: 36;
+    stroke-dashoffset: 36;
+    transition: stroke-dashoffset var(--duration-moderate) var(--ease-spring);
+}
+.checked .check-path {
+    stroke-dashoffset: 0;
+}
+
+/* Toggle thumb spring */
+.toggle-thumb {
+    transition:
+        transform var(--duration-moderate) var(--ease-spring),
+        translate var(--duration-moderate) var(--ease-spring),
+        scale var(--duration-moderate) var(--ease-spring),
+        rotate var(--duration-moderate) var(--ease-spring),
+        background var(--duration-fast) var(--ease-standard);
+}
+
+/* Card tilt — attach JS mouse-move handler, set CSS vars */
+.card-tilt {
+    transform-style: preserve-3d;
+    transition:
+        transform var(--duration-normal) var(--ease-standard),
+        translate var(--duration-normal) var(--ease-standard),
+        scale var(--duration-normal) var(--ease-standard),
+        rotate var(--duration-normal) var(--ease-standard);
+    transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TRANSITION UTILITIES — LEGACY ALIASES (backwards compat)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/*
+ * Keep the original .transition-smooth shorthand working for all existing
+ * components while the new token-based classes are adopted progressively.
+ */
+.DELAY_1 {
+    transition: all 300ms var(--ease-standard) 75ms;
+}
+.DELAY_3 {
+    transition: all 500ms var(--ease-standard) 150ms;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   UTILITY CLASSES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* ── Global thin scrollbar ────────────────────────────────────────────────
+   Firefox: scrollbar-width: thin applies globally.
+   Webkit/Blink: custom pseudo-elements shrink the track to 6px and use
+   semi-transparent thumbs that blend with both light and dark surfaces.
+   The thumb only appears on hover/scroll — idle state is nearly invisible. */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+[data-theme="dark"] * {
+    scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+*::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 3px;
+}
+*::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.25);
+}
+[data-theme="dark"] *::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+}
+[data-theme="dark"] *::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.gpu {
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+/* ─── Transparency toggle ────────────────────────────────────────────────── */
+/* Targets the data-transparency="off" attribute set by ThemeContext.         */
+/* Rule 1 — kill all backdrop-filter (Navbar, Drawer overlay, alerts, etc.)   */
+html[data-transparency="off"] *,
+html[data-transparency="off"] *::before,
+html[data-transparency="off"] *::after {
+    backdrop-filter: none !important;
+}
+
+/* ── Native date/time picker icon — theme + palette aware ──────────────────── */
+/* Chromium draws ::-webkit-calendar-picker-indicator as a fixed black glyph,  */
+/* so it vanished on dark surfaces and ignored the user's palette. Repaint it  */
+/* as a mask filled with --accent-icon (palette-solved, >=3:1 on the current   */
+/* theme's surface — applyPaletteVars). The native popup and Firefox's own     */
+/* icon follow the root color-scheme set in the block at the end of the file.  */
+:root {
+    --picker-icon-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='16.5' rx='2.5'/%3E%3Cpath d='M3 9.5h18M8 2.5v4M16 2.5v4'/%3E%3Cpath d='M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01' stroke-width='2.6'/%3E%3C/svg%3E");
+    --picker-icon-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+}
+input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-calendar-picker-indicator {
+    width: 1.1em;
+    height: 1.1em;
+    opacity: 1;
+    cursor: pointer;
+    background: var(--accent-icon);
+    -webkit-mask: var(--picker-icon-calendar) center / contain no-repeat;
+    mask: var(--picker-icon-calendar) center / contain no-repeat;
+}
+input[type="time"]::-webkit-calendar-picker-indicator {
+    -webkit-mask-image: var(--picker-icon-clock);
+    mask-image: var(--picker-icon-clock);
+}
+input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]):disabled::-webkit-calendar-picker-indicator {
+    cursor: not-allowed;
+}
+
+/* ── Native control safety net — theme + palette aware ─────────────────────── */
+/* color-scheme is inherited: every native control we did not restyle (scroll- */
+/* bars, autofill, spinners, date popups, Firefox icons) follows the theme.    */
+/* accent-color paints native checkbox/radio/range/progress from the palette.  */
+:root {
+    color-scheme: light;
+    accent-color: var(--accent-icon);
+}
+[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+/* Password fields use Input's own show/hide toggle (heroicons, --accent-icon); */
+/* hide Edge's black native reveal eye and clear button so there is no dupe.   */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   REDUCED MOTION — the ONE global block (prefers-reduced-motion: reduce)
+   ═══════════════════════════════════════════════════════════════════════════
+   Contract (keep in this order, keep it LAST and UNLAYERED so it beats both the
+   unlayered .animate-* classes above and every Tailwind utility):
+   1. Movement becomes a short fade by SWAPPING the animation name. Never
+      `animation: none` on a lifecycle class: react-toastify, usePresence and
+      onAnimationEnd handlers wait for `animationend`, which `none` never fires.
+   2. Decorative loops stop. Loaders (spin, pulse, ping-loader, dots, bars,
+      progress, ai-typing) keep running: they signal work in progress.
+   3. Validation shake keeps its danger colour, loses the movement.
+   4. Hover / press transforms are off.
+   5. Transition lists drop transform / translate / scale / rotate.            */
+@media (prefers-reduced-motion: reduce) {
+    /* 1 — one-shot entrances: fade only, no delay */
+    .animate-fade-in,
+    .animate-slide-up,
+    .animate-slide-down,
+    .animate-slide-left,
+    .animate-slide-right,
+    .animate-scale-in,
+    .animate-scale-in-center,
+    .animate-scale-spring,
+    .animate-enter-up,
+    .animate-enter-down,
+    .animate-bounce-in,
+    .animate-fade-in-up,
+    .animate-fade-in-down,
+    .animate-fade-in-left,
+    .animate-fade-in-right,
+    .animate-page-enter,
+    .animate-toast-in-right,
+    .animate-toast-in-left,
+    .animate-toast-in-up,
+    .animate-dialog-in,
+    [data-row-enter] {
+        animation-name: fade-in;
+        animation-duration: var(--duration-fast);
+        animation-delay: 0ms;
+    }
+
+    /* 1 — exits: fade out, still fire animationend */
+    .animate-fade-out,
+    .animate-scale-out,
+    .animate-page-exit,
+    .animate-toast-out,
+    .animate-dialog-out {
+        animation-name: fade-out;
+        animation-duration: var(--duration-exit-fast);
+        animation-delay: 0ms;
+    }
+
+    /* 2 — decorative loops stop */
+    .animate-float,
+    .animate-float-sm,
+    .animate-float-lg,
+    .animate-bounce-slow,
+    .animate-heartbeat,
+    .animate-pulse-scale,
+    .animate-ping,
+    .animate-gradient,
+    .after\:animate-gradient::after,
+    .animate-shimmer,
+    .skeleton,
+    .fab-hint::after {
+        animation: none;
+    }
+    .ripple {
+        display: none;
+    }
+    /* The AI ring still fades in and out, it just never rotates. */
+    .ai-ring::before,
+    .ai-ring::after,
+    .ai-ring-active::before,
+    .ai-ring-active::after,
+    .ai-typing::before,
+    .ai-typing::after {
+        animation-play-state: paused;
+    }
+
+    /* 3 — validation: colour cue only */
+    .animate-shake {
+        animation-name: shake-color;
+    }
+    .animate-shake-h,
+    .animate-wobble,
+    .animate-headshake {
+        animation-name: attention-still;
+    }
+
+    /* 4 — hover / press transforms off (no `translate` reset: it would break -translate-x-1/2 centring) */
+    .hover-lift:hover,
+    .hover-lift:active,
+    .hover-lift-sm:hover,
+    .hover-lift-lg:hover,
+    .hover-press:active,
+    .scale-hover:hover,
+    .scale-hover:active,
+    .card-tilt {
+        transform: none;
+    }
+    [class*="hover:scale-"]:hover,
+    [class*="active:scale-"]:active {
+        scale: none;
+    }
+    [class*="hover:rotate-"]:hover {
+        rotate: none;
+    }
+
+    /* 5 — transition lists keep only the non-movement properties */
+    .transition-smooth,
+    .transition-spring,
+    .transition-bounce,
+    .transition-snap,
+    .transition-lazy,
+    .transition-transform-spring,
+    .transition-scale-spring,
+    .transition-button,
+    .transition-overlay,
+    .hover-lift,
+    .hover-lift-sm,
+    .hover-lift-lg,
+    .hover-press,
+    .scale-hover,
+    .fab-icon-box,
+    .fab-label {
+        transition-property: opacity, color, background-color, border-color, box-shadow;
+    }
+
+    /* Server lock dimming: appears instantly (moved here from @layer base). */
+    html[data-server-locked] :where([data-server-inert]) {
+        transition: none;
+    }
+}
