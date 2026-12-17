@@ -24,6 +24,8 @@ import { createRoot } from "react-dom/client";
 import "../../src/assets/styles/index.css";
 import { DANGER_BUTTON, ICON_TILE, ICON_TILE_NEUTRAL, ICON_TILE_TONE, WARNING_BUTTON } from "../../src/assets/styles/pre-set-styles";
 import { ThemeProvider } from "../../src/contexts/theme/ThemeContext";
+import enUS from "../../src/i18n/dictionaries/en-US";
+import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import Input from "../../src/components/forms/Input";
 import Button from "../../src/components/ui/Button";
 import Card from "../../src/components/ui/Card";
@@ -199,12 +201,14 @@ const mode = q.get("mode") ?? "button";
 
 createRoot(document.getElementById("root")).render(
     <StrictMode>
-        <ThemeProvider>
-            <div style={{ minHeight: "100vh", padding: 48, background: "var(--bg-surface)" }}>
-                <div style={{ maxWidth: 900 }}>
-                    {mode === "tiles" ? <TilesHarness /> : mode === "text" ? <SemanticTextHarness /> : mode === "legacy" ? <LegacyButtonHarness /> : <ButtonHarness variant={q.get("v") ?? "primary"} />}
+        <LocaleProvider locale="en" dict={enUS}>
+            <ThemeProvider>
+                <div style={{ minHeight: "100vh", padding: 48, background: "var(--bg-surface)" }}>
+                    <div style={{ maxWidth: 900 }}>
+                        {mode === "tiles" ? <TilesHarness /> : mode === "text" ? <SemanticTextHarness /> : mode === "legacy" ? <LegacyButtonHarness /> : <ButtonHarness variant={q.get("v") ?? "primary"} />}
+                    </div>
                 </div>
-            </div>
-        </ThemeProvider>
+            </ThemeProvider>
+        </LocaleProvider>
     </StrictMode>,
 );
