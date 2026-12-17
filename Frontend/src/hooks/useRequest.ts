@@ -337,7 +337,8 @@ export function useRequest<T = unknown>(key: string | null | undefined, fetcher:
 
     // Run on mount and whenever key / enabled changes.
     //
-    // The disable is reasoned, not assumed. execute()'s synchronous (pre-await)
+    // Why this stays an effect (react-hooks 7.1 no longer flags it, so no disable is
+    // needed): execute()'s synchronous (pre-await)
     // setState calls — the warm-CACHE short-circuit and the pre-fetch
     // loading:true flag — are the only mechanism that hydrates a newly-changed
     // `key` from cache and flips loading the instant a fetch starts. Deriving
@@ -348,7 +349,6 @@ export function useRequest<T = unknown>(key: string | null | undefined, fetcher:
     // refetch() and the focus handler reach the same setState calls without
     // tripping the rule because they run from event handlers.
     useEffect(() => {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- see justification above
         execute(false);
     }, [execute]);
 

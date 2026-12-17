@@ -115,9 +115,11 @@ export function useSessionWarning(): UseSessionWarningResult {
 
     // ── (re-)schedule the warning timer based on stored expiry ─────────────────
 
-    const schedule = useCallback(() => {
-        clearTimers();
-        setVisible(false);
+    /**
+     * Arms the warning timer from the stored expiry. Pure timer/ref work — no React
+     * state — so the mount effect can call it without a synchronous setState.
+     */
+    const arm = useCallback(() => {
         // A fresh (or extended) session is being scheduled — re-arm the expiry
         // latch so a later genuine expiry can fire exactly once.
         expiredRef.current = false;
@@ -144,7 +146,13 @@ export function useSessionWarning(): UseSessionWarningResult {
         }
 
         warningTimerRef.current = setTimeout(showWarning, Math.max(0, delay));
-    }, [clearTimers, showWarning]);
+    }, [showWarning]);
+
+    const schedule = useCallback(() => {
+        clearTimers();
+        setVisible(false);
+        arm();
+    }, [clearTimers, arm]);
 
     // ── extend session ─────────────────────────────────────────────────────────
 
@@ -167,7 +175,12 @@ export function useSessionWarning(): UseSessionWarningResult {
     useEffect(() => {
         // Check for the non-PII session expiry hint (CWE-312 — no user object in storage).
         const raw = localStorage.getItem("session_exp");
-        if (raw) schedule();
+        // `visible` is already false on mount, so arm() alone is equivalent to schedule()
+        // here and avoids a synchronous setState inside the effect body.
+        if (raw) {
+            clearTimers();
+            arm();
+        }
 
         // Cross-tab synchronisation. The user commonly keeps several tabs open.
         // Without this, each tab runs an isolated timer: extending in one tab

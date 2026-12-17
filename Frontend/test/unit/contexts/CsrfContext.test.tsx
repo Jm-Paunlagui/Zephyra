@@ -204,6 +204,34 @@ describe("CsrfProvider — bootstrap success", () => {
     });
 });
 
+describe("CsrfProvider — token mirror lifecycle", () => {
+    it("attaches exactly one service listener while mounted and detaches it on unmount", async () => {
+        const unsubscribe = vi.fn();
+        const add = vi.spyOn(csrfService, "addListener").mockImplementation(() => unsubscribe);
+        try {
+            const view = renderProvider();
+            await waitFor(() => expect(initialized()).toBe("true"));
+            expect(add).toHaveBeenCalledTimes(1);
+            view.unmount();
+            expect(unsubscribe).toHaveBeenCalledTimes(1);
+        } finally {
+            add.mockRestore();
+        }
+    });
+
+    it("reads a token that the service already holds before any notification fires (no replay needed)", async () => {
+        csrfInternals._token = "pre-seeded";
+        csrfInternals._isInitialized = true;
+        const boot = vi.spyOn(csrfService, "startBoot").mockResolvedValue("pre-seeded");
+        try {
+            renderProvider();
+            await waitFor(() => expect(token()).toBe("pre-seeded"));
+        } finally {
+            boot.mockRestore();
+        }
+    });
+});
+
 describe("CsrfProvider — refreshToken()", () => {
     it("publishes the rotated token to consumers and clears the loading flag", async () => {
         renderProvider();

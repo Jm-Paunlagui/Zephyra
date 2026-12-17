@@ -8,7 +8,7 @@
  * directly — you rarely need useCsrf() in feature code.
  */
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import csrfService, { type CsrfErrorBody, type CsrfFetchError, type CsrfService } from "@/lib/security/CsrfService";
 
 /** Structured boot failure — lets the boot gate branch on status / Retry-After. */
@@ -37,8 +37,15 @@ function errorMessage(err: unknown): string {
     return err instanceof Error ? err.message : String(err);
 }
 
+/** External-store plumbing: CsrfService owns the token, React only mirrors it. */
+const subscribeToken = (onChange: () => void): (() => void) => csrfService.addListener(onChange);
+const getTokenSnapshot = (): string | null => csrfService.getToken();
+const getServerTokenSnapshot = (): string | null => null;
+
 export function CsrfProvider({ children }: { children: ReactNode }) {
-    const [csrfToken, setCsrfToken] = useState<string | null>(null);
+    // useSyncExternalStore re-reads the service on subscribe, so a rotation that
+    // notified before the listener attached is never lost (no manual resync effect).
+    const csrfToken = useSyncExternalStore(subscribeToken, getTokenSnapshot, getServerTokenSnapshot);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     // Structured failure for consumers that must branch on status
@@ -56,8 +63,7 @@ export function CsrfProvider({ children }: { children: ReactNode }) {
                 setLoading(true);
                 setError(null);
                 setErrorDetail(null);
-                const token = await csrfService.startBoot();
-                setCsrfToken(token);
+                await csrfService.startBoot();
                 setIsInitialized(true);
             } catch (err: unknown) {
                 const fetchErr = err as CsrfFetchError;
@@ -72,23 +78,10 @@ export function CsrfProvider({ children }: { children: ReactNode }) {
         init();
     }, []);
 
-    useEffect(() => {
-        if (!isInitialized) return;
-        const unsubscribe = csrfService.addListener((token: string | null) => {
-            setCsrfToken(token);
-        });
-        // Passive effects run after commit; a rotation that notified in the gap
-        // between init resolving and this subscribe is never replayed. Resync once.
-        const current = csrfService.getToken();
-        if (current) setCsrfToken(current);
-        return unsubscribe;
-    }, [isInitialized]);
-
     const refreshToken = async () => {
         try {
             setLoading(true);
-            const token = await csrfService.forceRefresh();
-            setCsrfToken(token);
+            await csrfService.forceRefresh();
         } catch (err: unknown) {
             setError(errorMessage(err));
         } finally {
@@ -98,7 +91,6 @@ export function CsrfProvider({ children }: { children: ReactNode }) {
 
     const clearToken = () => {
         csrfService.clearToken();
-        setCsrfToken(null);
         setIsInitialized(false);
         initialized.current = false;
     };

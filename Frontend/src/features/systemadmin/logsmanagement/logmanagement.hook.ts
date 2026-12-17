@@ -412,15 +412,24 @@ const useLogsManagement = ({ activeTab, messages }: UseLogsManagementOptions): U
     // on toggle-off, level/date change (deps below), or unmount. Separate
     // connection from the audit-traffic stream above (server tracks the two
     // independently — see SystemLogTailService).
+    // Fresh stream => empty buffer. Reset while rendering when the stream identity changes
+    // (adjusting state on prop change) instead of synchronously inside the effect body.
+    const sysStreamKey = `${sysLive ? 1 : 0}|${sysLevel ?? ""}|${sysMaxPriority ?? ""}`;
+    const [prevSysStreamKey, setPrevSysStreamKey] = useState(sysStreamKey);
+    if (prevSysStreamKey !== sysStreamKey) {
+        setPrevSysStreamKey(sysStreamKey);
+        if (sysLive) {
+            setSysLiveRows([]);
+            setSysDropped(0);
+        }
+    }
+
     useEffect(() => {
         if (!sysLive) {
             sysEsRef.current?.close();
             sysEsRef.current = null;
             return undefined;
         }
-
-        setSysLiveRows([]);
-        setSysDropped(0);
 
         const es = systemLogApi.createStream({
             maxPriority: sysMaxPriority ?? (sysLevel ? SYSTEM_LOG_PRIORITY[sysLevel] : 5),
@@ -457,34 +466,6 @@ const useLogsManagement = ({ activeTab, messages }: UseLogsManagementOptions): U
     const handleToggleSystemLive = useCallback((next: boolean) => {
         setSysLive(next);
     }, []);
-
-    /**
-     * Opens the shared Trace modal for a System-log row. System log rows have
-     * no DB audit record — a synthetic row carrying just REQUEST_ID/CREATED_AT
-     * (and best-effort METHOD/ENDPOINT) is built so RequestLogsModal's
-     * existing (requestId, date) lookup works unmodified.
-     *
-     * @param {object} row - A parsed system-log row (ts/level/requestId/method/location/…).
-     */
-    const handleViewSystemRow = useCallback(
-        (row: SystemLogRow) => {
-            const createdAt = row.ts ? row.ts.replace(" ", "T") : `${sysDate}T00:00:00`;
-            void handleViewRow({
-                REQUEST_ID: row.requestId ?? null,
-                CREATED_AT: createdAt,
-                METHOD: row.method ?? null,
-                STATUS_CODE: null,
-                RESPONSE_TIME_MS: null,
-                USERNAME: null,
-                ENDPOINT: row.location ?? null,
-                PARAMS: null,
-            });
-        },
-        // handleViewRow is defined below with `const`, not memoised — safe to
-        // omit from deps (module-stable function identity per render is not
-        // required here since this handler is only invoked from a click).
-        [sysDate],
-    );
 
     // ── Live updates via SSE (replaces the old 30 s countdown polling) ───────────
     // The server pushes `update` events when new audit rows arrive and `heartbeat`
@@ -684,6 +665,28 @@ const useLogsManagement = ({ activeTab, messages }: UseLogsManagementOptions): U
         } finally {
             setRequestLogsLoading(false);
         }
+    };
+
+    /**
+     * Opens the shared Trace modal for a System-log row. System log rows have
+     * no DB audit record — a synthetic row carrying just REQUEST_ID/CREATED_AT
+     * (and best-effort METHOD/ENDPOINT) is built so RequestLogsModal's
+     * existing (requestId, date) lookup works unmodified.
+     *
+     * @param {object} row - A parsed system-log row (ts/level/requestId/method/location/…).
+     */
+    const handleViewSystemRow = (row: SystemLogRow): void => {
+        const createdAt = row.ts ? row.ts.replace(" ", "T") : `${sysDate}T00:00:00`;
+        void handleViewRow({
+            REQUEST_ID: row.requestId ?? null,
+            CREATED_AT: createdAt,
+            METHOD: row.method ?? null,
+            STATUS_CODE: null,
+            RESPONSE_TIME_MS: null,
+            USERNAME: null,
+            ENDPOINT: row.location ?? null,
+            PARAMS: null,
+        });
     };
 
     /** Close the investigation modal and reset its state. */

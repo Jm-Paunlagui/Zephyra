@@ -234,8 +234,10 @@ export default function SystemMapCanvas({ hook, copy, diagram, diagramFallback }
         if (d && !d.moved && !flow && !(e.target as Element).closest?.("[data-node]")) clear();
     };
 
-    const onNodeEnter = (id: string): void => {
-        if (performance.now() < hoverLockUntil.current) return;
+    // `timeStamp` is a DOMHighResTimeStamp on the same clock as performance.now(), so the
+    // hover lock compares like with like without reading the clock inside the handler.
+    const onNodeEnter = (id: string, timeStamp: number): void => {
+        if (timeStamp < hoverLockUntil.current) return;
         setHoverId(id);
     };
 
@@ -351,7 +353,7 @@ export default function SystemMapCanvas({ hook, copy, diagram, diagramFallback }
                                         selectNode(n.id);
                                     }
                                 }}
-                                onMouseEnter={() => onNodeEnter(n.id)}
+                                onMouseEnter={(ev) => onNodeEnter(n.id, ev.timeStamp)}
                                 onMouseLeave={() => setHoverId(null)}
                             >
                                 <title>{n.subtitle ? `${n.label} — ${n.subtitle}` : n.label}</title>

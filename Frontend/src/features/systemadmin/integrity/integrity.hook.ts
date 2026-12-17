@@ -223,12 +223,20 @@ export const useIntegrity = (messages: SystemAdminText["integrity"]["messages"])
         return JSON.stringify(scope);
     }, [filters, textFilterKeys, enumKeys]);
 
-    useEffect(() => {
+    // Reset the live badge whenever the stream's identity changes (tab / live flag / scope).
+    // Done while rendering ("adjusting state on prop change") rather than in the effect body.
+    const streamKey = `${activeTab ?? ""}|${activeIsLive ? 1 : 0}|${streamScope}`;
+    const [prevStreamKey, setPrevStreamKey] = useState(streamKey);
+    if (prevStreamKey !== streamKey) {
+        setPrevStreamKey(streamKey);
         setLiveNewCount(0);
+        if (!activeIsLive || !activeTab) setIsLive(false);
+    }
+
+    useEffect(() => {
         if (!activeIsLive || !activeTab) {
             esRef.current?.close();
             esRef.current = null;
-            setIsLive(false);
             return undefined;
         }
 

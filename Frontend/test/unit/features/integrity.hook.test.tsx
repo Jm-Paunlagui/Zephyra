@@ -209,6 +209,33 @@ describe("useIntegrity live tail", () => {
         for (const st of streams.opened) expect(st.close).toHaveBeenCalled();
     });
 
+    it("resets the live badge when the stream scope changes, and clears isLive when moving to a non-live table", () => {
+        const view = renderHook(() => useIntegrity(messages));
+        const first = streams.opened[0];
+        if (!first) throw new Error("no stream");
+        act(() => first.handlers.onConnected());
+        act(() => first.handlers.onUpdate({ newCount: 4 }));
+        expect(view.result.current.liveNewCount).toBe(4);
+        expect(view.result.current.isLive).toBe(true);
+
+        // Scope change (text filter) => counter restarts at 0 on the very next render.
+        act(() => view.result.current.setFilter("USERNAME", "bob"));
+        expect(view.result.current.liveNewCount).toBe(0);
+
+        const next = streams.opened.at(-1);
+        if (!next) throw new Error("no stream");
+        act(() => next.handlers.onConnected());
+        act(() => next.handlers.onUpdate({ newCount: 1 }));
+        expect(view.result.current.liveNewCount).toBe(1);
+
+        // Non-live table => both reset, and no extra stream is opened.
+        const opened = streams.opened.length;
+        act(() => view.result.current.handleTabChange("T_USERS"));
+        expect(view.result.current.liveNewCount).toBe(0);
+        expect(view.result.current.isLive).toBe(false);
+        expect(streams.opened).toHaveLength(opened);
+    });
+
     it("does not open a stream while the page is hidden", () => {
         visibility = "hidden";
         renderHook(() => useIntegrity(messages));

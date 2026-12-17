@@ -195,10 +195,9 @@ export function useChangelog(hookText: ChangelogHookText, typeLabels: ChangelogT
     /**
      * A date the NEXT reconcile should jump to once it exists in the refetched
      * list — set by create/update so the admin lands on the entry they just
-     * wrote. A ref, not state: the reconcile must see it regardless of whether
-     * React batched the refetch and the request together.
+     * wrote. State, not a ref: the render-time reconcile reads it.
      */
-    const pendingDateRef = useRef<string | null>(null);
+    const [pendingDate, setPendingDate] = useState<string | null>(null);
 
     // ── Auth ─────────────────────────────────────────────────────────────────
     useEffect(() => {
@@ -267,10 +266,23 @@ export function useChangelog(hookText: ChangelogHookText, typeLabels: ChangelogT
         fetchEntries();
     }, [fetchEntries]);
 
-    // Load the release state once the user resolves as SUPER_ADMIN.
+    // Load the release state once the user resolves as SUPER_ADMIN. State is set only
+    // after the await (guarded by `cancelled`), never synchronously in the effect body.
     useEffect(() => {
-        if (isSuperAdmin) fetchReleaseState();
-    }, [isSuperAdmin, fetchReleaseState]);
+        if (!isSuperAdmin) return;
+        let cancelled = false;
+        (async () => {
+            try {
+                const res = await changelogApi.release.current();
+                if (!cancelled) setReleaseState(res.data?.data ?? null);
+            } catch {
+                if (!cancelled) setReleaseState(null);
+            }
+        })();
+        return () => {
+            cancelled = true;
+        };
+    }, [isSuperAdmin]);
 
     // ── Date journey derivation ───────────────────────────────────────────────
 
@@ -278,56 +290,38 @@ export function useChangelog(hookText: ChangelogHookText, typeLabels: ChangelogT
     const dateKeys = useMemo(() => dateGroups.map((g) => g.date), [dateGroups]);
     const filteredDateGroups = useMemo(() => filterDateGroups(dateGroups, dateQuery, typeLabels), [dateGroups, dateQuery, typeLabels]);
 
-    // Reconcile the selection against whatever dates currently exist. Runs on
-    // every list change: first load, after a create/update/delete refetch, and
-    // whenever the URL's ?date= changes underneath the page.
-    useEffect(() => {
-        if (!dateKeys.length) {
-            setSelectedDate(null);
-            return;
-        }
-        // The queued jump is consumed HERE, in the effect body — never inside
-        // the setSelectedDate updater. Updaters must be pure: React may call
-        // one more than once (StrictMode always does, and a concurrent rebase
-        // can), and an updater that cleared this ref on its first call saw
-        // null on its second and dropped the jump.
-        const pending = pendingDateRef.current;
-        if (pending && dateKeys.includes(pending)) {
-            pendingDateRef.current = null;
-            setSelectedDate(pending);
-            return;
-        }
-        // A pending date that is NOT in the list yet is deliberately kept:
-        // this effect can run once on the pre-refetch render, and clearing
-        // it there would lose the jump when the new list lands.
-        setSelectedDate((cur) => {
-            if (cur && dateKeys.includes(cur)) return cur;
-            if (urlDate && dateKeys.includes(urlDate)) return urlDate;
-            return dateKeys[0] ?? null;
-        });
-    }, [dateKeys, urlDate]);
+    // Reconcile the selection against whatever dates currently exist. Evaluated during
+    // render ("adjusting state while rendering"), so it runs on every list change: first
+    // load, after a create/update/delete refetch, and whenever the URL's ?date= changes.
+    // Each branch is guarded so it converges in one extra pass. A queued jump whose date is
+    // NOT in the list yet is deliberately kept: it is applied when the refetched list lands.
+    if (pendingDate && dateKeys.includes(pendingDate)) {
+        setPendingDate(null);
+        setSelectedDate(pendingDate);
+    } else if (!dateKeys.length) {
+        if (selectedDate !== null) setSelectedDate(null);
+    } else if (!selectedDate || !dateKeys.includes(selectedDate)) {
+        setSelectedDate(urlDate && dateKeys.includes(urlDate) ? urlDate : (dateKeys[0] ?? null));
+    }
 
     /**
      * Jumps the journey to a date. Writes `?date=` so the day is linkable —
      * `replace` so walking the journey does not stack history entries.
      * @param date YYYY-MM-DD
      */
-    const selectDate = useCallback(
-        (date: string) => {
-            pendingDateRef.current = null; // an explicit pick overrides a queued jump
-            setSelectedDate(date);
-            setNavOpen(false);
-            setSearchParams(
-                (prev) => {
-                    const next = new URLSearchParams(prev);
-                    next.set("date", date);
-                    return next;
-                },
-                { replace: true },
-            );
-        },
-        [setSearchParams],
-    );
+    const selectDate = (date: string): void => {
+        setPendingDate(null); // an explicit pick overrides a queued jump
+        setSelectedDate(date);
+        setNavOpen(false);
+        setSearchParams(
+            (prev) => {
+                const next = new URLSearchParams(prev);
+                next.set("date", date);
+                return next;
+            },
+            { replace: true },
+        );
+    };
 
     const activeIndex = selectedDate ? dateKeys.indexOf(selectedDate) : -1;
     const activeGroup = activeIndex >= 0 ? (dateGroups[activeIndex] ?? null) : null;
@@ -380,7 +374,7 @@ export function useChangelog(hookText: ChangelogHookText, typeLabels: ChangelogT
             const res = await changelogApi.create(payload);
             toast.success(res.data?.message ?? hookText.createSuccess);
             // Land the journey on the day just written, not wherever it was.
-            pendingDateRef.current = payload.displayDate;
+            setPendingDate(payload.displayDate);
             await fetchEntries();
             await fetchReleaseState();
             refreshVersionBadge?.();
@@ -390,7 +384,7 @@ export function useChangelog(hookText: ChangelogHookText, typeLabels: ChangelogT
         } finally {
             setSaving(false);
         }
-    }, [form, fetchEntries, fetchReleaseState, refreshVersionBadge, closeCreate, hookText.createFailed, hookText.createSuccess]);
+    }, [form, fetchEntries, fetchReleaseState, refreshVersionBadge, closeCreate, setPendingDate, hookText.createFailed, hookText.createSuccess]);
 
     // ── Edit ──────────────────────────────────────────────────────────────────
     const openEdit = useCallback((entry: ChangelogEntry) => {
@@ -422,7 +416,7 @@ export function useChangelog(hookText: ChangelogHookText, typeLabels: ChangelogT
             const res = await changelogApi.update(editTarget.id, payload);
             toast.success(res.data?.message ?? hookText.updateSuccess);
             // Follow the entry if its displayDate was moved to another day.
-            pendingDateRef.current = payload.displayDate;
+            setPendingDate(payload.displayDate);
             await fetchEntries();
             await fetchReleaseState();
             refreshVersionBadge?.();
@@ -432,7 +426,7 @@ export function useChangelog(hookText: ChangelogHookText, typeLabels: ChangelogT
         } finally {
             setSaving(false);
         }
-    }, [editTarget, form, fetchEntries, fetchReleaseState, refreshVersionBadge, closeEdit, hookText.updateFailed, hookText.updateSuccess]);
+    }, [editTarget, form, fetchEntries, fetchReleaseState, refreshVersionBadge, closeEdit, setPendingDate, hookText.updateFailed, hookText.updateSuccess]);
 
     // ── Delete ────────────────────────────────────────────────────────────────
     const openDelete = useCallback((entry: ChangelogEntry) => {
