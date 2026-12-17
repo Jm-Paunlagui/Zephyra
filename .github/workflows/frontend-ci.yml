@@ -30,7 +30,14 @@ jobs:
             run:
                 working-directory: Frontend
         steps:
-            - uses: actions/checkout@v4
+            # actions/checkout cannot fetch a SHA-256 repository, so check out by hand.
+            - name: Checkout
+              working-directory: ${{ github.workspace }}
+              run: |
+                  git init --object-format=sha256 .
+                  git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+                  git fetch --depth=1 origin "${GITHUB_REF}"
+                  git checkout --detach FETCH_HEAD
 
             - uses: oven-sh/setup-bun@v2
               with:
