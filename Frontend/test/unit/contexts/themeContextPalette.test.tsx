@@ -94,8 +94,8 @@ describe("ThemeProvider palette rejection rollback", () => {
         expect(document.documentElement.style.cssText).toBe(beforeVars);
     });
 
-    it("falls back from an invalid initial preference while retaining mode and transparency", async () => {
-        writeThemePrefs({ mode: "dark", transparency: false, palette: "the-divine", customColor: null });
+    it("falls back silently from a retired saved palette id while retaining mode and transparency", async () => {
+        writeThemePrefs({ mode: "dark", transparency: false, palette: "retired-palette-id", customColor: null });
         render(
             <ThemeProvider>
                 <ThemeProbe />
@@ -106,7 +106,19 @@ describe("ThemeProvider palette rejection rollback", () => {
         expect(storedPrefs()).toEqual({ mode: "dark", transparency: false, palette: "zephyra", customColor: null });
         expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
         expect(document.documentElement.getAttribute("data-transparency")).toBe("off");
-        expect(toast.error).toHaveBeenCalledWith("Palette could not be applied. Your previous appearance was restored.");
+        expect(toast.error).not.toHaveBeenCalled();
+    });
+
+    it("still toasts when a saved custom palette is rejected on boot", async () => {
+        writeThemePrefs({ mode: "dark", transparency: true, palette: "custom", customColor: "#00ff00" });
+        render(
+            <ThemeProvider>
+                <ThemeProbe />
+            </ThemeProvider>,
+        );
+
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith("Palette could not be applied. Your previous appearance was restored."));
+        expect(storedPrefs()?.palette).toBe("zephyra");
     });
 
     it("keeps accepted appearance usable after custom palette rejection", async () => {

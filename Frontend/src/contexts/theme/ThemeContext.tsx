@@ -124,7 +124,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
                 acceptedAppearance.current = { mode, palette: fallback.palette, customColor: null, resolved: requestedResolved };
                 writeThemePrefs(fallback);
             }
-            toast.error("Palette could not be applied. Your previous appearance was restored.");
+            // A saved palette id that no longer exists (a retired palette) is not a failure the
+            // user caused: fall back to the brand default without a toast.
+            const retired = prefs.palette !== "custom" && palettes !== undefined && !palettes.hasPalette(prefs.palette);
+            if (!retired) toast.error("Palette could not be applied. Your previous appearance was restored.");
         };
 
         void applyPersistedAppearance();
