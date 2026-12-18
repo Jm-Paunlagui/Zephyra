@@ -8,7 +8,7 @@
     { "text": "Changed: the main colour is now Westwind teal (#1A97A5) and the second colour is Orchid (#701E89); blue, turquoise, yellow and grey have new shades" },
     { "text": "Changed: dark mode uses cool blue-grey surfaces instead of the old purple-tinted ones" },
     { "text": "Changed: text now uses Inter, and code and IDs use JetBrains Mono; both are self-hosted" },
-    { "text": "New: the Streamline Z logo, with light, dark and white versions and new favicons" },
+    { "text": "New: the serpentine Z logo, with light, dark and white versions, new favicons and app icons" },
     { "text": "Changed: the default palette in Personalize is now Zephyra, with Zephyra Orchid as the alternative; a saved palette choice carries over automatically" },
     { "text": "Changed: accent text is darker in light mode so it meets the 4.5:1 contrast minimum" },
     { "text": "New: a brand guide at docs/brand.md covering colours, type, logo use and email rules" },
