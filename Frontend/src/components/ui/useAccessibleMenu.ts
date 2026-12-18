@@ -21,7 +21,7 @@ export interface AccessibleMenuPanelProps {
     ref: RefObject<HTMLDivElement | null>;
     onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void;
     onBlur: (event: FocusEvent<HTMLDivElement>) => void;
-    onClickCapture: (event: ReactMouseEvent<HTMLDivElement>) => void;
+    onClick: (event: ReactMouseEvent<HTMLDivElement>) => void;
 }
 
 function getEnabledItems(panel: HTMLDivElement): MenuItemElement[] {
@@ -103,7 +103,8 @@ export function useAccessibleMenu(label: string) {
         onBlur: (event) => {
             if (!event.currentTarget.contains(event.relatedTarget as Node | null)) close();
         },
-        onClickCapture: (event) => {
+        // Bubble phase on purpose: a capture-phase close unmounts the item before its own onClick runs.
+        onClick: (event) => {
             if (event.target instanceof Element && event.target.closest('[role="menuitem"]')) close(true);
         },
     };

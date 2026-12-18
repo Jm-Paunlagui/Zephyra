@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { useAccessibleMenu } from "@/components/ui/useAccessibleMenu";
 
-function MenuHarness() {
+function MenuHarness({ onSelect }: { onSelect?: () => void }) {
     const { open, rootRef, triggerRef, triggerProps, panelProps } = useAccessibleMenu("Test actions");
     return (
         <>
@@ -16,7 +16,7 @@ function MenuHarness() {
                         <button role="menuitem" tabIndex={-1}>
                             First
                         </button>
-                        <button role="menuitem" tabIndex={-1}>
+                        <button role="menuitem" tabIndex={-1} onClick={onSelect}>
                             Second
                         </button>
                         <button role="menuitem" tabIndex={-1}>
@@ -78,5 +78,15 @@ describe("useAccessibleMenu", () => {
         fireEvent.click(screen.getByRole("menuitem", { name: "Second" }));
         await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
         await waitFor(() => expect(trigger).toHaveFocus());
+    });
+
+    it("runs the menu item's own onClick before the menu unmounts", async () => {
+        let selected = 0;
+        render(<MenuHarness onSelect={() => (selected += 1)} />);
+        fireEvent.click(screen.getByRole("button", { name: "Open actions" }));
+        await waitFor(() => expect(screen.getByRole("menuitem", { name: "First" })).toHaveFocus());
+        fireEvent.click(screen.getByRole("menuitem", { name: "Second" }));
+        expect(selected).toBe(1);
+        await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
     });
 });
