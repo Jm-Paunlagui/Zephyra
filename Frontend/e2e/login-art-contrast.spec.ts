@@ -6,7 +6,7 @@
  * the copy's computed colour. Worst-case over every pixel (not one sample), so a shape drifting under
  * the text would fail.
  *
- * The headline + tagline are a ~1000-pair per-locale pool picked at random after hydration. The specs force an entry by
+ * The headline + tagline are a theme-matched per-locale pool picked at random after hydration. The specs force an entry by
  * overriding Math.random before the page loads (test-only; nothing is shipped for it): every palette is
  * checked with the LONGEST English pair (worst case: most pixels covered; the tagline is desktop-only), the default palette with a
  * spread sample, and a layout test proves the headline box and the card keep their size from the shortest to

@@ -7,6 +7,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import LoginPage from "@/features/auth/Login.page";
 import { getAuthText } from "@/features/auth/i18n";
+import { ART_THEMES, buildPairs, sharesWords } from "@/features/auth/i18n/headlines/pairing";
+import type { ArtTheme, ThemeLines, ThemedLoginArtPair } from "@/features/auth/i18n/headlines/types";
 import { pickLoginArtPair } from "@/features/auth/loginArtPair";
 import { renderWithProviders } from "@test/helpers/renderWithProviders";
 
@@ -65,8 +67,16 @@ describe("Login.page (server shell)", () => {
 
     describe("art-panel headline + tagline pool", () => {
         const LOCALES = ["en", "it", "es", "fr", "de"] as const;
-        const MIN_ENTRIES = { en: 1000, it: 300, es: 300, fr: 300, de: 300 } as const;
-        type Pool = { HEADLINES: readonly string[]; TAGLINES: readonly string[]; PAIRS: readonly { headline: string; tagline: string }[]; HEADLINE_MAX_CHARS: number; TAGLINE_MAX_CHARS: number };
+        /** Pairs per locale; every pair uses one unique headline and one unique tagline. */
+        const MIN_ENTRIES = { en: 500, it: 150, es: 150, fr: 150, de: 150 } as const;
+        type Pool = {
+            LINES: Readonly<Record<ArtTheme, ThemeLines>>;
+            HEADLINES: readonly string[];
+            TAGLINES: readonly string[];
+            PAIRS: readonly ThemedLoginArtPair[];
+            HEADLINE_MAX_CHARS: number;
+            TAGLINE_MAX_CHARS: number;
+        };
         const POOLS: Record<(typeof LOCALES)[number], () => Promise<Pool>> = {
             en: () => import("@/features/auth/i18n/headlines/en-US"),
             it: () => import("@/features/auth/i18n/headlines/it"),
@@ -74,47 +84,101 @@ describe("Login.page (server shell)", () => {
             fr: () => import("@/features/auth/i18n/headlines/fr"),
             de: () => import("@/features/auth/i18n/headlines/de"),
         };
-        const GREETING = /^(welcome|willkommen|bienvenid|bienvenue|benvenut|bentornat|content de vous|buenos|bonjour|buongiorno|guten)/i;
+        const GREETING = /^(welcome|willkommen|bienvenid|bienvenue|benvenut|bentornat|content de vous|buenos|bonjour|buongiorno|guten|hello|hi\b|hey|ahoy|ahoi|hola|salut|ciao)/i;
         const LEGACY = new RegExp(["au", "movio"].join("") + "|" + ["cather", "ine"].join(""), "i");
+        /** Product, security, privacy and performance promises never belong in a template login tagline. */
+        const CLAIMS: Record<(typeof LOCALES)[number], RegExp> = {
+            en: /\b(secur\w*|privat\w*|privacy|data|complian\w*|encrypt\w*|safe\w*|trust\w*|fast|reliab\w*|enterprise|dashboards?|tools?|workflows?|features?|automat\w*|inbox|notifications?|accounts?|sessions?|passwords?|guarantee\w*|protect\w*|undo|backups?|files?)\b/i,
+            de: /\b(sicher\w*|privat\w*|daten\w*|schnell\w*|zuverlässig\w*|vertrau\w*|geschützt\w*|schutz\w*|werkzeug\w*|konto|sitzung|passwort|funktion\w*|feature\w*|datei\w*|benachricht\w*|automat\w*|garant\w*)\b/i,
+            es: /\b(segur\w*|privad\w*|dato\w*|rápid\w*|fiab\w*|fiable|confian\w*|protegid\w*|herramienta\w*|cuenta|sesión|contraseña|archivo\w*|notificacion\w*|automat\w*|garant\w*)\b/i,
+            fr: /\b(sécuri\w*|privé\w*|donn[ée]es|rapide\w*|fiable\w*|confian\w*|protég\w*|outils?|votre compte|session|mot de passe|fichier\w*|notification\w*|automat\w*|garant\w*)/i,
+            it: /\b(sicur\w*|priva\w*|dati|veloc\w*|rapid\w*|affidab\w*|fidu\w*|protett\w*|strument\w*|account|sessione|password|file|notific\w*|automa\w*|garan\w*)\b/i,
+        };
 
         const load = (locale: (typeof LOCALES)[number]): Promise<Pool> => POOLS[locale]();
 
         afterEach(() => vi.restoreAllMocks());
 
-        it("meets the minimum size per locale, headlines unique (case-insensitive), non-empty, capped, greeting-free, brand-clean", async () => {
+        it("meets the minimum size per locale; headlines and taglines are each used once; capped, greeting-free, brand-clean", async () => {
             for (const locale of LOCALES) {
-                const { PAIRS, HEADLINE_MAX_CHARS } = await load(locale);
+                const { PAIRS, HEADLINE_MAX_CHARS, TAGLINE_MAX_CHARS } = await load(locale);
                 expect(PAIRS.length, `${locale} size`).toBeGreaterThanOrEqual(MIN_ENTRIES[locale]);
                 expect(new Set(PAIRS.map((pair) => pair.headline.toLowerCase())).size, `${locale} unique headlines`).toBe(PAIRS.length);
-                expect(new Set(PAIRS.map((pair) => `${pair.headline}|${pair.tagline}`.toLowerCase())).size, `${locale} unique pairs`).toBe(PAIRS.length);
-                for (const { headline } of PAIRS) {
-                    expect(headline.trim().length, `${locale} empty`).toBeGreaterThan(0);
+                expect(new Set(PAIRS.map((pair) => pair.tagline.toLowerCase())).size, `${locale} each tagline used once`).toBe(PAIRS.length);
+                for (const { headline, tagline } of PAIRS) {
+                    expect(headline.trim().length, `${locale} empty headline`).toBeGreaterThan(0);
+                    expect(tagline.trim().length, `${locale} empty tagline`).toBeGreaterThan(0);
                     expect(headline.length, `${locale} "${headline}" over cap`).toBeLessThanOrEqual(HEADLINE_MAX_CHARS);
-                    expect(headline, `${locale} greeting`).not.toMatch(GREETING);
-                    expect(headline, `${locale} brand`).not.toMatch(LEGACY);
+                    expect(tagline.length, `${locale} "${tagline}" over cap`).toBeLessThanOrEqual(TAGLINE_MAX_CHARS);
+                    expect(headline, `${locale} headline greeting`).not.toMatch(GREETING);
+                    expect(tagline, `${locale} tagline greeting`).not.toMatch(GREETING);
+                    expect(headline, `${locale} headline brand`).not.toMatch(LEGACY);
+                    expect(tagline, `${locale} tagline brand`).not.toMatch(LEGACY);
+                    expect(tagline, `${locale} "${tagline}" trailing full stop`).not.toMatch(/\.$/);
                 }
             }
         });
 
-        it("taglines: unique, non-empty, capped, greeting-free, brand-clean, never repeat their headline, same sentence style", async () => {
+        it("every entry carries a theme and every pair is theme-matched (headline and tagline filed under the same theme)", async () => {
             for (const locale of LOCALES) {
-                const { PAIRS, TAGLINES, TAGLINE_MAX_CHARS } = await load(locale);
+                const { PAIRS, LINES } = await load(locale);
+                const themes = Object.keys(LINES).sort();
+                expect(themes, `${locale} theme set`).toEqual([...ART_THEMES].sort());
+                for (const theme of ART_THEMES) {
+                    expect(LINES[theme].headlines.length, `${locale} ${theme} headlines`).toBeGreaterThan(0);
+                    expect(LINES[theme].taglines.length, `${locale} ${theme} taglines`).toBeGreaterThan(0);
+                    expect(PAIRS.some((pair) => pair.theme === theme), `${locale} ${theme} has pairs`).toBe(true);
+                }
+                for (const [index, pair] of PAIRS.entries()) {
+                    expect(ART_THEMES, `${locale} pair ${index} theme`).toContain(pair.theme);
+                    if (index === 0) continue; // pinned first-paint pair, checked against the dictionary below
+                    expect(LINES[pair.theme].headlines, `${locale} "${pair.headline}" filed under ${pair.theme}`).toContain(pair.headline);
+                    expect(LINES[pair.theme].taglines, `${locale} "${pair.tagline}" filed under ${pair.theme}`).toContain(pair.tagline);
+                    for (const other of ART_THEMES) {
+                        if (other === pair.theme) continue;
+                        expect(LINES[other].headlines, `${locale} headline in two themes`).not.toContain(pair.headline);
+                        expect(LINES[other].taglines, `${locale} tagline in two themes`).not.toContain(pair.tagline);
+                    }
+                }
+            }
+        });
+
+        it("a tagline never repeats a content word of its headline or restates it", async () => {
+            for (const locale of LOCALES) {
+                const { PAIRS } = await load(locale);
+                for (const { headline, tagline } of PAIRS) {
+                    expect(sharesWords(headline, tagline), `${locale} "${headline}" / "${tagline}" repeat a word`).toBe(false);
+                    expect(tagline.toLowerCase(), `${locale} repeats headline`).not.toContain(headline.replace(/[.!?]$/, "").toLowerCase());
+                    // independent of the builder's stemming: no identical long word either
+                    const long = (text: string): string[] => (text.toLowerCase().match(/\p{L}{6,}/gu) ?? []);
+                    const used = new Set(long(headline));
+                    for (const word of long(tagline)) expect(used.has(word), `${locale} "${headline}" / "${tagline}" share "${word}"`).toBe(false);
+                }
+            }
+        });
+
+        it("pairs are built deterministically from the authored lines", async () => {
+            for (const locale of LOCALES) {
+                const { PAIRS, LINES } = await load(locale);
+                const first = PAIRS[0];
+                if (!first) throw new Error(`${locale} has no pairs`);
+                expect(buildPairs(LINES, first), `${locale} rebuild`).toEqual(PAIRS);
+                const [ownHead, ownTag] = [new Set(Object.values(LINES).flatMap((t) => t.headlines)), new Set(Object.values(LINES).flatMap((t) => t.taglines))];
+                // nothing authored is left unpaired: unmatched lines are dropped when the data is generated
+                expect(ownHead.size + 1, `${locale} headlines all paired`).toBe(PAIRS.length);
+                expect(ownTag.size + 1, `${locale} taglines all paired`).toBe(PAIRS.length);
+            }
+        });
+
+        it("taglines are mood lines: no feature, security, privacy or performance claims, no trailing full stop", async () => {
+            for (const locale of LOCALES) {
+                const { TAGLINES, HEADLINES } = await load(locale);
                 expect(new Set(TAGLINES.map((tagline) => tagline.toLowerCase())).size, `${locale} unique taglines`).toBe(TAGLINES.length);
-                expect(TAGLINES.length, `${locale} tagline count`).toBeGreaterThanOrEqual(MIN_ENTRIES[locale]);
-                // as shown: distinct taglines across the pairs meet the target and none repeats more than twice
-                const shown = new Map<string, number>();
-                for (const { tagline } of PAIRS) shown.set(tagline.toLowerCase(), (shown.get(tagline.toLowerCase()) ?? 0) + 1);
-                expect(shown.size, `${locale} distinct shown taglines`).toBeGreaterThanOrEqual(MIN_ENTRIES[locale]);
-                expect(Math.max(...shown.values()), `${locale} max tagline repeats`).toBeLessThanOrEqual(2);
-                for (const { tagline } of PAIRS) expect(tagline.trim().length, `${locale} empty paired tagline`).toBeGreaterThan(0);
+                expect(new Set(HEADLINES.map((headline) => headline.toLowerCase())).size, `${locale} unique headlines`).toBe(HEADLINES.length);
                 for (const tagline of TAGLINES) {
-                    expect(tagline.trim().length, `${locale} empty tagline`).toBeGreaterThan(0);
-                    expect(tagline.length, `${locale} "${tagline}" over cap`).toBeLessThanOrEqual(TAGLINE_MAX_CHARS);
-                    expect(tagline, `${locale} greeting`).not.toMatch(GREETING);
-                    expect(tagline, `${locale} brand`).not.toMatch(LEGACY);
+                    expect(tagline, `${locale} "${tagline}" is a claim`).not.toMatch(CLAIMS[locale]);
                     expect(tagline, `${locale} trailing full stop`).not.toMatch(/\.$/);
                 }
-                for (const { headline, tagline } of PAIRS) expect(tagline.toLowerCase(), `${locale} repeats headline`).not.toContain(headline.replace(/[.!?]$/, "").toLowerCase());
             }
         });
 
@@ -124,10 +188,13 @@ describe("Login.page (server shell)", () => {
             expect(TAGLINE_MAX_CHARS).toBe(70);
         });
 
-        it("dictionary fallback pair is pair [0] of its pool", async () => {
+        it("dictionary fallback pair is pair [0] of its pool, and a theme-matched pair", async () => {
             for (const locale of LOCALES) {
                 const { PAIRS } = await load(locale);
-                expect(getAuthText(locale).login.welcome, locale).toEqual(PAIRS[0]);
+                const { headline, tagline } = getAuthText(locale).login.welcome;
+                expect({ headline, tagline }, locale).toEqual({ headline: PAIRS[0]?.headline, tagline: PAIRS[0]?.tagline });
+                expect(PAIRS[0]?.theme, `${locale} first pair theme`).toBe("breeze");
+                expect(sharesWords(headline, tagline), `${locale} first pair repeats a word`).toBe(false);
             }
         });
 

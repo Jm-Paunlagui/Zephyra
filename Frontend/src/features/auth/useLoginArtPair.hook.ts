@@ -8,7 +8,7 @@ import { useLocale } from "@/i18n/LocaleProvider";
 import type { Locale } from "@/i18n/config";
 
 /**
- * One lazy loader per locale: only the active locale's pool (~1000 headline/tagline pairs for en) is fetched,
+ * One lazy loader per locale: only the active locale's pool (a few hundred theme-matched headline/tagline pairs per locale) is fetched,
  * as its own chunk, so the shared bundles and the other four locales never carry it.
  */
 const POOLS: Readonly<Record<Locale, () => Promise<{ readonly PAIRS: readonly LoginArtPair[] }>>> = {

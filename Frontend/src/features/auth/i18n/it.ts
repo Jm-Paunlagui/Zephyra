@@ -5,7 +5,7 @@ import type { AuthText } from "./en-US";
 const text: AuthText = {
     login: {
         title: "Accedi a {app}",
-        /** Art-panel headline + tagline shown on the prerender/hydration pass. The ~1000-pair rotating pool lives in `./headlines/` and is loaded lazily after hydration (`useLoginArtPair`). Equals pair [0] of the pool. */
+        /** Art-panel headline + tagline shown on the prerender/hydration pass. The rotating, theme-matched pool lives in `./headlines/` and is loaded lazily after hydration (`useLoginArtPair`). Equals pair [0] of the pool. */
         welcome: { headline: "Cattura la brezza.", tagline: "Il tuo spazio di lavoro, calmo e pronto quando lo sei tu" },
         username: { label: "Nome utente", placeholder: "Nome utente o USER ID", required: "Il nome utente è obbligatorio" },
         password: { label: "Password", placeholder: "Password", required: "La password è obbligatoria" },

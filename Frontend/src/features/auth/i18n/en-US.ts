@@ -2,7 +2,7 @@
 const text = {
     login: {
         title: "Sign in to {app}",
-        /** Art-panel headline + tagline shown on the prerender/hydration pass. The ~1000-pair rotating pool lives in `./headlines/` and is loaded lazily after hydration (`useLoginArtPair`). Equals pair [0] of the pool. */
+        /** Art-panel headline + tagline shown on the prerender/hydration pass. The rotating, theme-matched pool lives in `./headlines/` and is loaded lazily after hydration (`useLoginArtPair`). Equals pair [0] of the pool. */
         welcome: { headline: "Catch the breeze.", tagline: "Your workspace, calm and ready when you are" },
         username: { label: "Username", placeholder: "Username or USER ID", required: "Username is required" },
         password: { label: "Password", placeholder: "Password", required: "Password is required" },

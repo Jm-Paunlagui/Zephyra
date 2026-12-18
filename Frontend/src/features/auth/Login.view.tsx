@@ -53,7 +53,7 @@ export default function LoginView({ text, hookText }: LoginViewProps) {
     const [errorEffect, setErrorEffect] = useState(false);
     const [localError, setLocalError] = useState<LocalError>("");
     const [countdown, setCountdown] = useState(0);
-    // Art-panel headline + tagline: ~1000-pair per-locale pool, lazy-loaded and latched after hydration.
+    // Art-panel headline + tagline: theme-matched per-locale pool, lazy-loaded and latched after hydration.
     const art = useLoginArtPair(text.welcome);
 
     // Already signed in (valid session) → back to where they left off, or their role page, instead of
