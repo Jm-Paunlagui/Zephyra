@@ -100,7 +100,13 @@ describe("Login.page (server shell)", () => {
             for (const locale of LOCALES) {
                 const { PAIRS, TAGLINES, TAGLINE_MAX_CHARS } = await load(locale);
                 expect(new Set(TAGLINES.map((tagline) => tagline.toLowerCase())).size, `${locale} unique taglines`).toBe(TAGLINES.length);
-                expect(TAGLINES.length, `${locale} tagline count`).toBeGreaterThanOrEqual(100);
+                expect(TAGLINES.length, `${locale} tagline count`).toBeGreaterThanOrEqual(MIN_ENTRIES[locale]);
+                // as shown: distinct taglines across the pairs meet the target and none repeats more than twice
+                const shown = new Map<string, number>();
+                for (const { tagline } of PAIRS) shown.set(tagline.toLowerCase(), (shown.get(tagline.toLowerCase()) ?? 0) + 1);
+                expect(shown.size, `${locale} distinct shown taglines`).toBeGreaterThanOrEqual(MIN_ENTRIES[locale]);
+                expect(Math.max(...shown.values()), `${locale} max tagline repeats`).toBeLessThanOrEqual(2);
+                for (const { tagline } of PAIRS) expect(tagline.trim().length, `${locale} empty paired tagline`).toBeGreaterThan(0);
                 for (const tagline of TAGLINES) {
                     expect(tagline.trim().length, `${locale} empty tagline`).toBeGreaterThan(0);
                     expect(tagline.length, `${locale} "${tagline}" over cap`).toBeLessThanOrEqual(TAGLINE_MAX_CHARS);
