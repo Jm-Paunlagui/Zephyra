@@ -7,7 +7,7 @@ const es: AuthText = {
         title: "Inicia sesión en {app}",
         /** Art-panel headline + tagline shown on the prerender/hydration pass. The rotating, theme-matched pool lives in `./headlines/` and is loaded lazily after hydration (`useLoginArtPair`). Equals pair [0] of the pool. */
         welcome: { headline: "Atrapa la brisa.", tagline: "Tu espacio de trabajo, en calma y listo cuando tú lo estés" },
-        username: { label: "Nombre de usuario", placeholder: "Nombre de usuario o USER ID", required: "El nombre de usuario es obligatorio" },
+        username: { label: "Nombre de usuario", placeholder: "Nombre de usuario o ID de usuario", required: "El nombre de usuario es obligatorio" },
         password: { label: "Contraseña", placeholder: "Contraseña", required: "La contraseña es obligatoria" },
         rateLimit: { title: "Demasiados intentos de inicio de sesión", body: "Espera {time} antes de volver a intentarlo." },
         integrityTitle: "Se detectó un problema con la cuenta",
