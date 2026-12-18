@@ -8,7 +8,7 @@ import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 
 import { DEFAULT_PALETTE_ID } from "@/config/brand";
-import { PALETTES, applyPaletteVars, generateCustomColors, getContrastRatio, pickOnFillText, type PaletteColors } from "@/features/personalize/personalize.palettes";
+import { PALETTES, applyPaletteVars, generateCustomColors, generateScale, getContrastRatio, pickOnFillText, type PaletteColors } from "@/features/personalize/personalize.palettes";
 
 import { block, declarations, rule } from "./cssSource";
 
@@ -22,7 +22,7 @@ function applyAndRead(colors: PaletteColors, isDark: boolean, id: string): Recor
     const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
     try {
         expect(applyPaletteVars(colors, isDark, id)).toBe(true);
-        const names = ["--on-accent-text", "--text-on-accent", "--on-accent-deep-text", "--on-secondary-text", "--accent", "--color-primary-400", "--color-primary-600", "--color-secondary-400"];
+        const names = ["--on-accent-text", "--text-on-accent", "--on-accent-deep-text", "--on-accent-darkest-text", "--on-secondary-text", "--accent", "--color-primary-400", "--color-primary-600", "--color-secondary-400"];
         return Object.fromEntries(names.map((n) => [n, read(n)]));
     } finally {
         root.style.cssText = before;
@@ -36,6 +36,7 @@ function assertAll(colors: PaletteColors, isDark: boolean, id: string): void {
     expect(getContrastRatio(v["--on-accent-text"]!, v["--color-primary-400"]!), `${id} on-accent on primary-400`).toBeGreaterThanOrEqual(MIN);
     expect(getContrastRatio(v["--text-on-accent"]!, v["--accent"]!), `${id} text-on-accent`).toBeGreaterThanOrEqual(MIN);
     expect(getContrastRatio(v["--on-accent-deep-text"]!, v["--color-primary-600"]!), `${id} on-accent-deep on primary-600`).toBeGreaterThanOrEqual(MIN);
+    expect(getContrastRatio(v["--on-accent-darkest-text"]!, generateScale(colors.primary)[800]), `${id} on-accent-darkest on primary-800`).toBeGreaterThanOrEqual(MIN);
     expect(getContrastRatio(v["--on-secondary-text"]!, v["--color-secondary-400"]!), `${id} on-secondary on secondary-400`).toBeGreaterThanOrEqual(MIN);
 }
 
@@ -82,11 +83,13 @@ describe("brand CSS defaults match the solver (byte-for-byte)", () => {
             expect(resolve("--on-accent-text")).toBe(v["--on-accent-text"]);
             expect(resolve("--text-on-accent")).toBe(v["--text-on-accent"]);
             expect(resolve("--on-accent-deep-text")).toBe(v["--on-accent-deep-text"]);
+            expect(resolve("--on-accent-darkest-text")).toBe(v["--on-accent-darkest-text"]);
             expect(resolve("--on-secondary-text")).toBe(v["--on-secondary-text"]);
             // @theme anchors are what the fills really are
             const theme = block("@theme {");
             expect(css(theme, "--color-primary-400")).toBe(v["--accent"]);
             expect(getContrastRatio(resolve("--on-accent-deep-text")!, css(theme, "--color-primary-600")!)).toBeGreaterThanOrEqual(MIN);
+            expect(getContrastRatio(resolve("--on-accent-darkest-text")!, css(theme, "--color-primary-800")!)).toBeGreaterThanOrEqual(MIN);
             expect(getContrastRatio(resolve("--on-accent-text")!, css(theme, "--color-primary-400")!)).toBeGreaterThanOrEqual(MIN);
         });
     }

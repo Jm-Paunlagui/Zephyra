@@ -212,6 +212,7 @@
     --chrome-to-ring: rgba(255, 255, 255, 0.55);
     --on-accent-text: #171a20; /* ink on #1a97a5 = 4.99:1; white would be 3.49 */
     --on-accent-deep-text: #ffffff; /* white on primary-600 #0b6c7a (>= 4.5:1) */
+    --on-accent-darkest-text: #ffffff; /* white on primary-800 #07414c (>= 4.5:1) */
     --on-secondary-text: #ffffff;
     --gradient-text-from: #0b6c7a; /* primary-600 — ≥3:1 on white */
     --gradient-text-to: #701e89; /* secondary-400 — ≥3:1 on white */

@@ -1060,6 +1060,8 @@ export function applyPaletteVars(colors: PaletteColors, isDark: boolean = false,
     // Text-sized (>= 4.5:1) on the raw anchor fill; --on-accent-deep-text serves primary-600 fills.
     root.style.setProperty("--on-accent-text", pickOnFillText(primary));
     root.style.setProperty("--on-accent-deep-text", pickOnFillText(generateScale(primary)[600]));
+    // primary-800 fills (dark-mode sign-in art panel).
+    root.style.setProperty("--on-accent-darkest-text", pickOnFillText(generateScale(primary)[800]));
     root.style.setProperty("--on-secondary-text", pickOnFillText(secondary));
 
     // ── Derived interaction tokens ────────────────────────────────────────────

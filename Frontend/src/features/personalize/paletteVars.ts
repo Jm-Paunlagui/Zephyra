@@ -28,6 +28,7 @@ export function clearPaletteVars(): void {
     delete root.dataset.chromeTo;
     root.style.removeProperty("--on-accent-text");
     root.style.removeProperty("--on-accent-deep-text");
+    root.style.removeProperty("--on-accent-darkest-text");
     root.style.removeProperty("--on-secondary-text");
     root.style.removeProperty("--on-accent-icon-text");
     root.style.removeProperty("--field-border");

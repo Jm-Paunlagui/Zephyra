@@ -5,13 +5,12 @@ import type { AuthText } from "./en-US";
 const de: AuthText = {
     login: {
         title: "Anmelden bei {app}",
-        // Every entry is exactly 44 characters so the card never reflows.
-        subtitles: ["Willkommen zurück! Bitte melden Sie sich an.", "Willkommen zurück! Melden Sie sich jetzt an.", "Gut, Sie zu sehen! Bitte melden Sie sich an.", "Wieder hier? Bitte melden Sie sich jetzt an."],
+        /** Art-panel headline + tagline shown on the prerender/hydration pass. The ~1000-pair rotating pool lives in `./headlines/` and is loaded lazily after hydration (`useLoginArtPair`). Equals pair [0] of the pool. */
+        welcome: { headline: "Frische Brise voraus.", tagline: "Dein Arbeitsplatz, ruhig und bereit, wenn du es bist" },
         username: { label: "Benutzername", placeholder: "Benutzername oder USER-ID", required: "Benutzername ist erforderlich" },
         password: { label: "Passwort", placeholder: "Passwort", required: "Passwort ist erforderlich" },
         rateLimit: { title: "Zu viele Anmeldeversuche", body: "Bitte warten Sie {time}, bevor Sie es erneut versuchen." },
         integrityTitle: "Kontoproblem erkannt",
-        credentialsHint: "Melden Sie sich mit den Zugangsdaten Ihres {app}-Kontos an.",
         submit: { idle: "Anmelden", busy: "Anmeldung läuft…", lockedOut: "Gesperrt – {time}" },
     },
     logout: { signingOut: "Abmeldung läuft…" },
