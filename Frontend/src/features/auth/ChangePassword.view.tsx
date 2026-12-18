@@ -67,7 +67,7 @@ function ChangePasswordView({ text }: { text: AuthText["changePassword"] }) {
 
             {/* Top-left logo — always on dark background image */}
             <div className="absolute z-50 top-2 left-2">
-                <Logo variant="white" className="w-auto h-10 md:h-12 lg:h-16" />
+                <Logo variant="white" className="w-auto h-14 md:h-16 lg:h-20" />
             </div>
 
             {/* Blur overlay */}
@@ -85,7 +85,7 @@ function ChangePasswordView({ text }: { text: AuthText["changePassword"] }) {
                                 <div className="px-6 py-8 lg:px-16">
                                     {/* Card Logo — theme-aware */}
                                     <div className="flex items-center justify-center mb-2 animate-fade-in-up">
-                                        <Logo className="w-auto h-10 md:h-12 transition-transform duration-(--duration-normal) hover:scale-110 hover:rotate-6 drop-shadow-lg" />
+                                        <Logo className="w-auto h-12 md:h-16 transition-transform duration-(--duration-normal) hover:scale-110 hover:rotate-6 drop-shadow-lg" />
                                     </div>
 
                                     <Divider variant="gradient" spacing="sm" />

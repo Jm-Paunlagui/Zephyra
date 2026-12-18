@@ -219,7 +219,7 @@ export default function Navbar() {
                         {/* Logo + version badge */}
                         <div className="flex items-center gap-3 min-w-0">
                             <NavLink to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2" aria-label={APP_DISPLAY_NAME ?? undefined}>
-                                <Logo className="h-8 lg:h-10 w-auto" alt={APP_DISPLAY_NAME ? "" : undefined} />
+                                <Logo className="h-10 lg:h-12 w-auto" alt={APP_DISPLAY_NAME ? "" : undefined} />
                                 {/* App name from `sm` up, not `md` — the centred link bar
                                             only appears at `lg`, so the whole 640–1024px band is
                                             empty space between the logo and the right rail.

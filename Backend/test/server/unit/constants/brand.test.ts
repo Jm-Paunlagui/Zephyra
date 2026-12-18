@@ -78,4 +78,24 @@ describe("brand guard", () => {
         expect(names.filter((n) => BANNED.test(n))).toEqual([]);
         expect(names).toEqual(expect.arrayContaining(["zephyra-logo-light@2x.png", "zephyra-logo-dark@2x.png"]));
     });
+
+    it("email logo PNGs are 300 px wide transparent lockups with the 1229:357 aspect, and templates size them to match", () => {
+        const assets = path.join(SRC, "utils", "email-templates", "assets");
+        for (const n of ["light", "dark"]) {
+            const buf = fs.readFileSync(path.join(assets, `zephyra-logo-${n}@2x.png`));
+            expect(buf.toString("ascii", 1, 4)).toBe("PNG");
+            expect(buf.readUInt32BE(16)).toBe(300);
+            expect(buf.readUInt32BE(20)).toBe(87);
+            expect(buf.readUInt8(25)).toBe(6); // colour type 6 = RGBA (transparent)
+        }
+        const templates = (dir: string): string[] =>
+            fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? templates(path.join(dir, e.name)) : e.name.endsWith(".html") ? [path.join(dir, e.name)] : []));
+        const withLogo = templates(path.join(SRC, "utils", "email-templates")).filter((f) => fs.readFileSync(f, "utf8").includes("cid:app-logo-light"));
+        expect(withLogo).toHaveLength(6);
+        for (const f of withLogo) {
+            const html = fs.readFileSync(f, "utf8");
+            expect(html).toContain('width="140" height="41" alt="{{productName}}"');
+            expect(html).not.toContain('width="150" height="45"');
+        }
+    });
 });

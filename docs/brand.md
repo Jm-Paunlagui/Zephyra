@@ -141,7 +141,32 @@ Use tabular figures only in tables and chart axes.
 
 ### 5.1 Concept
 
-The mark is called **"Streamline Z"**. It is a single-stroke Z whose top bar flows into the diagonal through a soft curve, like a turning gust. Two short "draft" dashes trail off the leading and trailing ends. It has no swirls, clouds or leaves.
+The mark is a serpentine Z drawn as two round-capped strokes, plus two short "draft" dashes. It has no swirls, clouds or leaves.
+
+- **Top stroke:** a horizontal bar that turns through a 38 px radius into a 45 degree diagonal.
+- **Second stroke:** a 45 degree diagonal that turns into the bottom bar. The two diagonals are parallel and do not touch.
+- **Dashes:** one trailing off the start of the top bar, one off the end of the bottom bar.
+- **Gradient:** `#0B6C7A` to `#701E89` on light backgrounds, `#62BDC9` to `#D29AE6` on dark, running corner to corner of the mark.
+
+Reference geometry (px, in the 362..607 by 160..383 space the artwork is drawn in; all caps and joins are round):
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="337 137 283 283">
+  <defs>
+    <linearGradient id="zph-g" x1="362" y1="160" x2="607" y2="383" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B6C7A"/><stop offset="1" stop-color="#701E89"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#zph-g)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M423.5 171.5H542.3A38.2 38.2 0 0 1 569.3 236.7L496 310" stroke-width="23"/>
+    <path d="M480.5 225.5L399.8 306.3A38.5 38.5 0 0 0 427 372H545.5" stroke-width="23"/>
+    <path d="M367.5 171.5H393.5" stroke-width="11"/>
+    <path d="M576.5 372H601.5" stroke-width="11"/>
+  </g>
+</svg>
+```
+
+Stroke widths are 23 for the two strokes and 11 for the dashes. The shipped files live in `Frontend/src/assets/zephyra/` and `Frontend/public/`.
 
 ### 5.2 Lockup
 
@@ -154,9 +179,10 @@ The mark is called **"Streamline Z"**. It is a single-stroke Z whose top bar flo
 
 - **Clear space:** keep 0.3 × the mark height empty on all sides. No text, edges or other graphics may enter it.
 - **Minimum sizes:**
-  - Mark alone: 16px, using the simplified mark.
+  - Mark alone: 24px. Below that (16 to 32px), use the favicon mark.
   - Full lockup: 96px wide on screen, 24mm in print.
-- **Favicon and other very small sizes:** drop both draft dashes and keep only the Z.
+- **Lockup artwork:** the lockup files are 1229 x 357 (3.44:1) and already include the clear space, so a lockup sized to a given height shows a smaller mark than the bare symbol at that height.
+- **Favicon and other very small sizes:** drop both draft dashes, thicken the stroke to 31 and keep only the Z.
 
 ### 5.4 Variants
 

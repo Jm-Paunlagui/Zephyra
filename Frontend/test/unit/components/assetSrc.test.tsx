@@ -23,9 +23,9 @@ import { renderWithProviders } from "@test/helpers/renderWithProviders";
 
 // Each image module → a Next.js StaticImageData-shaped default export. vi.mock factories
 // are hoisted above the imports, so each object is written inline rather than via a helper.
-vi.mock("@/assets/zephyra/zephyra-logo-light.svg", () => ({ default: { src: "/_next/static/media/logo-light.svg", width: 640, height: 160 } }));
-vi.mock("@/assets/zephyra/zephyra-logo-dark.svg", () => ({ default: { src: "/_next/static/media/logo-dark.svg", width: 640, height: 160 } }));
-vi.mock("@/assets/zephyra/zephyra-logo-white.svg", () => ({ default: { src: "/_next/static/media/logo-white.svg", width: 640, height: 160 } }));
+vi.mock("@/assets/zephyra/zephyra-logo-light.svg", () => ({ default: { src: "/_next/static/media/logo-light.svg", width: 1229, height: 357 } }));
+vi.mock("@/assets/zephyra/zephyra-logo-dark.svg", () => ({ default: { src: "/_next/static/media/logo-dark.svg", width: 1229, height: 357 } }));
+vi.mock("@/assets/zephyra/zephyra-logo-white.svg", () => ({ default: { src: "/_next/static/media/logo-white.svg", width: 1229, height: 357 } }));
 vi.mock("@/assets/img/android-chrome-192x192.png", () => ({ default: { src: "/_next/static/media/app-mark.png", width: 192, height: 192 } }));
 vi.mock("@/assets/zephyra/zephyra-profile-header.svg", () => ({ default: { src: "/_next/static/media/profile-header.svg", width: 1584, height: 396 } }));
 

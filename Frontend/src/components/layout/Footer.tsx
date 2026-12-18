@@ -17,7 +17,7 @@ export function Footer() {
             <div className={`max-w-7xl mx-auto ${PAGE_GUTTER} py-6 flex flex-col md:flex-row items-center justify-between gap-4`}>
                 {/* Brand */}
                 <div className="flex items-center gap-2">
-                    <Logo className="h-6 w-auto" />
+                    <Logo className="h-8 w-auto" />
                 </div>
 
                 {/* Copyright */}

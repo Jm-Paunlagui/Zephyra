@@ -66,6 +66,66 @@ describe("brand asset inventory", () => {
     });
 });
 
+/** Current mark geometry marker (top bar of the first stroke) and the retired one, split so this file never contains it whole. */
+const NEW_MARK = "M423.5 171.5H542.3";
+const OLD_MARK = ["M10 14", "H30 C35 14"].join(" ");
+const ALL_SVGS = [...ZEPHYRA_SVGS.map((n) => `src/assets/zephyra/${n}`), "public/favicon.svg"];
+const MARK_SVGS = ALL_SVGS.filter((rel) => !rel.endsWith("zephyra-backdrop.svg"));
+
+/** Every text file under a directory (recursive), skipping build output. */
+function walkText(dir: string, out: string[] = []): string[] {
+    for (const entry of readdirSync(at(dir), { withFileTypes: true })) {
+        const rel = `${dir}/${entry.name}`;
+        if (entry.isDirectory()) {
+            if (!["node_modules", "out", ".next"].includes(entry.name)) walkText(rel, out);
+        } else if (/\.(svg|ts|tsx|css|html|json|webmanifest|md)$/i.test(entry.name)) out.push(rel);
+    }
+    return out;
+}
+
+describe("current mark geometry", () => {
+    it.each(ALL_SVGS)("%s is well-formed, has a viewBox, no scripts and no external references", (rel) => {
+        const svg = text(rel);
+        expect(svg.trimStart().startsWith("<svg")).toBe(true);
+        expect(svg.trimEnd().endsWith("</svg>")).toBe(true);
+        expect(svg).toMatch(/viewBox="[-\d.]+ [-\d.]+ [\d.]+ [\d.]+"/);
+        expect(svg.toLowerCase()).not.toContain("<script");
+        expect(svg).not.toMatch(/\son[a-z]+\s*=/i);
+        expect(svg).not.toMatch(/(?:xlink:)?href\s*=\s*["'](?!#)/i);
+        // Tags balance: every opening tag name that is not self-closed has a closing tag.
+        const opens = (svg.match(/<(?!\/|\?|!)[a-zA-Z][^>]*[^/]>/g) ?? []).length;
+        const closes = (svg.match(/<\/[a-zA-Z]+>/g) ?? []).length;
+        expect(opens).toBe(closes);
+    });
+
+    it.each(MARK_SVGS.filter((rel) => !rel.endsWith("favicon.svg")))("%s draws the current mark", (rel) => {
+        expect(text(rel)).toContain(NEW_MARK);
+    });
+
+    it("favicon.svg draws the dash-free thick-stroke mark", () => {
+        const svg = text("public/favicon.svg");
+        expect(svg).toContain(NEW_MARK);
+        expect(svg).toContain('stroke-width="31"');
+        expect(svg).not.toContain("M367.5 171.5H393.5");
+    });
+
+    it("lockups use the 1229 x 357 viewBox", () => {
+        for (const v of ["light", "dark", "white"]) expect(text(`src/assets/zephyra/zephyra-logo-${v}.svg`)).toContain('viewBox="295 93 1229 357"');
+    });
+
+    it("SVGs that define a gradient use distinct ids per file family", () => {
+        const ids = ALL_SVGS.flatMap((rel) => [...text(rel).matchAll(/<linearGradient id="([^"]+)"/g)].map((m) => `${m[1]}`));
+        const logoMark = ["zephyra-logo-light.svg", "zephyra-logo-dark.svg", "zephyra-mark.svg"].map((n) => /<linearGradient id="([^"]+)"/.exec(text(`src/assets/zephyra/${n}`))?.[1]);
+        expect(new Set(logoMark).size).toBe(3);
+        expect(ids.length).toBeGreaterThan(0);
+    });
+
+    it("the retired mark path is gone from src and public", () => {
+        const offenders = [...walkText("src"), ...walkText("public")].filter((rel) => text(rel).includes(OLD_MARK));
+        expect(offenders).toEqual([]);
+    });
+});
+
 describe("font files", () => {
     it.each(["OFL-Inter.txt", "OFL-JetBrainsMono.txt"])("%s is the SIL OFL 1.1 text", (name) => {
         expect(text(`src/assets/fonts/${name}`)).toContain("SIL OPEN FONT LICENSE Version 1.1");

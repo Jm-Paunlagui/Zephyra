@@ -75,13 +75,13 @@ export default function SidebarHeader() {
                     {/* Logo + app name — white logo on desktop gradient */}
                     <NavLink to="/" className="flex items-center gap-2" aria-label={APP_DISPLAY_NAME ?? undefined}>
                         {/* Mobile/tablet: theme-aware logo */}
-                        <Logo className="h-8 md:h-10 lg:hidden w-auto" alt={APP_DISPLAY_NAME ? "" : undefined} />
+                        <Logo className="h-10 md:h-12 lg:hidden w-auto" alt={APP_DISPLAY_NAME ? "" : undefined} />
                         {/* Desktop: zone-adaptive logo on gradient (never hardcoded white — pale palettes).
                             Display visibility owned by this wrapper span — the Logo's two internal
                             imgs carry ONLY sizing classes so .logo-on-chrome-dark/-light (index.css)
                             has sole control of which mark renders (avoids a hidden/block cascade fight). */}
                         <span className="hidden lg:block">
-                            <Logo variant="chrome" className="h-10 w-auto" alt={APP_DISPLAY_NAME ? "" : undefined} />
+                            <Logo variant="chrome" className="h-12 w-auto" alt={APP_DISPLAY_NAME ? "" : undefined} />
                         </span>
                         {/* App name from `sm` up, not `md` — this bar carries no navigation
                             (the menu lives in the Sidebar), so the entire 640–1024px band is
